@@ -28,7 +28,7 @@ npm run dev
 content/        textos, números e posições (jornalismo e design editam aqui)
   historia.yaml ordem das cenas e altura de cada uma
   cenas/        um YAML por cena
-data/           dados brutos (fora do Git) e scripts que geram src/data/
+data/           origem dos números: fontes, scripts de extração e tabelas (não roda no site)
 src/
   main.js       monta as cenas e liga as animações
   cenas/        um módulo por cena

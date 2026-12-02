@@ -5,5 +5,4 @@ dist/
 *.log
 
 # Dados brutos ficam fora do Git (ver data/README.md)
-data/raw/*
-!data/raw/.gitkeep
+data/raw/

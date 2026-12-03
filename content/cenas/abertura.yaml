@@ -1,14 +1,7 @@
+indice: '01'
+topo_esq: Recife, 2022 a 2025
 numero: '192'
 chamada: Vamos ver onde essa história começa
-resumo: >-
-  Entre 2022 e 2025, a frota de motos no Recife cresceu 20,4% após a saída de
-  passageiros dos ônibus. No mesmo período, 7 em cada 10 feridos no trânsito da
-  capital passaram a ser motociclistas.
-dateline_esq: Recife, 2022 a 2025
-dateline_dir: UFPE · Narrativas Inovadoras com Dados
-legenda:
-  fiel: 'Asfalto molhado no Recife à noite: mesma paleta e tipografia do time, sem glow neon.'
-  prontuario: 'Fim de tarde sobre o Capibaribe: motos e ônibus dividem o mesmo gargalo viário.'
-  grafia: 'Rios, pontes e o fluxo vermelho de motos convergindo ao centro do Recife.'
-  plantao: 'Avenida molhada no Recife sob vapor de sódio: sobriedade noturna sem efeito neon.'
-alt: Cena urbana de mobilidade no Recife entre motos e ônibus
+dica_scroll: Role para colocar a avenida em movimento
+rodape_esq: UFPE · Narrativas Inovadoras com Dados
+rodape_dir: Scrollytelling em tempo de leitura

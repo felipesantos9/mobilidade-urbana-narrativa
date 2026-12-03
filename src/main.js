@@ -2,26 +2,24 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import historia from '../content/historia.yaml';
 import * as abertura from './cenas/abertura.js';
-import * as escalada from './cenas/escalada.js';
-import * as samu from './cenas/samu.js';
-import * as contraste from './cenas/contraste.js';
-import * as coletivo from './cenas/coletivo.js';
+import * as moto from './cenas/moto.js';
+import * as impacto from './cenas/impacto.js';
+import * as escala from './cenas/escala.js';
+import * as onibus from './cenas/onibus.js';
 import { TEMAS, aplicarTema, temaAtual } from './temas.js';
 import './styles/tokens.css';
 import './styles/base.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const cenas = { abertura, escalada, samu, contraste, coletivo };
+const cenas = { abertura, moto, impacto, escala, onibus };
 const app = document.querySelector('#app');
 
-// Permite abrir direto em uma direção via ?tema=prontuario|grafia|plantao|fiel
 const temaInicial = new URLSearchParams(window.location.search).get('tema');
 if (temaInicial) {
   document.documentElement.dataset.tema = temaInicial;
 }
 
-// Monta a barra de alternância de direções (exclusiva para revisão na branch dev)
 const barra = document.querySelector('#temaBarra');
 if (barra) {
   const grupo = document.createElement('div');
@@ -51,7 +49,7 @@ if (barra) {
   const ocultar = document.createElement('button');
   ocultar.type = 'button';
   ocultar.className = 'tema-btn';
-  ocultar.textContent = 'Ocultar barra';
+  ocultar.textContent = 'Ocultar';
 
   const reabrir = document.createElement('button');
   reabrir.type = 'button';
@@ -82,7 +80,6 @@ for (const { id, altura } of historia.cenas) {
   app.append(el);
 }
 
-// Fallback leve para barra de progresso em navegadores sem CSS Scroll-Driven Animations
 if (!CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)')) {
   const atualizarProgresso = () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -93,7 +90,6 @@ if (!CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)
   atualizarProgresso();
 }
 
-// matchMedia desfaz e recria as timelines quando a preferência de movimento muda.
 gsap.matchMedia().add(
   {
     reduzido: '(prefers-reduced-motion: reduce)',

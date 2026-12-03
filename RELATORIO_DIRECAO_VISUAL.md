@@ -26,9 +26,20 @@ Todas as 4 alternativas entregues passaram por uma auditoria explícita:
 
 ---
 
-## 2. As 4 Alternativas Entregues (HTML único + App Vite)
+## 2. As Duas Entregas Comparáveis na Branch `dev` (4 Direções em Cada)
 
-Você pode comparar todas as opções em um único arquivo autocontido offline (**`propostas-visuais.html`** na raiz da branch `dev`, com seletor de direção, comparador _Antes × Depois_, simulador mobile `390px` e botão de movimento reduzido) ou rodando `npm run dev` no projeto Vite atualizado.
+Na branch `dev`, agora convivem **duas páginas únicas autocontidas** (além do app Vite modular) para decidir tanto a estética quanto o **grau de dinamicidade do scroll**:
+
+1. **`scrollytelling-dinamico.html` + App Vite (`npm run dev`) — Fiel à proposta cinética da `main`:**
+   - Palco `sticky 100svh` contínuo pensado _mobile-first_ (`390px`), onde o próprio scroll dirige cada cena 1:1 (`scrub`):
+     - **Cena 1 (`192`, `200svh`):** abertura sem neon, abrindo a faixa da avenida conforme o scroll avança.
+     - **Cena 2 (`moto`, `300svh`):** a moto acelera pelo corredor entre carros que se estreitam, o garupa entra em 45% do scroll (`+94,7%`) e o odômetro da frota sobe ao vivo de `181.507` para `218.501`.
+     - **Cena 3 (`impacto`, `280svh`):** frenagem com marca no asfalto e corte de impacto ético (pulso único seguro para WCAG 2.3.1, zero estroboscópio e zero gore), seguido da revelação do `192` (`0 → 16.037` feridos) e dos `7 em cada 10` blocos acendendo no scroll.
+     - **Cena 4 (`escala`, `260svh`):** preenchimento progressivo da matriz `72 : 1` (SAMU 2025, com abas para `67 : 1` hospitais e `244 vs 6` mortes) + nota sobre a invisibilidade do ônibus na CTTU.
+     - **Cena 5 (`onibus`, `280svh`):** ônibus articulado entra pela faixa exclusiva reunindo os pontos individuais dispersos, riscando ao vivo _“Eu tenho que chegar”_ e elevando _“Nós temos que chegar”_ (`1,3 milhão` de passageiros/dia).
+   - Inclui **4 abas estéticas anti-AI-Slop** (`01 · Fiel Cinético`, `02 · Grafia em Movimento`, `03 · Prontuário & Telemetria`, `04 · Noite de Plantão`), simulador `Celular 390px` e botão `Scroll Motion`.
+2. **`propostas-visuais.html` — Alternativa editorial corrida (preservada na branch `dev`):**
+   - Mantida para comparação caso o grupo queira avaliar o ritmo de reportagem especial mais próxima de _Nexo_ / _NYT_ (inclui o comparador _Antes × Depois_ reproduzindo o neon da `main`).
 
 | Alternativa                                                    | DNA Visual                                                                                                                                                                               | Tipografia                                            | Série de Imagens                                  | Quando escolher                                                                                                                                 |
 | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |

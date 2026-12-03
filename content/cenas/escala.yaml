@@ -1,0 +1,38 @@
+indice: '04'
+topo_esq: Moto × Ônibus nos hospitais e no IML
+topo_dir: Mesmas bases oficiais
+titulo: A desproporção que some dos relatórios
+recortes:
+  - id: samu
+    rotulo: 'SAMU / USIATT 2025 (72 : 1)'
+    moto_val: '2.173'
+    moto_desc: motociclistas levados pelo SAMU às USIATT em 2025
+    razao: '72 : 1'
+    onibus_val: '30'
+    onibus_desc: usuários de ônibus levados pelo SAMU no mesmo ano
+    moto_n: 72
+    onibus_n: 1
+  - id: hospitais
+    rotulo: 'Hospitais 2024 (67 : 1)'
+    moto_val: '71,7%'
+    moto_desc: dos atendidos nos hospitais sentinela em 2024 (≈ 1.754)
+    razao: '67 : 1'
+    onibus_val: '1,06%'
+    onibus_desc: usuários de ônibus no mesmo recorte hospitalar (≈ 26)
+    moto_n: 67
+    onibus_n: 1
+  - id: mortes
+    rotulo: 'Mortes 2022–2025 (244 vs 6)'
+    moto_val: '244'
+    moto_desc: motociclistas mortos no Recife entre 2022 e 2025
+    razao: '41 : 1'
+    onibus_val: '6'
+    onibus_desc: passageiros e motoristas de ônibus mortos em 4 anos (0 em 2024–25)
+    moto_n: 41
+    onibus_n: 1
+nota: >-
+  Invisibilidade oficial: nos relatórios anuais da CTTU, ocupantes de ônibus são
+  somados aos de carro. Cruzando COMPAT/SDS, SINATT e USIATT, foram 244 mortes
+  em moto contra 6 em ônibus (0 em 2024 e 0 em 2025 prelim.). Ainda falta o
+  volume de viagens por modal para taxa exata por trajeto.
+rodape_esq: 'Fontes: COMPAT/SDS · SINATT (C23/C24) · USIATT · ONB'

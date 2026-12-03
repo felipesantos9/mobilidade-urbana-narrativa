@@ -1,0 +1,30 @@
+indice: '02'
+topo_esq: A escalada no corredor
+topo_dir: Frota registrada (SENATRAN / FF)
+titulo: A moto acelerou onde o ônibus perdeu espaço
+frota_inicio: 181507
+frota_fim: 218501
+anos:
+  - '2022'
+  - '2023'
+  - '2024'
+  - '2025 (+20,4%)'
+rotulo_frota: motos no Recife em
+estados:
+  - Corredor aberto
+  - Corredor estreitando · +garupa
+  - Risco crítico no corredor
+falas:
+  - >-
+    No pós-pandemia, o hábito do transporte individual ficou: entre 2022 e 2025,
+    a frota de motos no Recife saltou de 181.507 para 218.501 (+20,4%), enquanto
+    automóveis recuaram 0,8%.
+  - >-
+    A própria Prefeitura (CTTU, R23 p. 17) liga esse salto à “evasão dos
+    usuários de transporte público”. Cada vez mais pessoas passaram a dividir o
+    corredor estreito entre carros parados.
+  - >-
+    E não é só quem pilota: o número de garupas feridos quase dobrou (+94,7%) em
+    quatro anos, crescendo quase três vezes mais rápido que o de condutores
+    (+35%).
+rodape_esq: 'Fonte: SENATRAN / CTTU (R23 p. 17) / SAMU (FF p. 13)'

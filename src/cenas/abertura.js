@@ -4,68 +4,63 @@ import { dadosTema } from '../temas.js';
 
 export const id = 'abertura';
 
-/** Monta o HTML da cena dentro de el. */
 export function montar(el) {
   el.innerHTML = `
     <div class="pin">
-      <div class="abertura-fundo" aria-hidden="true">
-        <img class="js-abertura-fundo" alt="" fetchpriority="high" />
+      <div class="pin-foto" aria-hidden="true">
+        <img class="js-foto" alt="" fetchpriority="high" />
       </div>
-      <div class="miolo">
-        <div class="abertura-dateline">
-          <span class="js-dateline-esq"></span>
-          <span class="js-dateline-dir"></span>
-        </div>
-        <div class="abertura-grid">
-          <div>
-            <h1 class="abertura-numero"></h1>
-            <p class="abertura-chamada"></p>
-            <p class="abertura-resumo"></p>
+      <div class="pin-topo">
+        <span><b class="js-indice"></b> <span class="js-topo-esq"></span></span>
+        <span class="js-etiqueta"></span>
+      </div>
+      <div class="pin-centro">
+        <div class="abertura-palco">
+          <h1 class="abertura-numero"></h1>
+          <p class="abertura-chamada"></p>
+          <div class="abertura-trilho" aria-hidden="true">
+            <div class="abertura-trilho__barra"></div>
           </div>
-          <figure class="abertura-figura">
-            <div class="quadro-midia">
-              <img class="js-abertura-img" fetchpriority="high" width="1400" height="788" />
-            </div>
-            <figcaption class="legenda">
-              <span class="js-abertura-legenda"></span>
-              <span class="js-abertura-credito"></span>
-            </figcaption>
-          </figure>
+          <p class="abertura-dica"></p>
         </div>
+      </div>
+      <div class="pin-rodape">
+        <span class="js-rodape-esq"></span>
+        <span class="js-rodape-dir"></span>
       </div>
     </div>`;
 
-  el.querySelector('.js-dateline-esq').textContent = conteudo.dateline_esq;
-  el.querySelector('.js-dateline-dir').textContent = conteudo.dateline_dir;
+  el.querySelector('.js-indice').textContent = conteudo.indice;
+  el.querySelector('.js-topo-esq').textContent = conteudo.topo_esq;
   el.querySelector('.abertura-numero').textContent = conteudo.numero;
   el.querySelector('.abertura-chamada').textContent = conteudo.chamada;
-  el.querySelector('.abertura-resumo').textContent = conteudo.resumo;
+  el.querySelector('.abertura-dica').textContent = conteudo.dica_scroll;
+  el.querySelector('.js-rodape-esq').textContent = conteudo.rodape_esq;
+  el.querySelector('.js-rodape-dir').textContent = conteudo.rodape_dir;
 
-  const imgInline = el.querySelector('.js-abertura-img');
-  const imgFundo = el.querySelector('.js-abertura-fundo');
-  const legenda = el.querySelector('.js-abertura-legenda');
-  const credito = el.querySelector('.js-abertura-credito');
-  imgInline.alt = conteudo.alt;
-
-  const sincronizarMidia = (tema) => {
-    imgInline.src = tema.imagens.abertura;
-    imgFundo.src = tema.imagens.abertura;
-    legenda.textContent = conteudo.legenda[tema.id] || conteudo.legenda.fiel;
-    credito.textContent = tema.credito;
+  const foto = el.querySelector('.js-foto');
+  const etiqueta = el.querySelector('.js-etiqueta');
+  const sincronizar = (tema) => {
+    foto.src = tema.imagens.abertura;
+    etiqueta.textContent = tema.etiqueta;
   };
-
-  sincronizarMidia(dadosTema());
-  window.addEventListener('tema:mudou', (e) => sincronizarMidia(e.detail));
+  sincronizar(dadosTema());
+  window.addEventListener('tema:mudou', (e) => sincronizar(e.detail));
 }
 
-/** Cria a timeline ligada ao scroll. Com movimento reduzido, a cena fica estática. */
 export function animar(el, { reduzido }) {
-  if (reduzido) return;
   const q = gsap.utils.selector(el);
+  if (reduzido) {
+    gsap.set(q('.abertura-trilho__barra'), { scaleX: 1 });
+    return;
+  }
   return gsap
     .timeline({
       scrollTrigger: { trigger: el, start: 'top top', end: 'bottom bottom', scrub: true },
     })
-    .to(q('.abertura-numero'), { y: -28, opacity: 0.55 })
-    .to(q('.abertura-chamada'), { y: -18, opacity: 0.7 }, '<');
+    .to(q('.abertura-numero'), { y: -36, scale: 0.86, opacity: 0.45 }, 0)
+    .to(q('.abertura-chamada'), { y: -22, opacity: 0.3 }, 0.3)
+    .to(q('.abertura-trilho__barra'), { scaleX: 1 }, 0)
+    .to(q('.abertura-dica'), { opacity: 0 }, 0)
+    .to(q('.js-foto'), { scale: 1.08 }, 0);
 }

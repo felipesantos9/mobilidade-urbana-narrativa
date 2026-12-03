@@ -1,43 +1,47 @@
 export const TEMAS = [
   {
     id: 'fiel',
-    rotulo: '01 · Fiel ao Atual',
+    rotulo: '01 · Fiel Cinético',
+    etiqueta: 'Fiel Cinético · Paleta original sem glow',
     imagens: {
       abertura: '/images/propostas/c1-noite-asfalto.jpg',
-      samu: '/images/propostas/c2-corredor-noturno.jpg',
-      coletivo: '/images/propostas/c3-amanhecer-onibus.jpg',
+      moto: '/images/propostas/c2-corredor-noturno.jpg',
+      impacto: '/images/propostas/c2-corredor-noturno.jpg',
+      onibus: '/images/propostas/c3-amanhecer-onibus.jpg',
     },
-    credito: 'Direção visual · Série C (Documental)',
-  },
-  {
-    id: 'prontuario',
-    rotulo: '02 · Prontuário de Asfalto',
-    imagens: {
-      abertura: '/images/propostas/a1-abertura-recife.jpg',
-      samu: '/images/propostas/a2-garupa-asfalto.jpg',
-      coletivo: '/images/propostas/a3-onibus-corredor.jpg',
-    },
-    credito: 'Direção visual · Série A (35mm)',
   },
   {
     id: 'grafia',
-    rotulo: '03 · Grafia do Recife',
+    rotulo: '02 · Grafia em Movimento',
+    etiqueta: 'Grafia em Movimento · Risografia PE',
     imagens: {
       abertura: '/images/propostas/b1-recife-fluxo.jpg',
-      samu: '/images/propostas/b2-piloto-garupa.jpg',
-      coletivo: '/images/propostas/b3-espaco-coletivo.jpg',
+      moto: '/images/propostas/b2-piloto-garupa.jpg',
+      impacto: '/images/propostas/b2-piloto-garupa.jpg',
+      onibus: '/images/propostas/b3-espaco-coletivo.jpg',
     },
-    credito: 'Direção visual · Série B (Risografia)',
+  },
+  {
+    id: 'prontuario',
+    rotulo: '03 · Prontuário & Telemetria',
+    etiqueta: 'Prontuário & Telemetria · Editorial Claro',
+    imagens: {
+      abertura: '/images/propostas/a1-abertura-recife.jpg',
+      moto: '/images/propostas/a1-abertura-recife.jpg',
+      impacto: '/images/propostas/a2-garupa-asfalto.jpg',
+      onibus: '/images/propostas/a3-onibus-corredor.jpg',
+    },
   },
   {
     id: 'plantao',
     rotulo: '04 · Noite de Plantão',
+    etiqueta: 'Noite de Plantão · Foto-cinema noturno',
     imagens: {
       abertura: '/images/propostas/c1-noite-asfalto.jpg',
-      samu: '/images/propostas/c2-corredor-noturno.jpg',
-      coletivo: '/images/propostas/c3-amanhecer-onibus.jpg',
+      moto: '/images/propostas/c2-corredor-noturno.jpg',
+      impacto: '/images/propostas/c2-corredor-noturno.jpg',
+      onibus: '/images/propostas/c3-amanhecer-onibus.jpg',
     },
-    credito: 'Direção visual · Série C (Noturno)',
   },
 ];
 

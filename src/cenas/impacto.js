@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import conteudo from '../../content/cenas/impacto.yaml';
-import { dadosTema } from '../temas.js';
+import { dadosCaminho } from '../caminhos.js';
 
 export const id = 'impacto';
 
@@ -10,9 +10,13 @@ const mapRange = (v, min, max) => clamp((v - min) / (max - min));
 const fmt = (n) => Math.round(n).toLocaleString('pt-BR');
 
 export function montar(el) {
+  el.classList.add('cena-pov');
   el.innerHTML = `
     <div class="pin">
       <div class="impacto-veu js-veu" aria-hidden="true"></div>
+      <svg class="viseira-trinca js-trinca" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M520,260 L410,120 M520,260 L660,150 M520,260 L720,340 M520,260 L340,390 M520,260 L480,520" stroke="rgba(239,236,230,0.45)" stroke-width="1.5" fill="none" />
+      </svg>
       <div class="pin-foto" aria-hidden="true">
         <img class="js-foto" alt="" loading="lazy" />
       </div>
@@ -22,8 +26,8 @@ export function montar(el) {
       </div>
       <div class="pin-centro">
         <div class="impacto-palco js-palco">
-          <div class="impacto-pista" aria-label="Frenagem e corte de impacto que aciona o 192">
-            <svg class="pista-svg" viewBox="0 0 900 180" preserveAspectRatio="xMidYMid meet">
+          <div class="impacto-pista" aria-label="Frenagem e ponto de impacto acionando o 192">
+            <svg class="svg-ajuste" viewBox="0 0 900 180" preserveAspectRatio="xMidYMid meet">
               <line x1="0" y1="90" x2="900" y2="90" stroke="var(--faixa)" stroke-width="3" stroke-dasharray="24 20" />
               <g class="js-obstaculo" transform="translate(560, 12)">
                 <rect x="0" y="0" width="136" height="62" rx="10" fill="var(--carro)" stroke="var(--carro-borda)" stroke-width="2" />
@@ -39,6 +43,13 @@ export function montar(el) {
                 <circle cx="6" cy="0" r="9" fill="var(--fundo)" stroke="var(--osso)" stroke-width="2.5" />
               </g>
             </svg>
+          </div>
+
+          <div class="dialogo-caixa" style="border-left-color: var(--sirene)">
+            <div class="dialogo-linha ativa">
+              <div class="dialogo-voz dialogo-voz--alerta js-radio-voz"></div>
+              <div class="dialogo-texto js-radio-fala"></div>
+            </div>
           </div>
 
           <div class="samu-grade js-samu">
@@ -60,9 +71,11 @@ export function montar(el) {
       </div>
     </div>`;
 
+  el.querySelector('.js-foto').src = conteudo.foto;
   el.querySelector('.js-indice').textContent = conteudo.indice;
-  el.querySelector('.js-topo-esq').textContent = conteudo.topo_esq;
   el.querySelector('.js-topo-dir').textContent = conteudo.topo_dir;
+  el.querySelector('.js-radio-voz').textContent = conteudo.radio_voz;
+  el.querySelector('.js-radio-fala').textContent = conteudo.radio_fala;
   el.querySelector('.js-feridos').textContent = fmt(conteudo.feridos_total);
   el.querySelector('.js-resumo').textContent = conteudo.resumo;
   el.querySelector('.js-sete-rotulo').textContent = conteudo.sete_rotulo;
@@ -79,12 +92,11 @@ export function montar(el) {
     dez.append(item);
   }
 
-  const foto = el.querySelector('.js-foto');
-  const sincronizar = (tema) => {
-    foto.src = tema.imagens.impacto;
+  const sincronizar = (caminho) => {
+    el.querySelector('.js-topo-esq').textContent = caminho.impactoTopo;
   };
-  sincronizar(dadosTema());
-  window.addEventListener('tema:mudou', (e) => sincronizar(e.detail));
+  sincronizar(dadosCaminho());
+  window.addEventListener('caminho:mudou', (e) => sincronizar(e.detail));
 }
 
 export function animar(el, { reduzido }) {
@@ -95,6 +107,7 @@ export function animar(el, { reduzido }) {
   const anel1 = q('.js-anel1')[0];
   const anel2 = q('.js-anel2')[0];
   const veu = q('.js-veu')[0];
+  const trinca = q('.js-trinca')[0];
   const palco = q('.js-palco')[0];
   const samu = q('.js-samu')[0];
   const feridosEl = q('.js-feridos')[0];
@@ -107,6 +120,7 @@ export function animar(el, { reduzido }) {
     freadaEl.setAttribute('stroke-dashoffset', '0');
     anel1.setAttribute('opacity', '0.8');
     anel1.setAttribute('r', '34');
+    trinca.style.opacity = '0.8';
     feridosEl.textContent = fmt(conteudo.feridos_total);
     estadoEl.textContent = conteudo.estados[2];
     dezItens.forEach((item, i) => item.classList.toggle('aceso', i < 7));
@@ -125,17 +139,15 @@ export function animar(el, { reduzido }) {
         'transform',
         `translate(${(110 + aprox * 380 + pos * 14).toFixed(1)}, 90) rotate(${(-pos * 18).toFixed(1)})`,
       );
-
       obsEl.setAttribute(
         'transform',
         `translate(560, ${(12 + mapRange(p, 0.08, 0.32) * 44).toFixed(1)})`,
       );
       freadaEl.setAttribute('stroke-dashoffset', (260 * (1 - mapRange(p, 0.18, 0.38))).toFixed(1));
 
-      // Pulso único e contido (WCAG 2.3.1 seguro, nunca estroboscópico)
       const dist = Math.abs(p - 0.33);
-      const pulso = dist < 0.07 ? (1 - dist / 0.07) * 0.28 : 0;
-      veu.style.opacity = pulso.toFixed(3);
+      veu.style.opacity = (dist < 0.07 ? (1 - dist / 0.07) * 0.28 : 0).toFixed(3);
+      trinca.style.opacity = mapRange(p, 0.31, 0.45).toFixed(2);
 
       const anelP = mapRange(p, 0.3, 0.56);
       anel1.setAttribute('r', (8 + anelP * 54).toFixed(1));
@@ -148,7 +160,7 @@ export function animar(el, { reduzido }) {
 
       const rev = mapRange(p, 0.36, 0.62);
       samu.style.opacity = (0.15 + rev * 0.85).toFixed(3);
-      samu.style.transform = `translateY(${((1 - rev) * 20).toFixed(1)}px)`;
+      samu.style.transform = `translateY(${((1 - rev) * 18).toFixed(1)}px)`;
 
       feridosEl.textContent = fmt(conteudo.feridos_total * mapRange(p, 0.36, 0.88));
       const acesos = Math.round(mapRange(p, 0.45, 0.92) * 7);

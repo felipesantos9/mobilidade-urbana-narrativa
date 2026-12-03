@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import conteudo from '../../content/cenas/moto.yaml';
-import { dadosTema } from '../temas.js';
+import { dadosCaminho } from '../caminhos.js';
 
 export const id = 'moto';
 
@@ -10,82 +10,63 @@ const mapRange = (v, min, max) => clamp((v - min) / (max - min));
 const fmt = (n) => Math.round(n).toLocaleString('pt-BR');
 
 export function montar(el) {
+  el.classList.add('cena-pov');
   el.innerHTML = `
     <div class="pin">
-      <div class="pin-foto" aria-hidden="true">
-        <img class="js-foto" alt="" loading="lazy" />
-      </div>
+      <div class="viseira-mascara" aria-hidden="true"></div>
       <div class="pin-topo">
         <span><b class="js-indice"></b> <span class="js-topo-esq"></span></span>
-        <span class="js-topo-dir"></span>
+        <span class="js-relogio"></span>
       </div>
       <div class="pin-centro">
-        <div class="corredor-grade">
-          <div class="corredor-cabeca">
-            <h2 class="titulo-cena js-titulo"></h2>
-            <div class="odometro">
-              <div class="odometro__num js-frota"></div>
-              <div class="odometro__sub js-ano"></div>
+        <div class="trajeto-grade">
+          <h2 class="titulo-cena js-titulo"></h2>
+
+          <div class="pov-janela">
+            <img class="js-pov-foto" loading="lazy" />
+            <div class="pov-evento js-evento"></div>
+            <div class="painel-hud">
+              <div>
+                <div style="font-size: 9.5px; color: var(--osso-suave)">PAINEL · VELOCIDADE</div>
+                <div class="painel-vel"><span class="js-vel"></span><small>km/h</small></div>
+              </div>
+              <div class="painel-odo">
+                <span style="font-size: 9.5px; color: var(--osso-suave)">FROTA RECIFE (2022–25)</span>
+                <strong class="js-frota"></strong>
+              </div>
             </div>
           </div>
 
-          <div class="pista-janela" aria-label="Moto avançando no corredor entre carros conforme o scroll">
-            <svg class="pista-svg" viewBox="0 0 900 320" preserveAspectRatio="xMidYMid meet">
-              <g class="js-faixas" stroke="var(--faixa)" stroke-width="4" stroke-dasharray="34 28">
-                <line x1="-180" y1="108" x2="1280" y2="108" />
-                <line x1="-180" y1="212" x2="1280" y2="212" />
+          <div class="planta-painel" aria-label="Planta viária sincronizada: moto e garupa no corredor">
+            <svg class="svg-ajuste" viewBox="0 0 900 220" preserveAspectRatio="xMidYMid meet">
+              <g class="js-faixas" stroke="var(--faixa)" stroke-width="3" stroke-dasharray="28 24">
+                <line x1="-180" y1="74" x2="1280" y2="74" />
+                <line x1="-180" y1="146" x2="1280" y2="146" />
               </g>
-              <line x1="0" y1="20" x2="900" y2="20" stroke="var(--ambar)" stroke-width="3" opacity="0.7" />
-              <line x1="0" y1="300" x2="900" y2="300" stroke="var(--ambar)" stroke-width="3" opacity="0.7" />
-
               <g class="js-carros-cima">
-                <rect x="130" y="34" width="128" height="58" rx="10" fill="var(--carro)" stroke="var(--carro-borda)" stroke-width="2" />
-                <rect x="242" y="42" width="6" height="14" fill="var(--sirene)" opacity="0.85" />
-                <rect x="242" y="70" width="6" height="14" fill="var(--sirene)" opacity="0.85" />
-                <rect x="410" y="34" width="136" height="58" rx="10" fill="var(--carro)" stroke="var(--carro-borda)" stroke-width="2" />
-                <rect x="530" y="42" width="6" height="14" fill="var(--sirene)" opacity="0.85" />
-                <rect x="530" y="70" width="6" height="14" fill="var(--sirene)" opacity="0.85" />
-                <rect x="680" y="34" width="128" height="58" rx="10" fill="var(--carro)" stroke="var(--carro-borda)" stroke-width="2" />
-                <rect x="792" y="42" width="6" height="14" fill="var(--sirene)" opacity="0.85" />
-                <rect x="792" y="70" width="6" height="14" fill="var(--sirene)" opacity="0.85" />
+                <rect x="130" y="16" width="124" height="46" rx="8" fill="var(--carro)" stroke="var(--carro-borda)" stroke-width="2" />
+                <rect x="415" y="16" width="132" height="46" rx="8" fill="var(--carro)" stroke="var(--carro-borda)" stroke-width="2" />
+                <rect x="690" y="16" width="124" height="46" rx="8" fill="var(--carro)" stroke="var(--carro-borda)" stroke-width="2" />
               </g>
-
               <g class="js-carros-baixo">
-                <rect x="60" y="228" width="132" height="58" rx="10" fill="var(--carro)" stroke="var(--carro-borda)" stroke-width="2" />
-                <rect x="176" y="236" width="6" height="14" fill="var(--sirene)" opacity="0.85" />
-                <rect x="176" y="264" width="6" height="14" fill="var(--sirene)" opacity="0.85" />
-                <rect x="330" y="228" width="134" height="58" rx="10" fill="var(--carro)" stroke="var(--carro-borda)" stroke-width="2" />
-                <rect x="448" y="236" width="6" height="14" fill="var(--sirene)" opacity="0.85" />
-                <rect x="448" y="264" width="6" height="14" fill="var(--sirene)" opacity="0.85" />
-                <rect x="615" y="228" width="138" height="58" rx="10" fill="var(--carro)" stroke="var(--carro-borda)" stroke-width="2" />
-                <rect x="737" y="236" width="6" height="14" fill="var(--sirene)" opacity="0.85" />
-                <rect x="737" y="264" width="6" height="14" fill="var(--sirene)" opacity="0.85" />
+                <rect x="70" y="158" width="126" height="46" rx="8" fill="var(--carro)" stroke="var(--carro-borda)" stroke-width="2" />
+                <rect x="345" y="158" width="130" height="46" rx="8" fill="var(--carro)" stroke="var(--carro-borda)" stroke-width="2" />
+                <rect x="625" y="158" width="132" height="46" rx="8" fill="var(--carro)" stroke="var(--carro-borda)" stroke-width="2" />
               </g>
-
-              <g class="js-rastro" stroke="var(--sirene)" stroke-width="2.5" stroke-linecap="round" opacity="0">
-                <line x1="20" y1="150" x2="90" y2="150" />
-                <line x1="0" y1="162" x2="78" y2="162" />
-                <line x1="30" y1="174" x2="88" y2="174" />
-              </g>
-
-              <g class="js-moto" transform="translate(95, 160)">
-                <polygon points="62,-5 170,-34 170,34 62,5" fill="var(--ambar)" opacity="0.16" />
-                <rect x="-46" y="-7" width="28" height="14" rx="5" fill="var(--osso)" />
-                <rect x="34" y="-7" width="28" height="14" rx="5" fill="var(--osso)" />
-                <path d="M-32,-10 L26,-11 L44,-6 L44,6 L26,11 L-32,10 Z" fill="var(--sirene)" stroke="var(--osso)" stroke-width="2" />
-                <line x1="32" y1="-22" x2="32" y2="22" stroke="var(--osso)" stroke-width="4" stroke-linecap="round" />
-                <rect x="-46" y="-4" width="5" height="8" fill="var(--sirene)" />
-                <ellipse cx="4" cy="0" rx="14" ry="16" fill="var(--osso)" />
-                <circle cx="9" cy="0" r="10" fill="var(--fundo)" stroke="var(--osso)" stroke-width="2.5" />
+              <g class="js-moto" transform="translate(95, 110)">
+                <polygon points="56,-4 150,-26 150,26 56,4" fill="var(--ambar)" opacity="0.16" />
+                <rect x="-40" y="-6" width="24" height="12" rx="4" fill="var(--osso)" />
+                <rect x="30" y="-6" width="24" height="12" rx="4" fill="var(--osso)" />
+                <path d="M-28,-9 L22,-10 L38,-5 L38,5 L22,10 L-28,9 Z" fill="var(--sirene)" stroke="var(--osso)" stroke-width="2" />
+                <circle cx="6" cy="0" r="9" fill="var(--fundo)" stroke="var(--osso)" stroke-width="2.5" />
                 <g class="js-garupa" opacity="0">
-                  <ellipse cx="-20" cy="0" rx="12" ry="15" fill="var(--osso)" />
-                  <circle cx="-17" cy="0" r="9.5" fill="var(--ambar)" stroke="var(--osso)" stroke-width="2" />
+                  <circle cx="-16" cy="0" r="8.5" fill="var(--ambar)" stroke="var(--osso)" stroke-width="2" />
                 </g>
               </g>
             </svg>
           </div>
 
-          <div class="corredor-falas js-falas"></div>
+          <div class="dialogo-caixa js-dialogos" aria-live="polite"></div>
         </div>
       </div>
       <div class="pin-rodape">
@@ -95,49 +76,73 @@ export function montar(el) {
     </div>`;
 
   el.querySelector('.js-indice').textContent = conteudo.indice;
-  el.querySelector('.js-topo-esq').textContent = conteudo.topo_esq;
-  el.querySelector('.js-topo-dir').textContent = conteudo.topo_dir;
+  el.querySelector('.js-relogio').textContent = conteudo.relogio;
   el.querySelector('.js-titulo').textContent = conteudo.titulo;
+  el.querySelector('.js-evento').textContent = conteudo.eventos[0];
+  el.querySelector('.js-vel').textContent = String(conteudo.vel_inicio);
   el.querySelector('.js-frota').textContent = fmt(conteudo.frota_inicio);
-  el.querySelector('.js-ano').textContent = `${conteudo.rotulo_frota} ${conteudo.anos[0]}`;
-  el.querySelector('.js-rodape-esq').textContent = conteudo.rodape_esq;
   el.querySelector('.js-estado').textContent = conteudo.estados[0];
 
-  const falasEl = el.querySelector('.js-falas');
-  conteudo.falas.forEach((txt, i) => {
-    const p = document.createElement('p');
-    p.className = i === 0 ? 'corredor-fala ativa' : 'corredor-fala';
-    p.textContent = txt;
-    falasEl.append(p);
+  const img = el.querySelector('.js-pov-foto');
+  img.src = conteudo.foto;
+  img.alt = conteudo.alt_foto;
+
+  const dialogosEl = el.querySelector('.js-dialogos');
+  const dadosEls = [];
+  conteudo.dialogos.forEach((d, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = i === 0 ? 'dialogo-linha ativa' : 'dialogo-linha';
+
+    const voz = document.createElement('div');
+    voz.className = d.alerta ? 'dialogo-voz dialogo-voz--alerta' : 'dialogo-voz';
+    voz.textContent = d.voz;
+
+    const texto = document.createElement('div');
+    texto.className = 'dialogo-texto';
+    texto.textContent = d.fala;
+
+    const dado = document.createElement('div');
+    dado.className = 'dialogo-dado';
+    dado.textContent = d.dado;
+    dadosEls.push(dado);
+
+    wrap.append(voz, texto, dado);
+    dialogosEl.append(wrap);
   });
 
-  const foto = el.querySelector('.js-foto');
-  const sincronizar = (tema) => {
-    foto.src = tema.imagens.moto;
+  const sincronizar = (caminho) => {
+    el.querySelector('.js-topo-esq').textContent = caminho.povTopo;
+    el.querySelector('.js-rodape-esq').textContent = caminho.ocultarDadosNoPov
+      ? conteudo.rodape_atos
+      : conteudo.rodape_padrao;
+    dadosEls.forEach((n) => {
+      n.style.display = caminho.ocultarDadosNoPov ? 'none' : 'block';
+    });
   };
-  sincronizar(dadosTema());
-  window.addEventListener('tema:mudou', (e) => sincronizar(e.detail));
+  sincronizar(dadosCaminho());
+  window.addEventListener('caminho:mudou', (e) => sincronizar(e.detail));
 }
 
 export function animar(el, { reduzido }) {
   const q = gsap.utils.selector(el);
+  const povImg = q('.js-pov-foto')[0];
+  const velEl = q('.js-vel')[0];
+  const frotaEl = q('.js-frota')[0];
+  const eventoEl = q('.js-evento')[0];
+  const estadoEl = q('.js-estado')[0];
   const motoEl = q('.js-moto')[0];
   const garupaEl = q('.js-garupa')[0];
-  const rastroEl = q('.js-rastro')[0];
   const faixasEl = q('.js-faixas')[0];
   const cimaEl = q('.js-carros-cima')[0];
   const baixoEl = q('.js-carros-baixo')[0];
-  const frotaEl = q('.js-frota')[0];
-  const anoEl = q('.js-ano')[0];
-  const estadoEl = q('.js-estado')[0];
-  const falas = q('.corredor-fala');
+  const linhas = q('.dialogo-linha');
 
   if (reduzido) {
-    motoEl.setAttribute('transform', 'translate(540, 160)');
-    garupaEl.setAttribute('opacity', '1');
-    rastroEl.setAttribute('opacity', '0.7');
+    povImg.style.transform = 'scale(1.06)';
+    velEl.textContent = String(conteudo.vel_fim);
     frotaEl.textContent = fmt(conteudo.frota_fim);
-    anoEl.textContent = `${conteudo.rotulo_frota} ${conteudo.anos[3]}`;
+    motoEl.setAttribute('transform', 'translate(540, 110)');
+    garupaEl.setAttribute('opacity', '1');
     estadoEl.textContent = conteudo.estados[2];
     return;
   }
@@ -148,32 +153,38 @@ export function animar(el, { reduzido }) {
     end: 'bottom bottom',
     scrub: true,
     onUpdate: ({ progress: p }) => {
-      const motoX = 95 + p * 630;
-      const osc = Math.sin(p * Math.PI * 5) * 4 * (1 - p * 0.4);
-      motoEl.setAttribute('transform', `translate(${motoX.toFixed(1)}, ${(160 + osc).toFixed(1)})`);
+      const zoom = 1 + p * 0.24;
+      const swayX = Math.sin(p * Math.PI * 3) * 10;
+      const lean = Math.sin(p * Math.PI * 3) * 1.8;
+      povImg.style.transform = `scale(${zoom.toFixed(3)}) translateX(${swayX.toFixed(1)}px) rotate(${lean.toFixed(2)}deg)`;
 
-      const dash = -(p * 380) % 62;
-      faixasEl.setAttribute('transform', `translate(${dash.toFixed(1)}, 0)`);
-
-      const aperto = p * 14;
-      cimaEl.setAttribute('transform', `translate(${(-p * 95).toFixed(1)}, ${aperto.toFixed(1)})`);
-      baixoEl.setAttribute(
-        'transform',
-        `translate(${(-p * 70).toFixed(1)}, ${(-aperto).toFixed(1)})`,
+      velEl.textContent = String(
+        Math.round(conteudo.vel_inicio + (conteudo.vel_fim - conteudo.vel_inicio) * p),
+      );
+      frotaEl.textContent = fmt(
+        conteudo.frota_inicio + (conteudo.frota_fim - conteudo.frota_inicio) * p,
       );
 
-      garupaEl.setAttribute('opacity', mapRange(p, 0.42, 0.62).toFixed(2));
-      rastroEl.setAttribute('opacity', mapRange(p, 0.15, 0.7).toFixed(2));
-      rastroEl.setAttribute('transform', `translate(${(motoX - 115).toFixed(1)}, 0)`);
+      const tdX = 95 + p * 620;
+      motoEl.setAttribute(
+        'transform',
+        `translate(${tdX.toFixed(1)}, ${(110 + Math.sin(p * Math.PI * 4) * 3).toFixed(1)})`,
+      );
+      faixasEl.setAttribute('transform', `translate(${(-(p * 360) % 52).toFixed(1)}, 0)`);
+      cimaEl.setAttribute(
+        'transform',
+        `translate(${(-p * 85).toFixed(1)}, ${(p * 10).toFixed(1)})`,
+      );
+      baixoEl.setAttribute(
+        'transform',
+        `translate(${(-p * 65).toFixed(1)}, ${(-p * 10).toFixed(1)})`,
+      );
+      garupaEl.setAttribute('opacity', mapRange(p, 0.38, 0.58).toFixed(2));
 
-      const frota = conteudo.frota_inicio + (conteudo.frota_fim - conteudo.frota_inicio) * p;
-      const anoIdx = Math.min(conteudo.anos.length - 1, Math.floor(p * conteudo.anos.length));
-      frotaEl.textContent = fmt(frota);
-      anoEl.textContent = `${conteudo.rotulo_frota} ${conteudo.anos[anoIdx]}`;
-
-      const idx = p < 0.36 ? 0 : p < 0.7 ? 1 : 2;
+      const idx = p < 0.36 ? 0 : p < 0.72 ? 1 : 2;
+      eventoEl.textContent = conteudo.eventos[idx];
       estadoEl.textContent = conteudo.estados[idx];
-      falas.forEach((f, i) => f.classList.toggle('ativa', i === idx));
+      linhas.forEach((l, i) => l.classList.toggle('ativa', i === idx));
     },
   });
 }

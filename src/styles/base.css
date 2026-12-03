@@ -13,12 +13,8 @@ body {
   line-height: 1.5;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
-  transition:
-    background-color 0.25s ease,
-    color 0.25s ease;
 }
 
-/* Indicador de progresso do scroll */
 .progresso {
   position: fixed;
   top: 0;
@@ -56,74 +52,73 @@ body {
   }
 }
 
-/* Barra discreta de seleção de direções na branch dev */
-.tema-barra {
+/* Barra discreta de seleção dos 4 caminhos na branch dev */
+.caminho-barra {
   position: fixed;
   top: 3px;
   left: 0;
   right: 0;
   z-index: 1200;
-  background: #111317;
-  color: #f3efe8;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 15, 19, 0.95);
+  backdrop-filter: blur(10px);
+  color: var(--osso);
+  border-bottom: 1px solid var(--fio);
   padding: 7px 14px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 6px 12px;
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: var(--mono);
   font-size: 11px;
 }
 
-.tema-barra.oculta {
+.caminho-barra.oculta {
   display: none;
 }
 
-.tema-barra__grupo {
+.caminho-barra__grupo {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
 }
 
-.tema-btn {
+.caminho-btn {
   appearance: none;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(239, 236, 230, 0.16);
   background: transparent;
-  color: rgba(243, 239, 232, 0.8);
+  color: rgba(239, 236, 230, 0.8);
   font-family: inherit;
   font-size: 11px;
   padding: 5px 9px;
   cursor: pointer;
 }
 
-.tema-btn[aria-pressed='true'] {
-  background: #f3efe8;
-  color: #111317;
-  border-color: #f3efe8;
+.caminho-btn[aria-pressed='true'] {
+  background: var(--osso);
+  color: #0e1114;
+  border-color: var(--osso);
   font-weight: 600;
 }
 
-.tema-reabrir {
+.caminho-reabrir {
   position: fixed;
   top: 10px;
   right: 12px;
   z-index: 1201;
-  background: #111317;
-  color: #f3efe8;
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: #0c0f13;
+  color: var(--osso);
+  border: 1px solid var(--fio-forte);
   padding: 5px 10px;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: var(--mono);
   font-size: 11px;
   cursor: pointer;
 }
 
-/* ============================================================
-   CONTRATO SCROLLYTELLING: .cena (altura em historia.yaml) + .pin sticky 100svh
-============================================================ */
+/* Contrato scrollytelling da main: .cena + .pin sticky 100svh */
 .cena {
   position: relative;
-  height: var(--altura, 220svh);
+  height: var(--altura, 260svh);
   border-bottom: 1px solid var(--fio);
 }
 
@@ -134,7 +129,7 @@ body {
   overflow: hidden;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  padding: 56px clamp(16px, 4vw, 44px) 24px;
+  padding: 58px clamp(16px, 4vw, 44px) 26px;
   background: var(--fundo);
   isolation: isolate;
 }
@@ -163,12 +158,8 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: var(--foto-opacidade);
+  opacity: 0.44;
   will-change: transform, opacity;
-}
-
-html[data-tema='grafia'] .pin-foto img {
-  mix-blend-mode: multiply;
 }
 
 .pin-foto::after {
@@ -177,11 +168,28 @@ html[data-tema='grafia'] .pin-foto img {
   inset: 0;
   background: linear-gradient(
     180deg,
-    var(--fundo) 0%,
-    transparent 34%,
-    transparent 66%,
-    var(--fundo) 100%
+    rgba(14, 17, 20, 0.84) 0%,
+    rgba(14, 17, 20, 0.3) 42%,
+    rgba(14, 17, 20, 0.88) 88%,
+    #0e1114 100%
   );
+}
+
+/* Viseira óptica sutil apenas no Caminho 01 ("viseira") */
+.viseira-mascara {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 80px rgba(0, 0, 0, 0.82),
+    inset 0 18px 0 rgba(8, 10, 12, 0.65),
+    inset 0 -18px 0 rgba(8, 10, 12, 0.65);
+}
+
+html[data-caminho='viseira'] .cena-pov .viseira-mascara {
+  display: block;
 }
 
 .pin-topo,
@@ -192,10 +200,12 @@ html[data-tema='grafia'] .pin-foto img {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   font-family: var(--mono);
   font-size: 11px;
   color: var(--osso-suave);
+  position: relative;
+  z-index: 4;
 }
 
 .pin-topo {
@@ -204,13 +214,8 @@ html[data-tema='grafia'] .pin-foto img {
 }
 
 .pin-topo b {
-  color: var(--sirene);
-  font-weight: 600;
-}
-
-html[data-tema='fiel'] .pin-topo b,
-html[data-tema='plantao'] .pin-topo b {
   color: var(--ambar);
+  font-weight: 600;
 }
 
 .pin-rodape {
@@ -221,6 +226,7 @@ html[data-tema='plantao'] .pin-topo b {
 
 .pin-centro {
   position: relative;
+  z-index: 4;
   max-width: 980px;
   width: 100%;
   margin: 0 auto;
@@ -233,182 +239,46 @@ html[data-tema='plantao'] .pin-topo b {
 .titulo-cena {
   font-family: var(--display);
   font-size: clamp(1.9rem, 1.3rem + 2.8vw, 3.5rem);
-  line-height: var(--display-lh);
-  text-transform: var(--display-case);
+  line-height: 0.94;
+  text-transform: uppercase;
   font-weight: 800;
-  max-width: 18ch;
+  letter-spacing: 0.01em;
+  max-width: 19ch;
 }
 
-html[data-tema='prontuario'] .titulo-cena {
-  font-weight: 600;
-}
-
-.pista-svg {
+.svg-ajuste {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-/* ============================================================
-   CENA 1: ABERTURA (192)
-============================================================ */
-.abertura-palco {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-}
-
-.abertura-numero {
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: clamp(7.2rem, 4.5rem + 18vw, 16.5rem);
-  line-height: 0.84;
-  letter-spacing: -0.02em;
-  color: var(--osso);
-  text-shadow: none;
-  will-change: transform, opacity;
-}
-
-html[data-tema='fiel'] .abertura-numero {
-  border-bottom: 6px solid var(--sirene);
-  padding-bottom: 6px;
-}
-
-html[data-tema='prontuario'] .abertura-numero {
-  color: var(--sirene);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-
-html[data-tema='grafia'] .abertura-numero {
-  background: var(--sirene);
-  color: #f6f1e6;
-  padding: 0.08em 0.18em 0.12em;
-  line-height: 1;
-  border: 3px solid #141413;
-  font-size: clamp(5.2rem, 3.2rem + 12vw, 11.5rem);
-}
-
-html[data-tema='plantao'] .abertura-numero {
-  border-left: 5px solid var(--sirene);
-  padding-left: 18px;
-}
-
-.abertura-chamada {
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.85rem);
-  font-weight: 600;
-  max-width: 22ch;
-  line-height: 1.25;
-}
-
-html[data-tema='prontuario'] .abertura-chamada,
-html[data-tema='plantao'] .abertura-chamada {
-  font-family: 'Newsreader', Georgia, serif;
-  font-weight: 400;
-}
-
-.abertura-trilho {
-  width: min(360px, 84vw);
-  height: 4px;
-  background: var(--fio);
-  overflow: hidden;
-  margin-top: 6px;
-}
-
-.abertura-trilho__barra {
-  width: 100%;
-  height: 100%;
-  background: var(--sirene);
-  transform-origin: 50% 50%;
-  transform: scaleX(0.18);
-}
-
-.abertura-dica {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--osso-suave);
-}
-
-/* ============================================================
-   CENA 2: A MOTO ACELERA NO CORREDOR
-============================================================ */
-.corredor-grade {
+/* Diálogo de jogo linear em 1ª pessoa */
+.dialogo-caixa {
   display: grid;
-  grid-template-rows: auto minmax(220px, 46svh) auto;
-  gap: 14px;
-  height: 100%;
-  align-content: center;
+  border-left: 3px solid var(--ambar);
+  padding: 10px 14px;
+  background: rgba(14, 17, 20, 0.82);
+  backdrop-filter: blur(6px);
 }
 
-.corredor-cabeca {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px 24px;
-}
-
-.odometro {
-  font-family: var(--mono);
-  text-align: right;
-}
-
-.odometro__num {
-  font-family: var(--display);
-  font-size: clamp(2.2rem, 1.6rem + 3vw, 4.2rem);
-  line-height: 0.9;
-  font-weight: 800;
-  color: var(--sirene);
-  font-variant-numeric: tabular-nums;
-}
-
-.odometro__sub {
-  font-size: 11px;
-  color: var(--osso-suave);
-  margin-top: 2px;
-}
-
-.pista-janela {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-height: 220px;
-  background: var(--pista);
-  border-top: 2px solid var(--fio-forte);
-  border-bottom: 2px solid var(--fio-forte);
-  overflow: hidden;
-}
-
-.corredor-falas {
-  display: grid;
-}
-
-.corredor-fala {
+.dialogo-linha {
   grid-area: 1 / 1;
-  font-size: clamp(0.88rem, 0.85rem + 0.2vw, 1.04rem);
-  line-height: 1.48;
-  max-width: 60ch;
   opacity: 0;
   transform: translateY(8px);
   pointer-events: none;
   transition:
-    opacity 0.28s ease,
-    transform 0.28s ease;
+    opacity 0.25s ease,
+    transform 0.25s ease;
 }
 
-.corredor-fala.ativa {
+.dialogo-linha.ativa {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .corredor-fala {
+  .dialogo-linha {
     grid-area: auto;
     opacity: 1;
     transform: none;
@@ -416,55 +286,241 @@ html[data-tema='plantao'] .abertura-chamada {
   }
 }
 
-@media (max-width: 520px) {
-  .pin {
-    padding-top: 84px;
-  }
-  .corredor-grade {
-    grid-template-rows: auto minmax(150px, 30svh) auto;
-    gap: 10px;
-  }
-  .onibus-corredor {
-    height: clamp(96px, 14svh, 124px);
-  }
-  .fechamento-foto {
-    max-height: 92px;
-  }
-  .fechamento-texto {
-    font-size: 0.82rem;
-    line-height: 1.38;
-  }
-  .fechamento-fontes {
-    margin-top: 4px;
-    font-size: 9.5px;
-  }
-  .onibus-palco {
-    gap: 8px;
-  }
-  .frases-virada {
-    gap: 6px;
-  }
+.dialogo-voz {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ambar);
+  margin-bottom: 3px;
 }
 
-/* ============================================================
-   CENA 3: IMPACTO E 192
-============================================================ */
+.dialogo-voz--alerta {
+  color: var(--sirene);
+}
+
+.dialogo-voz--onibus {
+  color: var(--azul);
+}
+
+.dialogo-texto {
+  font-family: var(--serif);
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.24rem);
+  line-height: 1.42;
+}
+
+.dialogo-dado {
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--osso-suave);
+}
+
+/* CENA 1: ABERTURA (192) */
+.abertura-palco {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.abertura-pilula {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ambar);
+  border-bottom: 1px solid var(--ambar);
+  padding-bottom: 3px;
+}
+
+.abertura-numero {
+  font-family: var(--display-main);
+  font-weight: 900;
+  font-size: clamp(7.4rem, 4.8rem + 18vw, 16rem);
+  line-height: 0.84;
+  color: var(--osso);
+  text-shadow: none;
+  border-left: 5px solid var(--sirene);
+  padding-left: 16px;
+}
+
+.abertura-chamada {
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 1.02rem + 1.1vw, 1.95rem);
+  max-width: 24ch;
+  line-height: 1.24;
+}
+
+.abertura-resumo {
+  font-size: 0.92rem;
+  color: var(--osso-suave);
+  max-width: 50ch;
+}
+
+.abertura-trilho {
+  width: min(320px, 80vw);
+  height: 3px;
+  background: var(--fio);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.abertura-trilho__barra {
+  width: 100%;
+  height: 100%;
+  background: var(--sirene);
+  transform-origin: 50% 50%;
+  transform: scaleX(0.16);
+}
+
+/* CENA 2: MOTO EM 1ª PESSOA (4 MODOS DE FUSÃO) */
+.trajeto-grade {
+  display: grid;
+  gap: 12px;
+  height: 100%;
+  align-content: center;
+}
+
+.pov-janela {
+  position: relative;
+  width: 100%;
+  height: clamp(180px, 34svh, 310px);
+  overflow: hidden;
+  background: #090b0d;
+  border-top: 1px solid var(--fio-forte);
+  border-bottom: 1px solid var(--fio-forte);
+}
+
+.pov-janela img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  transform-origin: 50% 56%;
+  will-change: transform;
+}
+
+.planta-painel {
+  display: none;
+  background: var(--pista);
+  border-top: 1px solid var(--fio);
+  border-bottom: 1px solid var(--fio-forte);
+  overflow: hidden;
+}
+
+html[data-caminho='viseira'] .pov-janela {
+  height: clamp(230px, 44svh, 380px);
+}
+
+html[data-caminho='dividida'] .pov-janela {
+  height: clamp(135px, 24svh, 210px);
+}
+html[data-caminho='dividida'] .planta-painel {
+  display: block;
+  height: clamp(120px, 20svh, 175px);
+}
+html[data-caminho='dividida'] .painel-hud {
+  display: none;
+}
+
+html[data-caminho='atos'] .pov-janela {
+  height: clamp(250px, 48svh, 410px);
+}
+html[data-caminho='atos'] .painel-hud {
+  display: none;
+}
+
+html[data-caminho='rebobinar'] .pov-janela {
+  height: clamp(165px, 28svh, 240px);
+}
+html[data-caminho='rebobinar'] .planta-painel {
+  display: block;
+  height: clamp(105px, 17svh, 145px);
+}
+
+.pov-evento {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  background: rgba(14, 17, 20, 0.85);
+  border-left: 3px solid var(--sirene);
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+}
+
+.painel-hud {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 8px 12px;
+  background: rgba(10, 12, 15, 0.84);
+  border-top: 2px solid var(--ambar);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.painel-vel {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.8rem);
+  line-height: 0.86;
+  font-variant-numeric: tabular-nums;
+}
+
+.painel-vel small {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ambar);
+  margin-left: 3px;
+}
+
+.painel-odo {
+  text-align: right;
+}
+
+.painel-odo strong {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.2rem);
+  line-height: 0.92;
+  color: var(--sirene);
+  font-variant-numeric: tabular-nums;
+}
+
+/* CENA 3: IMPACTO E 192 */
 .impacto-veu {
   position: absolute;
   inset: 0;
   background: var(--sirene);
   opacity: 0;
   pointer-events: none;
-  z-index: 4;
+  z-index: 6;
+}
+
+.viseira-trinca {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+}
+
+html:not([data-caminho='viseira']) .viseira-trinca {
+  display: none;
 }
 
 .impacto-palco {
   display: grid;
-  gap: 18px;
+  gap: 14px;
 }
 
 .impacto-pista {
-  height: clamp(120px, 20svh, 175px);
+  height: clamp(110px, 19svh, 165px);
   border-top: 1px solid var(--fio);
   border-bottom: 1px solid var(--fio);
   background: var(--pista);
@@ -474,10 +530,10 @@ html[data-tema='plantao'] .abertura-chamada {
 .samu-grade {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 14px;
 }
 
-@media (min-width: 680px) {
+@media (min-width: 660px) {
   .samu-grade {
     grid-template-columns: 1.1fr 0.9fr;
     align-items: end;
@@ -486,7 +542,7 @@ html[data-tema='plantao'] .abertura-chamada {
 
 .samu-numero {
   font-family: var(--display);
-  font-size: clamp(3.2rem, 2.2rem + 5.5vw, 6.2rem);
+  font-size: clamp(3rem, 2.1rem + 5vw, 5.8rem);
   line-height: 0.88;
   font-weight: 800;
   color: var(--sirene);
@@ -495,15 +551,15 @@ html[data-tema='plantao'] .abertura-chamada {
 
 .samu-resumo {
   margin-top: 6px;
-  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
-  max-width: 42ch;
+  font-size: clamp(0.9rem, 0.86rem + 0.2vw, 1.02rem);
+  max-width: 44ch;
 }
 
 .garupa-bloco {
-  padding-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid var(--fio-forte);
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 11.5px;
   display: grid;
   gap: 6px;
 }
@@ -511,8 +567,7 @@ html[data-tema='plantao'] .abertura-chamada {
 .dez-faixa {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 6px;
-  margin-top: 4px;
+  gap: 5px;
 }
 
 .dez-item {
@@ -521,7 +576,7 @@ html[data-tema='plantao'] .abertura-chamada {
   display: grid;
   place-items: center;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--osso-suave);
   transition:
     background-color 0.2s ease,
@@ -535,22 +590,16 @@ html[data-tema='plantao'] .abertura-chamada {
   font-weight: 700;
 }
 
-html[data-tema='grafia'] .dez-item.aceso {
-  border-color: #141413;
-}
-
-/* ============================================================
-   CENA 4: ESCALA 72 : 1
-============================================================ */
+/* CENA 4: ESCALA 72 : 1 */
 .escala-palco {
   display: grid;
-  gap: 16px;
+  gap: 14px;
 }
 
 .escala-abas {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
   margin-top: 6px;
 }
 
@@ -581,7 +630,7 @@ html[data-tema='grafia'] .dez-item.aceso {
 
 .escala-num {
   font-family: var(--display);
-  font-size: clamp(2.8rem, 1.9rem + 4.5vw, 5.4rem);
+  font-size: clamp(2.6rem, 1.8rem + 4.4vw, 5.2rem);
   line-height: 0.88;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -603,7 +652,7 @@ html[data-tema='grafia'] .dez-item.aceso {
 }
 
 .escala-desc {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--osso-suave);
   margin-top: 4px;
 }
@@ -632,10 +681,6 @@ html[data-tema='grafia'] .dez-item.aceso {
   transform: scale(1);
 }
 
-html[data-tema='grafia'] .escala-ponto {
-  border: 1px solid #141413;
-}
-
 .escala-ponto--onibus {
   background: var(--azul);
   outline: 2px solid var(--azul);
@@ -644,43 +689,91 @@ html[data-tema='grafia'] .escala-ponto {
 
 .escala-nota {
   font-size: 12.5px;
-  line-height: 1.5;
+  line-height: 1.48;
   color: var(--osso-suave);
   max-width: 68ch;
 }
 
-/* ============================================================
-   CENA 5: ÔNIBUS E ALTERNATIVA COLETIVA
-============================================================ */
-.onibus-palco {
+/* CENA 5: DESPERTAR NA SOLUÇÃO */
+.despertar-palco {
   display: grid;
-  gap: 16px;
+  gap: 12px;
+}
+
+.faixa-rebobinar {
+  display: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--azul);
+  border-left: 3px solid var(--azul);
+  padding: 4px 10px;
+  background: rgba(91, 141, 239, 0.1);
+}
+
+html[data-caminho='rebobinar'] .faixa-rebobinar {
+  display: block;
+}
+
+.despertar-duplo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 680px) {
+  .despertar-duplo {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 16px;
+  }
+}
+
+.despertar-pov {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0a0d10;
+  border-top: 2px solid var(--azul);
+}
+
+.despertar-pov img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.despertar-palpebra {
+  position: absolute;
+  inset: 0;
+  background: #090b0d;
+  pointer-events: none;
+  opacity: 0;
 }
 
 .onibus-corredor {
-  height: clamp(145px, 24svh, 210px);
+  height: clamp(118px, 18svh, 175px);
   background: var(--pista);
   border-top: 2px solid var(--azul);
-  border-bottom: 2px solid var(--fio-forte);
+  border-bottom: 1px solid var(--fio-forte);
   overflow: hidden;
 }
 
 .frases-virada {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 8px;
 }
 
-@media (min-width: 660px) {
+@media (min-width: 640px) {
   .frases-virada {
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 24px;
   }
 }
 
 .frase-tag {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 10px;
   text-transform: uppercase;
   color: var(--osso-suave);
 }
@@ -689,11 +782,11 @@ html[data-tema='grafia'] .escala-ponto {
   position: relative;
   display: inline-block;
   font-family: var(--display);
-  font-size: clamp(1.85rem, 1.3rem + 2.5vw, 3.2rem);
-  line-height: 0.98;
+  font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.9rem);
+  line-height: 0.96;
   font-weight: 800;
-  text-transform: var(--display-case);
-  margin-top: 4px;
+  text-transform: uppercase;
+  margin-top: 2px;
 }
 
 .frase-risco {
@@ -708,65 +801,40 @@ html[data-tema='grafia'] .escala-ponto {
 }
 
 .frase-nova {
-  color: var(--azul);
-}
-
-html[data-tema='fiel'] .frase-nova,
-html[data-tema='plantao'] .frase-nova {
-  color: var(--osso);
   border-bottom: 4px solid var(--azul);
   padding-bottom: 2px;
 }
 
-.fechamento-faixa {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
-}
-
-@media (min-width: 660px) {
-  .fechamento-faixa {
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 24px;
-  }
-}
-
-.fechamento-foto {
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--pista);
-}
-
-html[data-tema='grafia'] .fechamento-foto {
-  border: 2px solid #141413;
-  background: #f6f1e6;
-}
-
-.fechamento-foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-html[data-tema='grafia'] .fechamento-foto img {
-  mix-blend-mode: multiply;
-}
-
-.fechamento-texto {
-  font-size: 0.95rem;
-  line-height: 1.55;
-}
-
 .fechamento-fontes {
-  margin-top: 8px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--osso-suave);
 }
 
+@media (max-width: 520px) {
+  .pin {
+    padding-top: 84px;
+  }
+  .trajeto-grade,
+  .despertar-palco {
+    gap: 8px;
+  }
+  .despertar-pov {
+    max-height: 106px;
+  }
+  .onibus-corredor {
+    height: 98px;
+  }
+  .dialogo-caixa {
+    padding: 8px 10px;
+  }
+  .dialogo-texto {
+    font-size: 0.92rem;
+    line-height: 1.36;
+  }
+}
+
 :focus-visible {
-  outline: 2px solid var(--sirene);
+  outline: 2px solid var(--ambar);
   outline-offset: 2px;
 }

@@ -1,89 +1,20 @@
-/* Cores e fontes definidas pelo design. Mudar aqui, nunca direto nas cenas. */
-/* 01 · Fiel Cinético: preserva tokens originais do time sem glow neon. */
-:root,
-html[data-tema='fiel'] {
-  --sirene: #e5202e;
-  --azul: #2a62ff;
-  --ambar: #ffb81c;
-  --osso: #f3efe8;
-  --osso-suave: #a6a29a;
-  --fundo: #08090b;
-  --pista: #121419;
-  --faixa: rgba(243, 239, 232, 0.24);
-  --carro: #242832;
-  --carro-borda: rgba(243, 239, 232, 0.28);
-  --fio: rgba(243, 239, 232, 0.16);
-  --fio-forte: rgba(243, 239, 232, 0.5);
-  --display: 'Big Shoulders Display', 'Impact', sans-serif;
-  --corpo: 'Figtree', system-ui, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --display-case: uppercase;
-  --display-lh: 0.88;
-  --foto-opacidade: 0.24;
-}
-
-/* 02 · Grafia em Movimento: risografia e xilogravura de 3 tintas */
-html[data-tema='grafia'] {
-  --sirene: #d63324;
-  --azul: #1b4fd8;
-  --ambar: #e8aa14;
-  --osso: #141413;
-  --osso-suave: #4a463f;
-  --fundo: #f6f1e6;
-  --pista: #ebe3d0;
-  --faixa: rgba(20, 20, 19, 0.32);
-  --carro: #dfd6c1;
-  --carro-borda: #141413;
-  --fio: #141413;
-  --fio-forte: #141413;
-  --display: 'Syne', 'Arial Black', sans-serif;
-  --corpo: 'IBM Plex Sans', system-ui, sans-serif;
-  --mono: 'Space Mono', ui-monospace, monospace;
-  --display-case: none;
-  --display-lh: 1;
-  --foto-opacidade: 0.22;
-}
-
-/* 03 · Prontuário & Telemetria: claro editorial, papel-jornal + foto 35mm */
-html[data-tema='prontuario'] {
-  --sirene: #b51d1d;
-  --azul: #1d4b63;
-  --ambar: #b88000;
-  --osso: #171614;
-  --osso-suave: #5a554e;
-  --fundo: #f4efe6;
-  --pista: #e7dfd1;
-  --faixa: rgba(23, 22, 20, 0.26);
-  --carro: #d9d0c0;
-  --carro-borda: rgba(23, 22, 20, 0.5);
-  --fio: rgba(23, 22, 20, 0.18);
-  --fio-forte: rgba(23, 22, 20, 0.82);
-  --display: 'Newsreader', Georgia, serif;
-  --corpo: 'DM Sans', system-ui, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --display-case: none;
-  --display-lh: 1.02;
-  --foto-opacidade: 0.22;
-}
-
-/* 04 · Noite de Plantão: dark editorial cinematográfico sem neon */
-html[data-tema='plantao'] {
+/* Tokens da main preservados e refinados para a estética Noite de Plantão (sem neon glow). */
+:root {
   --sirene: #df3b2c;
   --azul: #5b8def;
   --ambar: #e5a42b;
   --osso: #efece6;
-  --osso-suave: #98a1ab;
+  --osso-suave: #9aa3ad;
   --fundo: #0e1114;
   --pista: #151a21;
-  --faixa: rgba(229, 164, 43, 0.34);
   --carro: #1c232d;
-  --carro-borda: rgba(239, 236, 230, 0.26);
+  --carro-borda: rgba(239, 236, 230, 0.25);
+  --faixa: rgba(229, 164, 43, 0.34);
   --fio: rgba(239, 236, 230, 0.14);
-  --fio-forte: rgba(239, 236, 230, 0.45);
-  --display: 'Barlow Condensed', 'Impact', sans-serif;
-  --corpo: 'DM Sans', system-ui, sans-serif;
+  --fio-forte: rgba(239, 236, 230, 0.44);
+  --display: 'Barlow Condensed', 'Big Shoulders Display', 'Impact', sans-serif;
+  --display-main: 'Big Shoulders Display', 'Impact', sans-serif;
+  --serif: 'Newsreader', Georgia, serif;
+  --corpo: 'Figtree', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
-  --display-case: uppercase;
-  --display-lh: 0.94;
-  --foto-opacidade: 0.44;
 }

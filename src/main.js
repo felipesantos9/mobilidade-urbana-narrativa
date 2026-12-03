@@ -6,7 +6,7 @@ import * as moto from './cenas/moto.js';
 import * as impacto from './cenas/impacto.js';
 import * as escala from './cenas/escala.js';
 import * as onibus from './cenas/onibus.js';
-import { TEMAS, aplicarTema, temaAtual } from './temas.js';
+import { CAMINHOS, aplicarCaminho, caminhoAtual } from './caminhos.js';
 import './styles/tokens.css';
 import './styles/base.css';
 
@@ -15,32 +15,32 @@ gsap.registerPlugin(ScrollTrigger);
 const cenas = { abertura, moto, impacto, escala, onibus };
 const app = document.querySelector('#app');
 
-const temaInicial = new URLSearchParams(window.location.search).get('tema');
-if (temaInicial) {
-  document.documentElement.dataset.tema = temaInicial;
+const caminhoInicial = new URLSearchParams(window.location.search).get('caminho');
+if (caminhoInicial) {
+  document.documentElement.dataset.caminho = caminhoInicial;
 }
 
-const barra = document.querySelector('#temaBarra');
+const barra = document.querySelector('#caminhoBarra');
 if (barra) {
   const grupo = document.createElement('div');
-  grupo.className = 'tema-barra__grupo';
+  grupo.className = 'caminho-barra__grupo';
   const botoes = [];
 
   const sincronizarBotoes = (ativo) => {
     for (const btn of botoes) {
-      btn.setAttribute('aria-pressed', String(btn.dataset.tema === ativo));
+      btn.setAttribute('aria-pressed', String(btn.dataset.caminho === ativo));
     }
   };
 
-  for (const tema of TEMAS) {
+  for (const caminho of CAMINHOS) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'tema-btn';
-    btn.dataset.tema = tema.id;
-    btn.textContent = tema.rotulo;
+    btn.className = 'caminho-btn';
+    btn.dataset.caminho = caminho.id;
+    btn.textContent = caminho.rotulo;
     btn.addEventListener('click', () => {
-      aplicarTema(tema.id);
-      sincronizarBotoes(tema.id);
+      aplicarCaminho(caminho.id);
+      sincronizarBotoes(caminho.id);
     });
     botoes.push(btn);
     grupo.append(btn);
@@ -48,13 +48,13 @@ if (barra) {
 
   const ocultar = document.createElement('button');
   ocultar.type = 'button';
-  ocultar.className = 'tema-btn';
+  ocultar.className = 'caminho-btn';
   ocultar.textContent = 'Ocultar';
 
   const reabrir = document.createElement('button');
   reabrir.type = 'button';
-  reabrir.className = 'tema-reabrir';
-  reabrir.textContent = 'Direções';
+  reabrir.className = 'caminho-reabrir';
+  reabrir.textContent = 'Caminhos';
   reabrir.hidden = true;
 
   ocultar.addEventListener('click', () => {
@@ -68,7 +68,7 @@ if (barra) {
 
   barra.append(grupo, ocultar);
   document.body.append(reabrir);
-  sincronizarBotoes(temaAtual());
+  sincronizarBotoes(caminhoAtual());
 }
 
 for (const { id, altura } of historia.cenas) {

@@ -1,0 +1,36 @@
+indice: '01'
+secao: Frota registrada no Recife
+titulo: A moto ocupou o espaço deixado pelo ônibus
+texto: >-
+  Na pandemia, quem precisava circular procurou transporte individual. Passado o
+  período crítico, o hábito permaneceu. De dezembro de 2022 a dezembro de 2025,
+  a frota de motos, motonetas e ciclomotores no Recife subiu de 181.507 para
+  218.501 veículos, enquanto os automóveis recuaram 0,8% (de 395.248 para
+  391.893).
+indicadores:
+  - valor: '+20,4%'
+    rotulo: Crescimento da frota de motos (+36.994 veículos em quatro anos)
+    destaque: true
+  - valor: '−0,8%'
+    rotulo: Variação da frota de automóveis no Recife no mesmo intervalo
+    destaque: false
+citacao: Um aumento estimulado pela evasão dos usuários de transporte público.
+citacao_fonte: CTTU / Prefeitura do Recife, Relatório Anual de Segurança Viária 2023 (p. 17)
+grafico_titulo: Motos cadastradas no Recife (dezembro de cada ano)
+grafico_unidade: Moto + motoneta + ciclomotor
+grafico_fonte: 'Fonte: SENATRAN / Gestão de Dados (FF, p. 2)'
+grafico_nota: A série mostra simultaneidade, não causalidade única
+serie:
+  - ano: '2022'
+    valor: '181.507'
+    pct: 83
+  - ano: '2023'
+    valor: '192.532'
+    pct: 88
+  - ano: '2024'
+    valor: '205.405'
+    pct: 94
+  - ano: '2025'
+    valor: '218.501'
+    pct: 100
+    pico: true

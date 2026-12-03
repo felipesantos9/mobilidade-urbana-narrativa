@@ -1,6 +1,16 @@
 # Ordem das cenas e quanto scroll cada uma ocupa.
-# id precisa existir em src/cenas/; altura é o "tempo" da cena (ex.: 200svh).
+# id precisa existir em src/cenas/; altura é o "tempo" da cena (ex.: 180svh).
 titulo: Mobilidade Urbana
+subtitulo: Recife, 2022 a 2025
+creditos: UFPE · Narrativas Inovadoras com Dados (2026.2)
 cenas:
   - id: abertura
-    altura: 200svh
+    altura: 170svh
+  - id: escalada
+    altura: 120svh
+  - id: samu
+    altura: 140svh
+  - id: contraste
+    altura: 130svh
+  - id: coletivo
+    altura: 120svh

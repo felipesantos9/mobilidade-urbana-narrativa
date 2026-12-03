@@ -1,0 +1,59 @@
+indice: '03'
+secao: Moto × Ônibus
+titulo: A diferença nos hospitais e no IML
+texto: >-
+  Ônibus também se envolvem em sinistros (217 em 2022, 187 em 2023 e 206 em
+  2024, segundo os dados abertos da CTTU). Ainda assim, a proteção física para
+  passageiros e motoristas dentro do coletivo produz uma desproporção extrema
+  nas bases de saúde e mortalidade.
+metricas:
+  - id: samu
+    rotulo: 'SAMU / USIATT 2025 (72 : 1)'
+    moto_valor: '2.173'
+    moto_desc: motociclistas levados pelo SAMU às três USIATT do Recife em 2025
+    razao: '72 : 1'
+    onibus_valor: '30'
+    onibus_desc: >-
+      usuários de ônibus levados pelo SAMU no mesmo ano (Restauração, Getúlio
+      Vargas e Otávio de Freitas)
+    escala_nota: >-
+      Cada quadrado vermelho representa 1 motociclista levado pelo SAMU; o
+      quadrado azul representa 1 usuário de ônibus (proporção 72 para 1).
+    moto_n: 72
+    onibus_n: 1
+  - id: hospitais
+    rotulo: 'Hospitais Sentinela 2024 (67 : 1)'
+    moto_valor: '71,7%'
+    moto_desc: dos atendidos nos hospitais sentinela do Recife em 2024 (cerca de 1.754 motociclistas)
+    razao: '67 : 1'
+    onibus_valor: '1,06%'
+    onibus_desc: usuários de ônibus no mesmo recorte hospitalar (cerca de 26 pessoas; planilha ONB registra 25)
+    escala_nota: >-
+      Cada quadrado vermelho representa 1 motociclista atendido em hospital
+      sentinela; o quadrado azul representa 1 ocupante de ônibus (67 para 1 em
+      2024).
+    moto_n: 67
+    onibus_n: 1
+  - id: mortes
+    rotulo: 'Mortes 2022 a 2025 (244 vs 6)'
+    moto_valor: '244'
+    moto_desc: motociclistas mortos no Recife entre 2022 e 2025 (39, 68, 65 e 72 prelim.)
+    razao: '41 : 1'
+    onibus_valor: '6'
+    onibus_desc: >-
+      passageiros e motoristas de ônibus mortos em quatro anos (3 em 2022, 3 em
+      2023, 0 em 2024 e 0 em 2025 prelim.)
+    escala_nota: >-
+      Proporção de mortes de 2022 a 2025 (COMPAT/SDS): cerca de 41
+      motociclistas mortos para cada ocupante de ônibus.
+    moto_n: 41
+    onibus_n: 1
+nota_titulo: Nota de método e transparência
+nota_texto: >-
+  Nos relatórios anuais da CTTU, ocupantes de ônibus são somados aos de carro, o
+  que apaga o transporte coletivo das estatísticas oficiais de vítimas. Os
+  números acima vêm do cruzamento direto das bases COMPAT/SDS, SINATT e USIATT.
+  Limite dos dados: ainda não há série aberta do total de viagens por modal no
+  Recife para calcular a taxa de risco por deslocamento; além disso, a tabela
+  USIATT/SDS reúne remoções aos três hospitais do Recife e pode incluir
+  ocorrências de municípios vizinhos.

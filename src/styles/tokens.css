@@ -1,10 +1,77 @@
 /* Cores e fontes definidas pelo design. Mudar aqui, nunca direto nas cenas. */
-:root {
+/* Padrão (fiel): preserva os tokens originais do time sem glow neon artificial. */
+:root,
+html[data-tema='fiel'] {
   --sirene: #e5202e;
   --azul: #2a62ff;
   --ambar: #ffb81c;
   --osso: #f3efe8;
-  --fundo: #000;
+  --osso-suave: #a6a29a;
+  --fundo: #08090b;
+  --fundo-faixa: #101216;
+  --fio: rgba(243, 239, 232, 0.16);
+  --fio-forte: rgba(243, 239, 232, 0.45);
   --display: 'Big Shoulders Display', 'Impact', sans-serif;
   --corpo: 'Figtree', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --display-case: uppercase;
+  --display-track: 0.01em;
+  --display-lh: 0.9;
+}
+
+/* Alternativa 02: Prontuário de Asfalto (claro documental, fotojornalismo 35mm) */
+html[data-tema='prontuario'] {
+  --sirene: #b51d1d;
+  --azul: #1d4b63;
+  --ambar: #b88000;
+  --osso: #171614;
+  --osso-suave: #5b564f;
+  --fundo: #f4efe6;
+  --fundo-faixa: #eae2d5;
+  --fio: rgba(23, 22, 20, 0.18);
+  --fio-forte: rgba(23, 22, 20, 0.85);
+  --display: 'Newsreader', Georgia, serif;
+  --corpo: 'DM Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --display-case: none;
+  --display-track: -0.025em;
+  --display-lh: 1.05;
+}
+
+/* Alternativa 03: Grafia do Recife (risografia e xilogravura de 3 tintas) */
+html[data-tema='grafia'] {
+  --sirene: #d63324;
+  --azul: #1b4fd8;
+  --ambar: #e8aa14;
+  --osso: #141413;
+  --osso-suave: #49453e;
+  --fundo: #f6f1e6;
+  --fundo-faixa: #ece4d2;
+  --fio: #141413;
+  --fio-forte: #141413;
+  --display: 'Syne', 'Arial Black', sans-serif;
+  --corpo: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'Space Mono', ui-monospace, monospace;
+  --display-case: none;
+  --display-track: -0.035em;
+  --display-lh: 1.02;
+}
+
+/* Alternativa 04: Noite de Plantão (dark editorial cinematográfico sem neon) */
+html[data-tema='plantao'] {
+  --sirene: #df3b2c;
+  --azul: #5b8def;
+  --ambar: #e5a42b;
+  --osso: #efece6;
+  --osso-suave: #98a1ab;
+  --fundo: #0e1114;
+  --fundo-faixa: #14191f;
+  --fio: rgba(239, 236, 230, 0.14);
+  --fio-forte: rgba(239, 236, 230, 0.42);
+  --display: 'Barlow Condensed', 'Impact', sans-serif;
+  --corpo: 'DM Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --display-case: uppercase;
+  --display-track: 0.015em;
+  --display-lh: 0.96;
 }

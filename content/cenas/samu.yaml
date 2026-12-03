@@ -1,0 +1,39 @@
+indice: '02'
+secao: Saúde pública e 192
+titulo: 16.037 feridos pelo SAMU. E os garupas quase dobraram.
+texto: >-
+  Em quatro anos, o SAMU atendeu 16.037 motociclistas feridos no Recife: foram
+  2.985 em 2022, 3.933 em 2023, 4.887 em 2024 e 4.232 em 2025 (alta de 41,8% no
+  período). As mortes registradas pelo COMPAT subiram de 39 em 2022 para 72 em
+  2025 (dado preliminar), somando 244 óbitos.
+tabela_colunas:
+  - Ocupante na moto (SAMU)
+  - '2022'
+  - '2025'
+  - Variação
+linhas:
+  - grupo: Garupas (passageiros)
+    v2022: '532'
+    v2025: '1.036'
+    delta: '+94,7%'
+    destaque: true
+  - grupo: Pilotos (condutores)
+    v2022: '2.301'
+    v2025: '3.107'
+    delta: '+35,0%'
+    destaque: false
+tabela_fonte: >-
+  Fonte: Base SAMU (FF, p. 12 e p. 13). Os feridos na garupa cresceram quase
+  três vezes mais rápido que os pilotos.
+proporcao_titulo: 7 em cada 10
+proporcao_texto: >-
+  feridos no trânsito atendidos no Recife são motociclistas. Nos hospitais
+  sentinela em 2024, eles somaram 71,7% das entradas (COMPAT/SINATT, C24 p. 2).
+proporcao_hits: 7
+proporcao_total: 10
+legenda:
+  fiel: 'Corredor estreito sob chuva no Recife: exposição direta traduzida em 16.037 chamados ao 192.'
+  prontuario: 'Capacete próximo à faixa amarela no asfalto molhado: sete em cada dez feridos são motociclistas.'
+  grafia: 'Piloto e garupa em velocidade: feridos na garupa cresceram 94,7% em quatro anos.'
+  plantao: 'Trânsito parado sob chuva fina: motociclistas avançam no corredor estreito entre carros.'
+alt: Registro editorial sobre vulnerabilidade de motociclistas e garupas no Recife

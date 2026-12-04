@@ -1932,6 +1932,168 @@
         font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.3rem);
         line-height: 1.45;
       }
+
+      /* ============================================================
+         CAPA E CRÉDITOS DA HISTÓRIA (mesmo fundo: foto da moto escurecida)
+         Título e indicador de rolagem no padrão da abertura da Parte 2 v4
+         (.open-num, .open-chamada, .open-road-preview, .scroll-hint).
+      ============================================================ */
+      .capa .pin-photo img {
+        opacity: 0.3;
+      }
+
+      .capa-c,
+      .cred-c {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 760px;
+        padding: 0 20px;
+      }
+
+      .capa-c {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        text-align: center;
+      }
+
+      .capa-c h1 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        font-weight: inherit;
+      }
+
+      .capa-titulo {
+        font-family: var(--font-display);
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: clamp(3rem, 1.8rem + 7vw, 6.4rem);
+        line-height: 0.9;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        border-left: 5px solid var(--accent);
+        padding-left: 18px;
+        text-align: left;
+      }
+
+      .capa-sub {
+        font-family: 'Newsreader', Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(1.15rem, 0.95rem + 1vw, 1.7rem);
+        line-height: 1.3;
+        max-width: 30ch;
+        color: var(--ink);
+      }
+
+      .capa-barra {
+        width: min(360px, 80vw);
+        height: 4px;
+        background: var(--rule);
+        position: relative;
+        overflow: hidden;
+        margin-top: 6px;
+      }
+
+      .capa-barra i {
+        position: absolute;
+        inset: 0;
+        background: var(--accent);
+        transform: scaleX(0.18);
+      }
+
+      .capa-dica {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      /* ---------- créditos ---------- */
+      .cred-c {
+        opacity: 0;
+        max-height: 100%;
+        overflow-y: auto;
+        color: var(--ink);
+      }
+
+      .cred-proj {
+        font-family: var(--font-display);
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: clamp(1.7rem, 1.2rem + 2.4vw, 2.6rem);
+        line-height: 0.92;
+        border-left: 5px solid var(--accent);
+        padding-left: 14px;
+        margin-bottom: 22px;
+      }
+
+      .cred-c h2 {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--signal);
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: 6px;
+        margin: 18px 0 10px;
+      }
+
+      .cred-grupo {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(200px, 42vw), 1fr));
+        gap: 8px 18px;
+      }
+
+      .cred-grupo li,
+      .cred-prof li {
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+
+      .cred-grupo span {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 400;
+        color: var(--ink-muted);
+        margin-top: 2px;
+      }
+
+      .cred-c p {
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+
+      .cred-prof {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 22px;
+      }
+
+      body.ajuste #capa,
+      body.ajuste #creditos {
+        display: none;
+      }
+
+      @media (max-width: 600px) {
+        .capa-c,
+        .cred-c {
+          align-self: center;
+          padding: 20px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1949,6 +2111,35 @@
     <!-- ============================================================
          PARTE 1 · A HISTÓRIA (protótipo de alta fidelidade dos designers)
     ============================================================ -->
+
+    <!-- Capa da história: título e indicador de rolagem -->
+    <section id="capa" class="h-cena capa" data-cap="Abertura" aria-labelledby="capa-h1">
+      <div class="h-pin">
+        <div class="pin-photo" aria-hidden="true"><img data-foto="moto" alt="" /></div>
+        <div class="pin-top">
+          <span>UFPE · Narrativas Inovadoras com Dados na Comunicação Digital</span
+          ><span>Recife, 2022–2025</span>
+        </div>
+        <div class="h-stage">
+          <div class="capa-c">
+            <h1 id="capa-h1">
+              <span class="capa-titulo">Quando todos querem chegar:</span>
+              <span class="capa-sub"
+                >os impactos dos sinistros de moto e ônibus na saúde e na segurança do Recife</span
+              >
+            </h1>
+            <div class="capa-barra" aria-hidden="true"><i id="capa-barra"></i></div>
+            <p class="capa-dica" id="capa-dica">Role para começar ↓</p>
+          </div>
+        </div>
+        <div class="pin-foot">
+          <span
+            >Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife ·
+            TomTom</span
+          ><span>Entrevistas: Gustavo Sales · Petrus Moura · Jackeline Diniz</span>
+        </div>
+      </div>
+    </section>
 
     <section id="s1" class="h-cena" data-cap="História" aria-label="A moto nas ruas do Recife">
       <div class="h-pin">
@@ -2099,6 +2290,48 @@
             >Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife ·
             TomTom</span
           ><span>Entrevistas: Gustavo Sales · Petrus Moura · Jackeline Diniz</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Créditos: fecham a história, antes da tela do 192 que leva aos dados -->
+    <section id="creditos" class="h-cena capa" data-cap="Créditos" aria-labelledby="cred-h">
+      <div class="h-pin">
+        <div class="pin-photo" aria-hidden="true"><img data-foto="moto" alt="" /></div>
+        <div class="pin-top">
+          <span><b>01</b> A história · Mobilidade urbana no Recife</span><span>Créditos</span>
+        </div>
+        <div class="h-stage">
+          <div class="cred-c" id="cred-c">
+            <p class="cred-proj" id="cred-h">Quando todos querem chegar</p>
+            <h2>Integrantes do grupo</h2>
+            <ul class="cred-grupo">
+              <li>Clara Oliveira<span>Jornalismo</span></li>
+              <li>Lorena Mota<span>Jornalismo</span></li>
+              <li>Sophia Reis<span>Jornalismo</span></li>
+              <li>Felipe Durant<span>Computação</span></li>
+              <li>Beatriz Santana<span>Jornalismo</span></li>
+              <li>Maria Eduarda Lins<span>Jornalismo</span></li>
+              <li>Eduardo Matos<span>Computação</span></li>
+              <li>Larissa Gabrielly<span>Jornalismo</span></li>
+              <li>Clarissa Barcia<span>Design</span></li>
+              <li>João Pedro Marinho<span>Computação</span></li>
+              <li>João Pedro Freitas<span>Jornalismo</span></li>
+              <li>Felipe Santos<span>Computação</span></li>
+            </ul>
+            <h2>Disciplina</h2>
+            <p>Narrativas Inovadoras com Dados na Comunicação Digital</p>
+            <h2>Professores</h2>
+            <ul class="cred-prof">
+              <li>Nivan Ferreira</li>
+              <li>Guilherme Ranoya</li>
+              <li>Rodrigo Cunha</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pin-foot">
+          <span>UFPE · Narrativas Inovadoras com Dados na Comunicação Digital</span
+          ><span>Recife, 2022–2025</span>
         </div>
       </div>
     </section>
@@ -3508,7 +3741,20 @@
       const C2 = { sec: $('#s2'), pin: $('#s2 .h-pin'), total: 2.6, beats: [] };
       const C4 = { sec: $('#s4'), pin: $('#s4 .h-pin'), total: 6.2, beats: [] };
       const C6 = { sec: $('#fim'), pin: $('#fim .h-pin'), total: 1.6, beats: [] };
-      const CENAS = [C1, C2, C3, C4, C5, C6];
+      const C0 = { sec: $('#capa'), pin: $('#capa .h-pin'), total: 0.8, beats: [] };
+      const C7 = { sec: $('#creditos'), pin: $('#creditos .h-pin'), total: 1.6, beats: [] };
+      const CENAS = [C0, C1, C2, C3, C4, C5, C7, C6];
+      // capa: a barra se estende e a dica some ao começar a rolar; créditos: entram em fusão
+      const capaBarra = $('#capa-barra'),
+        capaDica = $('#capa-dica'),
+        credC = $('#cred-c');
+      C0.extra = (u) => {
+        capaBarra.style.transform = `scaleX(${0.18 + 0.82 * suave(seg(u, 0, 0.8))})`;
+        capaDica.style.opacity = 1 - suave(seg(u, 0, 0.35));
+      };
+      C7.extra = (u) => {
+        credC.style.opacity = suave(seg(u, 0.1, 0.7));
+      };
       Object.keys(POS).forEach(aplicar);
       ligarImgs(document);
 

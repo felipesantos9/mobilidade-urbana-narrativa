@@ -4,6 +4,8 @@ Base: o Google Doc "TEXTOS MOBILIDADE URBANA E TRANSPORTE PÚBLICO" (aba "Prelim
 
 **Pendências consolidadas em [`PENDENCIAS.md`](PENDENCIAS.md).**
 
+**Atualização 2 (04/12/2026):** entraram os 8 trechos do Thiago, as descrições do INSS e a separação de "Diante disso…" e "E como é possível…". Conferência com o roteiro: todo o texto roteirizado está na página; fora do roteiro só fica o parágrafo da Alepe (decisão pendente). As linhas **FALTA** abaixo sobre esses trechos ficam como histórico.
+
 **Atualização (04/12/2026):** os textos que **já existiam** na história foram trocados pelas versões do roteiro (narração, falas, cargos, card `w2`, destaques e fala final da Jackeline). Os itens marcados **FEITO** abaixo saíram desse ajuste. Os trechos que só existem no roteiro (Thiago, Cepam, TomTom, INSS e as falas 1 e 2 da Jackeline) continuam **FALTA**. O parágrafo da Alepe e o card `l1`, que não estão no roteiro, foram mantidos até sua decisão.
 
 Os textos ficam em `_textos-roteiro.js`, a peça do gerador que monta `ATO1`, `ATO2`, `ATO4` e `FALA_FINAL`.

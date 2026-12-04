@@ -46,22 +46,23 @@ A história ainda tem mais texto que imagem. Pela ordem de impacto e esforço:
 - [ ] **[eu]** **Mortes 39 → 72:** duas barras ou duas colunas de ícones dentro da moto parada (Ato 2), com o 244 no total. Esforço baixo.
 - [ ] **[eu]** **Faixa exclusiva da Antônio de Góes:** diagrama de 6 faixas (1 azul, 5 cinzas) e "5× mais pessoas" ao lado da fala do Gustavo no ônibus. Esforço médio.
 - [ ] **[eu]** **Velocímetro vivo:** o número do velocímetro sobe com a rolagem até a queda. Esforço médio. Fica melhor com as camadas do Gemini (item 6).
-- [ ] **[você]** **Trajeto do Thiago:** linha com os 4 ônibus (Alto da Bondade → TI Xambá → Encruzilhada → TI Macaxeira → Dois Irmãos) e "2 h de ônibus × 20 min de moto". Depende do texto do Thiago entrar (item 3).
-- [ ] **[você]** **INSS:** 3 marcos numa linha (afastamento a partir do 16º dia → auxílio-acidente → aposentadoria por incapacidade). Depende do texto do INSS entrar.
+- [ ] **[você]** **Trajeto do Thiago:** linha com os 4 ônibus (Alto da Bondade → TI Xambá → Encruzilhada → TI Macaxeira → Dois Irmãos) e "2 h de ônibus × 20 min de moto". O texto do Thiago já entrou.
+- [ ] **[você]** **INSS:** 3 marcos numa linha (afastamento a partir do 16º dia → auxílio-acidente → aposentadoria por incapacidade). O texto do INSS já entrou.
 - [x] **Tríade educação · fiscalização · legislação:** lista com marcação no texto da solução, antes da fala final da Jackeline (vem do `index (6)`).
 - [x] **Discos nos mostradores:** o anel de cada dado do guidão se preenche na proporção do número (vem do `index (6)`).
 
 ## 3. Conteúdo do roteiro que ainda falta na história
 
-- [ ] **[você]** Página inicial "com imagem de fundo que pode ser uma rua" + abertura do Thiago. Falta a imagem. Sem essa abertura, o primeiro parágrafo ("para atender a essas necessidades") fica sem referência.
-- [ ] **[eu]** Thiago: trajeto de 4 ônibus em 2 h e a decisão pela moto (20 min).
-- [ ] **[eu]** Thiago: "o ônibus virou sinônimo de desgaste…".
-- [ ] **[eu]** Thiago: cuidados e percepção de perigo.
-- [ ] **[eu]** Thiago: desatenção dos motoristas e falta de espaço para o ônibus.
+- [x] Abertura do Thiago ("Todos os dias, Thiago Castro sai de casa…") como primeira narração da moto; a frase do `index (6)` que ocupava o lugar dela saiu.
+- [ ] **[você]** Página inicial "com imagem de fundo que pode ser uma rua": a capa usa a foto da moto escurecida até haver a imagem da rua.
+- [x] Thiago: trajeto de 4 ônibus em 2 h e a decisão pela moto (20 min), em três narrações depois da 1ª fala do Gustavo.
+- [x] Thiago: "o ônibus virou sinônimo de desgaste…" (com "Apesar das facilidades…", como no roteiro).
+- [x] Thiago: cuidados e percepção de perigo, depois do card de feridos (`w3`).
+- [x] Thiago: desatenção dos motoristas e falta de espaço para o ônibus, depois da 2ª fala da Jackeline.
 - [x] Parágrafo "E se, em vez de termos um trânsito centrado…" na tela da reflexão (vem do `index (6)`).
 - [x] INSS (3 benefícios, só os nomes), "Diante disso…", "E como é possível…" e a solução segundo a Jackeline, com os textos do roteiro na estrutura do `index (6)`.
-- [ ] **[você]** INSS: o roteiro descreve cada benefício; o `index (6)` lista só os nomes. Manter a lista curta ou pôr as descrições?
-- [ ] **[eu]** "Para Thiago, isso já é um fato…" (depende do Thiago).
+- [x] INSS com as descrições do roteiro: cada benefício numa narração própria (como lista, os três ocupariam meia tela no celular). "Diante disso…" e "E como é possível…" em narrações separadas, como no roteiro.
+- [x] "Para Thiago, isso já é um fato…", depois da solução da Jackeline e antes da fala final.
 - [x] Cards do guidão w1, w3, w4 (de volta, com o texto do roteiro) e w5 TomTom (novo) — `d925f3e`.
 - [x] Bloco Cepam: texto, duas falas da Jackeline e CTTU/TomTom — `d925f3e`.
 - [x] Textos existentes trocados pelas versões do roteiro — `a042a4a`.
@@ -152,16 +153,16 @@ A Parte 1 agora é gerada do `index (6).html`. Tudo o que já existia continua: 
 
 **Divergências do `index (6)` com o roteiro (ficou o roteiro, salvo onde indicado):**
 
-| Trecho                                 | `index (6)`                                                 | Roteiro / o que ficou                                                 | Decisão                                      |
-| -------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------- |
-| Abertura                               | "Todos os dias, recifenses saem de casa…" + "A cada ano, …" | 1ª frase do `index (6)` (o Thiago ainda não entrou) + 2ª do roteiro   | [ ] **[você]** confirmar até o Thiago entrar |
-| Card w1                                | +20,4%, fonte "Samu e Compat"                               | +20,38%, Senatran (a frota é dado da Senatran)                        | [ ] **[você]**                               |
-| Card w2                                | +5,51%, 172.210 → 181.693, CTTU                             | +6,07%, 181.507 → 192.532, Senatran                                   | [ ] **[você]**                               |
-| "Mais que isso, as motos se tornaram…" | parágrafo novo                                              | Fora (não está no roteiro)                                            | [ ] **[você]**                               |
-| Parágrafo do Cepam                     | trocado por "Diante do apresentado, é inegável…"            | Parágrafo do Cepam do roteiro                                         | [ ] **[você]**                               |
-| Samu, Petrus                           | "mais de 16 mil"; "oito vezes / 57 vezes"                   | 16.037; textos do roteiro                                             | [ ] **[você]**                               |
-| Fechamento                             | um piso só "Diante disso… Com educação…"                    | "Diante disso…" e a solução da Jackeline em pisos separados (roteiro) | [ ] **[você]**                               |
-| Petrus, cargo                          | "…médico-cirurgião de trauma"                               | "…na área de trauma" (roteiro)                                        | —                                            |
+| Trecho                                 | `index (6)`                                                 | Roteiro / o que ficou                                                                           | Decisão           |
+| -------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------- |
+| Abertura                               | "Todos os dias, recifenses saem de casa…" + "A cada ano, …" | Abertura do Thiago + 2ª frase do roteiro                                                        | ✓ roteiro (04/12) |
+| Card w1                                | +20,4%, fonte "Samu e Compat"                               | +20,38%, Senatran (a frota é dado da Senatran)                                                  | [ ] **[você]**    |
+| Card w2                                | +5,51%, 172.210 → 181.693, CTTU                             | +6,07%, 181.507 → 192.532, Senatran                                                             | [ ] **[você]**    |
+| "Mais que isso, as motos se tornaram…" | parágrafo novo                                              | Fora (não está no roteiro)                                                                      | [ ] **[você]**    |
+| Parágrafo do Cepam                     | trocado por "Diante do apresentado, é inegável…"            | Parágrafo do Cepam do roteiro                                                                   | [ ] **[você]**    |
+| Samu, Petrus                           | "mais de 16 mil"; "oito vezes / 57 vezes"                   | 16.037; textos do roteiro                                                                       | [ ] **[você]**    |
+| Fechamento                             | um piso só "Diante disso… Com educação…"                    | "Diante disso…", "E como é possível…" e a solução da Jackeline em narrações separadas (roteiro) | ✓ roteiro (04/12) |
+| Petrus, cargo                          | "…médico-cirurgião de trauma"                               | "…na área de trauma" (roteiro)                                                                  | —                 |
 
 ## 10. Som da história
 

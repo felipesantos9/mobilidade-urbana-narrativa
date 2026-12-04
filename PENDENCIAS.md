@@ -24,6 +24,7 @@ Arquivo vivo: cada item é marcado com `[x]` assim que é resolvido, e o commit 
   - O movimento da moto no Ato 1.
   - Novidades do `index (6)`: discos com anel sobre os mostradores, texto digitado ao rolar, números em destaque, listas com marcação e falas divididas em vários balões.
   - Narração do ônibus com a mesma estética da moto: faixa no topo, digitada ao rolar e subindo de baixo (antes era caixa no piso com borda azul, aparecendo inteira).
+  - Gráfico de vítimas no transporte coletivo (`l2`) parado por mais tempo: agora fica completo por cerca de 1,25 tela de rolagem (antes sumia logo depois de as barras terminarem de crescer). Dizer se ainda está curto ou ficou longo.
 - [ ] **[você]** Aprovar o texto da tela final. Ele foi **escrito por mim** e não está no roteiro: "192" + "Agora, os dados por trás dessa história" + botão "Ver os dados ↓". Fica `PENDENTE`.
 - [ ] **[você]** Decidir se o parágrafo da Alepe (750 mil → 1,3 milhão de passageiros) e o card `l1` ficam:
   - Os dois **não estão no roteiro**. Estão como no `index (6)`: texto da Alepe revisto pelos designers ("Logo, existe a demanda pelo transporte coletivo…") e `l1` = +34,1% (6.717 → 9.010 ônibus e micro-ônibus, Senatran), que antes era +34,62%.

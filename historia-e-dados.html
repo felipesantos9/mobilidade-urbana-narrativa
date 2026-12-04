@@ -3430,7 +3430,7 @@
           const el = document.createElement('div');
           if (b.t === 'w') {
             const d = WDEF[b.w];
-            b.dur = 0.9;
+            b.dur = d.chart ? 2.2 : 0.9;
             el.dataset.id = d.pos;
             b.d = d;
             if (d.chart) {

@@ -2833,7 +2833,7 @@
             el.className = 'fala ' + q.lado;
             el.innerHTML =
               avatarHTML(q) +
-              `<div class="balao"><div class="cab"><b>${q.nome}</b>${b.primeira ? `<span>${q.cargo}</span>` : ''}</div><div class="partes">${partes}</div></div>`;
+              `<div class="balao"><div class="cab"><b>${q.nome}</b><span>${q.cargo}</span></div><div class="partes">${partes}</div></div>`;
           }
           camada.appendChild(el);
           ligarImgs(el);

@@ -15,7 +15,9 @@ As outras versões em HTML (propostas visuais, fusão POV e transições) foram 
 
 **História (protótipo)**
 
-- O texto, as falas, as posições dos cards (`POS`) e o motor de scroll estão iguais ao protótipo.
+- O texto, as falas e o motor de scroll estão iguais ao protótipo. O roteiro aprovado já pede mudanças: veja [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md).
+- **Fundos:** `assets/historia/moto-pov-noite.jpg` (Atos 1 e 2) e `assets/historia/onibus-interior.jpg` (Atos 3 e 4). Eles vão embutidos no HTML (`const FOTOS`), e os cards da moto (`POS.wE`/`POS.wD`) foram recalibrados sobre os mostradores dessa foto.
+- **Movimento da moto (Ato 1):** zoom no ponto de fuga com o painel parado por cima, balanço leve, vibração e rajadas que seguem a velocidade da rolagem. Com movimento reduzido, fica só um zoom lento.
 - O visual segue o sistema da Parte 2, elemento por elemento:
 
 | Elemento                | Como ficou (igual à Parte 2)                                                                                                                                                      |
@@ -70,7 +72,9 @@ Para recolocar um card, basta voltar a entrada dele em `WDEF` e o `w: '…'` no 
 
 ## Pendências
 
-- **Imagens da história:** `moto.jpg`, `onibus.jpg`, `gustavo.png` e `petrus.png` não estão no repositório. Colocadas ao lado do HTML, elas aparecem. Sem elas, ficam os fundos e avatares provisórios, agora em tons noturnos.
-- **Números divergentes:** 218.500 contra 218.501, e 57× contra 41:1. Quem decide é a equipe de dados.
+- **Retratos:** `gustavo.png` e `petrus.png` ainda não estão no repositório (aparece o vetor provisório). O roteiro também pede `jackeline.png`.
+- **Fundo da moto em camadas:** os prompts do Gemini estão em [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md) (seção 5).
+- **Roteiro aprovado:** textos, falas e cenas que faltam estão listados em [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md) (seção 2).
+- **Números divergentes:** 218.500 contra 218.501, e 57× contra 41:1. O roteiro aprovado resolve os dois (218.501 e ≈ 40,7×), mas o texto da história ainda traz os valores antigos.
 - **Transição entre as partes:** ainda não começou.
 - **Validação visual:** celular, zoom e movimento reduzido estão `PENDENTE`.

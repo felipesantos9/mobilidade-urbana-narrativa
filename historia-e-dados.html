@@ -1364,68 +1364,20 @@
         opacity: 0;
       }
 
-      /* ---------- Encerramento: escuro, com o mesmo topo das cenas ---------- */
-      #fim {
-        background: var(--bg);
-        color: var(--ink);
-        min-height: 100svh;
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-        padding: 24px clamp(16px, 4vw, 44px) calc(44px + env(safe-area-inset-bottom));
+      /* ---------- Fechamento da história: tela no padrão do 192, antes dos dados ---------- */
+      #emerg-fim::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(ellipse at 50% 58%, rgba(223, 59, 44, 0.14), transparent 62%);
+        pointer-events: none;
       }
 
-      #fim .miolo {
-        width: 100%;
-        max-width: 640px;
-        margin: auto;
-      }
-
-      #fim .kicker {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--signal);
-        margin-bottom: 20px;
-      }
-
-      #fim .fala {
-        position: static;
-        opacity: 1;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-      }
-
-      #fim .avatar {
-        width: 100px;
-        height: 124px;
-      }
-
-      #fim .balao {
-        font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
-        line-height: 1.5;
-        padding: 18px 20px;
-        width: 100%;
-      }
-
-      #fim .cab b {
-        font-size: 1.4rem;
-      }
-
-      #fim .cab span {
-        font-size: 10.5px;
-      }
-
-      /* igual ao .closing-sources */
-      #fim .credito {
-        margin-top: 32px;
-        font-family: var(--font-mono);
-        font-size: 10.5px;
-        color: var(--ink-muted);
-        border-top: 1px solid var(--rule);
-        padding-top: 10px;
+      .acoes button#ver-dados {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
       }
 
       .rev {
@@ -1778,12 +1730,24 @@
     </section>
 
     <!-- ATO 5 — Encerramento -->
-    <section id="fim" class="h-cena" aria-label="Encerramento">
-      <div class="pin-top">
-        <span><b>01</b> A história · Mobilidade urbana no Recife</span
-        ><span>A seguir: os dados</span>
+    <section id="fim" class="h-cena" aria-label="Fim da história: a seguir, os dados">
+      <div class="h-pin" id="emerg-fim">
+        <div class="pin-top">
+          <span><b>01</b> A história · Mobilidade urbana no Recife</span
+          ><span>A seguir: os dados</span>
+        </div>
+        <div class="h-stage">
+          <div class="em-c" id="fim-c">
+            <div class="num">192</div>
+            <p>Agora, os dados por trás dessa história</p>
+            <div class="acoes"><button id="ver-dados" type="button">Ver os dados ↓</button></div>
+          </div>
+        </div>
+        <div class="pin-foot">
+          <span>Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife</span
+          ><span>Entrevistas: Gustavo Sales · Petrus Moura · Jackeline Diniz</span>
+        </div>
       </div>
-      <div class="miolo" id="fim-miolo"></div>
     </section>
 
     <!-- ============================================================
@@ -2587,14 +2551,36 @@
         svg: '',
       };
 
-      // Saíram w1 (+20,4% frota), w3 (+41,8% feridos) e w4 (+84,6% mortes): a Parte 2
-      // mostra esses números nas cenas "A frota" e "O 192".
       const WDEF = {
+        w1: {
+          pos: 'wE',
+          n: '+20,38%',
+          c: 'na frota de veículos de duas rodas (2022–2025)',
+          f: 'Senatran',
+        },
         w2: {
           pos: 'wD',
           n: '+6,07%',
           c: 'na frota de duas rodas: 181.507 (2022) → 192.532 (2023)',
           f: 'Senatran',
+        },
+        w3: {
+          pos: 'wE',
+          n: '+41,8%',
+          c: 'motociclistas feridos: 2.985 (2022) → 4.232 (2025)',
+          f: 'Samu',
+        },
+        w4: {
+          pos: 'wD',
+          n: '+84,6%',
+          c: 'nas vítimas fatais · 244 motociclistas mortos em quatro anos',
+          f: 'Compat',
+        },
+        w5: {
+          pos: 'wE',
+          n: '64,7%',
+          c: 'de congestionamento · cerca de 130 horas perdidas por ano no horário de pico',
+          f: 'TomTom (2025)',
         },
         l1: {
           pos: 'cL1',
@@ -2612,11 +2598,12 @@
       ];
 
       // Textos conforme o roteiro aprovado ("TEXTOS MOBILIDADE URBANA E TRANSPORTE PÚBLICO", aba Preliminar).
-      // Só os trechos que já existiam no protótipo; os trechos novos do roteiro (Thiago, Cepam, INSS…) ainda não entraram.
+      // Trechos do protótipo + bloco Cepam/TomTom (leva o card w5). Ainda faltam: Thiago, parágrafo do 'E se', INSS e o fechamento.
       // <strong class="destaque">: "colocar os números em cor diferente e com o corpo de texto um pouco maior".
       const ATO1 = [
         {
           t: 'texto',
+          w: 'w1',
           txt: `Os veículos de duas rodas como as motocicletas ocupam ainda mais espaço nas ruas do Recife para atender a essas necessidades. De 2022 até 2025, conforme os dados da Secretaria Nacional de Trânsito (Senatran), o total da frota de motocicletas, motonetas e ciclomotores em circulação pela capital aumentou de <strong class="destaque">181.507</strong> para <strong class="destaque">218.501</strong>.`,
         },
         {
@@ -2651,6 +2638,7 @@
       const ATO2 = [
         {
           t: 'texto',
+          w: 'w3',
           txt: `Enquanto as motocicletas ganham espaço no trânsito do Recife, os números de vítimas também revelam um cenário preocupante. De 2022 a 2025, o Serviço de Atendimento Móvel de Urgência (Samu) registrou 16.037 atendimentos a motociclistas feridos no trânsito do Recife.`,
         },
         {
@@ -2660,6 +2648,7 @@
         },
         {
           t: 'texto',
+          w: 'w4',
           txt: `Ainda mais preocupante, também houve um aumento no número de motociclistas mortos após sinistros no trânsito. Em 2022, <strong class="destaque">39</strong> motociclistas morreram no trânsito da capital pernambucana. Em 2025, o número chegou a <strong class="destaque">72</strong> condutores mortos, segundo dados preliminares do Comitê Municipal de Prevenção de Acidentes de Trânsito (Compat).`,
         },
         {
@@ -2675,6 +2664,25 @@
           t: 'fala',
           quem: PETRUS,
           txt: `Como eles são pacientes de emergência, acabam ocupando vagas nas alas da tomografia, do Bloco Cirúrgico e da Unidade de Terapia Intensiva (UTI) que poderiam ser utilizadas por pacientes com outras patologias. Além disso, precisam de fisioterapia, fonoaudiologia, o que impede a atuação dessas especialidades na reabilitação de outras doenças.`,
+        },
+        {
+          t: 'texto',
+          txt: `Apesar dos riscos apresentados aos condutores e passageiros de motocicletas, o Comitê Estadual de Prevenção de Acidentes de Moto (Cepam) defende que esses veículos de duas rodas e os motociclistas não podem ser os únicos responsabilizados pelos sinistros, e que eles não são os vilões do trânsito recifense.`,
+        },
+        {
+          t: 'fala',
+          quem: JACKELINE,
+          txt: `Como consumidora, coloco no aplicativo de entrega que quero que meu alimento chegue mais rápido. Ou avalio que o motorista demorou dois minutos, e diminuo a nota dele por isso. Então essa questão da velocidade não é uma escolha só do condutor. A gente precisa lembrar que um influencia o outro. E, enquanto sociedade, precisamos influenciar o meio para que a gente desacelere.`,
+        },
+        {
+          t: 'texto',
+          w: 'w5',
+          txt: `No Recife, a CTTU registrou que, de 2022 a 2025, a maior parte dos sinistros de moto foram motivados pelo excesso de velocidade. Na capital com o pior trânsito do Brasil, de acordo com um levantamento realizado pela consultoria TomTom em 2025, a aceleração é exigida socialmente aos motoristas, que colocam suas vidas em risco para “fazer o trânsito andar”.`,
+        },
+        {
+          t: 'fala',
+          quem: JACKELINE,
+          txt: `Não posso condenar o veículo, pois é a minha conduta que, na verdade, gera um comportamento inadequado e gera risco de acidente. Não é só a quantidade de veículos circulando, é também o comportamento do seu uso.`,
         },
       ];
       const ATO4 = [
@@ -2904,28 +2912,11 @@
       C5.total = C5.fimBeats + 0.5;
       const C2 = { sec: $('#s2'), pin: $('#s2 .h-pin'), total: 2.6, beats: [], widgets: [] };
       const C4 = { sec: $('#s4'), pin: $('#s4 .h-pin'), total: 3.4, beats: [], widgets: [] };
-      const CENAS = [C1, C2, C3, C4, C5];
+      const C6 = { sec: $('#fim'), pin: $('#fim .h-pin'), total: 1.6, beats: [], widgets: [] };
+      const CENAS = [C1, C2, C3, C4, C5, C6];
 
       Object.keys(POS).forEach(aplicar);
       ligarImgs(document);
-
-      /* encerramento (Fala 8) */
-      (() => {
-        $('#fim-miolo').innerHTML =
-          `<div class="kicker rev">Mobilidade Urbana e Transporte Público</div><p class="credito rev">Reportagem multimídia — protótipo de scrollytelling. Textos conforme o roteiro aprovado.</p>`;
-        ligarImgs($('#fim'));
-        const io = new IntersectionObserver(
-          (es) =>
-            es.forEach((e) => {
-              if (e.isIntersecting) e.target.classList.add('on');
-            }),
-          { threshold: 0.15 },
-        );
-        $$('#fim .rev').forEach((e, i) => {
-          e.style.transitionDelay = i * 0.18 + 's';
-          io.observe(e);
-        });
-      })();
 
       /* ============================ Sirene (Web Audio) ============================ */
       let ctx,
@@ -3043,6 +3034,13 @@
           suave(seg(u, C3.total - 0.8, C3.total)),
         );
       };
+      const fimC = $('#fim-c');
+      C6.extra = (u) => {
+        fimC.style.opacity = suave(seg(u, 0.1, 0.7));
+      };
+      $('#ver-dados').addEventListener('click', () =>
+        document.getElementById('cena-moto').scrollIntoView({ behavior: 'smooth' }),
+      );
       C4.extra = (u) => {
         frase.style.opacity = suave(seg(u, 0.5, 1.2)) * (1 - suave(seg(u, 1.9, 2.6)));
         fundo.style.opacity = suave(seg(u, 2.4, 3.3));

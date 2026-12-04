@@ -72,6 +72,6 @@ Regra combinada: **o que a história mostra em dados, a Parte 2 aprofunda.** Os 
 - **Fundo da moto em camadas:** os prompts do Gemini estão em [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md) (seção 5).
 - **Roteiro aprovado:** textos, falas e cenas que faltam estão listados em [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md) (seção 2).
 - **Números divergentes:** resolvidos pelo roteiro. A história agora traz 218.501 (Senatran) e ≈ 40,7×, em linha com a Parte 2.
-- **Abertura do Ato 1:** o primeiro parágrafo do roteiro diz "para atender a essas necessidades", referência à abertura do Thiago, que ainda não entrou. Até ela entrar, a frase fica sem antecedente.
+- **Thiago:** os 8 trechos do roteiro entraram como narração (04/12), inclusive a abertura que dá antecedente a "para atender a essas necessidades". A página inicial com imagem de rua ainda depende da imagem.
 - **Transição entre as partes:** agora é a troca de página pelo botão dos créditos.
 - **Validação visual:** celular, zoom e movimento reduzido estão `PENDENTE`.

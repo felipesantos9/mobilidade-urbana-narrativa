@@ -10,44 +10,831 @@ body {
   background: var(--fundo);
   color: var(--osso);
   font-family: var(--corpo);
-  overflow-x: hidden;
+  line-height: 1.5;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Cada cena é uma seção alta; a altura (o "tempo" da cena) vem de content/historia.yaml. */
-.cena {
-  position: relative;
-  min-height: var(--altura, 100svh);
+.progresso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1300;
+  pointer-events: none;
 }
 
-/* O pin é feito por CSS sticky; o ScrollTrigger só lê o progresso. */
+.progresso__barra {
+  width: 100%;
+  height: 100%;
+  background: var(--sirene);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--scroll-progresso, 0));
+}
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .progresso__barra {
+      animation: avancar-progresso auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+  }
+}
+
+@keyframes avancar-progresso {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Barra discreta de seleção dos 4 caminhos na branch dev */
+.caminho-barra {
+  position: fixed;
+  top: 3px;
+  left: 0;
+  right: 0;
+  z-index: 1200;
+  background: rgba(12, 15, 19, 0.95);
+  backdrop-filter: blur(10px);
+  color: var(--osso);
+  border-bottom: 1px solid var(--fio);
+  padding: 7px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.caminho-barra.oculta {
+  display: none;
+}
+
+.caminho-barra__grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.caminho-btn {
+  appearance: none;
+  border: 1px solid rgba(239, 236, 230, 0.16);
+  background: transparent;
+  color: rgba(239, 236, 230, 0.8);
+  font-family: inherit;
+  font-size: 11px;
+  padding: 5px 9px;
+  cursor: pointer;
+}
+
+.caminho-btn[aria-pressed='true'] {
+  background: var(--osso);
+  color: #0e1114;
+  border-color: var(--osso);
+  font-weight: 600;
+}
+
+.caminho-reabrir {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 1201;
+  background: #0c0f13;
+  color: var(--osso);
+  border: 1px solid var(--fio-forte);
+  padding: 5px 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Contrato scrollytelling da main: .cena + .pin sticky 100svh */
+.cena {
+  position: relative;
+  height: var(--altura, 260svh);
+  border-bottom: 1px solid var(--fio);
+}
+
 .pin {
   position: sticky;
   top: 0;
   height: 100svh;
   overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 58px clamp(16px, 4vw, 44px) 26px;
+  background: var(--fundo);
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cena {
+    height: auto;
+    min-height: 92svh;
+  }
+  .pin {
+    position: relative;
+    height: auto;
+    min-height: 92svh;
+  }
+}
+
+.pin-foto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pin-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.44;
+  will-change: transform, opacity;
+}
+
+.pin-foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 17, 20, 0.84) 0%,
+    rgba(14, 17, 20, 0.3) 42%,
+    rgba(14, 17, 20, 0.88) 88%,
+    #0e1114 100%
+  );
+}
+
+/* Viseira óptica sutil apenas no Caminho 01 ("viseira") */
+.viseira-mascara {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 80px rgba(0, 0, 0, 0.82),
+    inset 0 18px 0 rgba(8, 10, 12, 0.65),
+    inset 0 -18px 0 rgba(8, 10, 12, 0.65);
+}
+
+html[data-caminho='viseira'] .cena-pov .viseira-mascara {
+  display: block;
+}
+
+.pin-topo,
+.pin-rodape {
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--osso-suave);
+  position: relative;
+  z-index: 4;
+}
+
+.pin-topo {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--fio);
+}
+
+.pin-topo b {
+  color: var(--ambar);
+  font-weight: 600;
+}
+
+.pin-rodape {
+  padding-top: 8px;
+  border-top: 1px solid var(--fio);
+  font-size: 10.5px;
+}
+
+.pin-centro {
+  position: relative;
+  z-index: 4;
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.titulo-cena {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 1.3rem + 2.8vw, 3.5rem);
+  line-height: 0.94;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  max-width: 19ch;
+}
+
+.svg-ajuste {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Diálogo de jogo linear em 1ª pessoa */
+.dialogo-caixa {
+  display: grid;
+  border-left: 3px solid var(--ambar);
+  padding: 10px 14px;
+  background: rgba(14, 17, 20, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.dialogo-linha {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.dialogo-linha.ativa {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialogo-linha {
+    grid-area: auto;
+    opacity: 1;
+    transform: none;
+    margin-bottom: 6px;
+  }
+}
+
+.dialogo-voz {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ambar);
+  margin-bottom: 3px;
+}
+
+.dialogo-voz--alerta {
+  color: var(--sirene);
+}
+
+.dialogo-voz--onibus {
+  color: var(--azul);
+}
+
+.dialogo-texto {
+  font-family: var(--serif);
+  font-size: clamp(1rem, 0.92rem + 0.35vw, 1.24rem);
+  line-height: 1.42;
+}
+
+.dialogo-dado {
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--osso-suave);
+}
+
+/* CENA 1: ABERTURA (192) */
+.abertura-palco {
+  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 24px;
+  gap: 12px;
+}
+
+.abertura-pilula {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ambar);
+  border-bottom: 1px solid var(--ambar);
+  padding-bottom: 3px;
 }
 
 .abertura-numero {
-  font-family: var(--display);
+  font-family: var(--display-main);
   font-weight: 900;
-  font-size: clamp(9rem, 44vw, 18rem);
-  line-height: 0.82;
-  color: #fff;
-  text-shadow:
-    0 0 30px var(--sirene),
-    0 0 70px var(--sirene);
+  font-size: clamp(7.4rem, 4.8rem + 18vw, 16rem);
+  line-height: 0.84;
+  color: var(--osso);
+  text-shadow: none;
+  border-left: 5px solid var(--sirene);
+  padding-left: 16px;
 }
 
 .abertura-chamada {
-  margin-top: 1.4rem;
-  font-size: 1.2rem;
-  max-width: 18ch;
-  line-height: 1.3;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 1.02rem + 1.1vw, 1.95rem);
+  max-width: 24ch;
+  line-height: 1.24;
+}
+
+.abertura-resumo {
+  font-size: 0.92rem;
+  color: var(--osso-suave);
+  max-width: 50ch;
+}
+
+.abertura-trilho {
+  width: min(320px, 80vw);
+  height: 3px;
+  background: var(--fio);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.abertura-trilho__barra {
+  width: 100%;
+  height: 100%;
+  background: var(--sirene);
+  transform-origin: 50% 50%;
+  transform: scaleX(0.16);
+}
+
+/* CENA 2: MOTO EM 1ª PESSOA (4 MODOS DE FUSÃO) */
+.trajeto-grade {
+  display: grid;
+  gap: 12px;
+  height: 100%;
+  align-content: center;
+}
+
+.pov-janela {
+  position: relative;
+  width: 100%;
+  height: clamp(180px, 34svh, 310px);
+  overflow: hidden;
+  background: #090b0d;
+  border-top: 1px solid var(--fio-forte);
+  border-bottom: 1px solid var(--fio-forte);
+}
+
+.pov-janela img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  transform-origin: 50% 56%;
+  will-change: transform;
+}
+
+.planta-painel {
+  display: none;
+  background: var(--pista);
+  border-top: 1px solid var(--fio);
+  border-bottom: 1px solid var(--fio-forte);
+  overflow: hidden;
+}
+
+html[data-caminho='viseira'] .pov-janela {
+  height: clamp(230px, 44svh, 380px);
+}
+
+html[data-caminho='dividida'] .pov-janela {
+  height: clamp(135px, 24svh, 210px);
+}
+html[data-caminho='dividida'] .planta-painel {
+  display: block;
+  height: clamp(120px, 20svh, 175px);
+}
+html[data-caminho='dividida'] .painel-hud {
+  display: none;
+}
+
+html[data-caminho='atos'] .pov-janela {
+  height: clamp(250px, 48svh, 410px);
+}
+html[data-caminho='atos'] .painel-hud {
+  display: none;
+}
+
+html[data-caminho='rebobinar'] .pov-janela {
+  height: clamp(165px, 28svh, 240px);
+}
+html[data-caminho='rebobinar'] .planta-painel {
+  display: block;
+  height: clamp(105px, 17svh, 145px);
+}
+
+.pov-evento {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  background: rgba(14, 17, 20, 0.85);
+  border-left: 3px solid var(--sirene);
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+}
+
+.painel-hud {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 8px 12px;
+  background: rgba(10, 12, 15, 0.84);
+  border-top: 2px solid var(--ambar);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.painel-vel {
+  font-family: var(--display);
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.8rem);
+  line-height: 0.86;
+  font-variant-numeric: tabular-nums;
+}
+
+.painel-vel small {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ambar);
+  margin-left: 3px;
+}
+
+.painel-odo {
+  text-align: right;
+}
+
+.painel-odo strong {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.2rem);
+  line-height: 0.92;
+  color: var(--sirene);
+  font-variant-numeric: tabular-nums;
+}
+
+/* CENA 3: IMPACTO E 192 */
+.impacto-veu {
+  position: absolute;
+  inset: 0;
+  background: var(--sirene);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.viseira-trinca {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+}
+
+html:not([data-caminho='viseira']) .viseira-trinca {
+  display: none;
+}
+
+.impacto-palco {
+  display: grid;
+  gap: 14px;
+}
+
+.impacto-pista {
+  height: clamp(110px, 19svh, 165px);
+  border-top: 1px solid var(--fio);
+  border-bottom: 1px solid var(--fio);
+  background: var(--pista);
+  overflow: hidden;
+}
+
+.samu-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (min-width: 660px) {
+  .samu-grade {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: end;
+  }
+}
+
+.samu-numero {
+  font-family: var(--display);
+  font-size: clamp(3rem, 2.1rem + 5vw, 5.8rem);
+  line-height: 0.88;
+  font-weight: 800;
+  color: var(--sirene);
+  font-variant-numeric: tabular-nums;
+}
+
+.samu-resumo {
+  margin-top: 6px;
+  font-size: clamp(0.9rem, 0.86rem + 0.2vw, 1.02rem);
+  max-width: 44ch;
+}
+
+.garupa-bloco {
+  padding-top: 10px;
+  border-top: 1px solid var(--fio-forte);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  display: grid;
+  gap: 6px;
+}
+
+.dez-faixa {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.dez-item {
+  aspect-ratio: 1;
+  border: 1.5px solid var(--fio-forte);
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--osso-suave);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.dez-item.aceso {
+  background: var(--sirene);
+  border-color: var(--sirene);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* CENA 4: ESCALA 72 : 1 */
+.escala-palco {
+  display: grid;
+  gap: 14px;
+}
+
+.escala-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.escala-aba {
+  appearance: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--osso-suave);
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.escala-aba[aria-pressed='true'] {
+  color: var(--osso);
+  border-bottom-color: var(--sirene);
+  font-weight: 600;
+}
+
+.escala-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.escala-num {
+  font-family: var(--display);
+  font-size: clamp(2.6rem, 1.8rem + 4.4vw, 5.2rem);
+  line-height: 0.88;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.escala-num--moto {
+  color: var(--sirene);
+}
+
+.escala-num--onibus {
+  color: var(--azul);
+}
+
+.escala-razao {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding-bottom: 6px;
+}
+
+.escala-desc {
+  font-size: 12px;
+  color: var(--osso-suave);
+  margin-top: 4px;
+}
+
+.escala-matriz {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14px, 1fr));
+  gap: 5px;
+  padding-block: 10px;
+  border-top: 1px solid var(--fio);
+  border-bottom: 1px solid var(--fio);
+}
+
+.escala-ponto {
+  aspect-ratio: 1;
+  background: var(--sirene);
+  opacity: 0.12;
+  transform: scale(0.6);
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+
+.escala-ponto.ativo {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.escala-ponto--onibus {
+  background: var(--azul);
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+.escala-nota {
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--osso-suave);
+  max-width: 68ch;
+}
+
+/* CENA 5: DESPERTAR NA SOLUÇÃO */
+.despertar-palco {
+  display: grid;
+  gap: 12px;
+}
+
+.faixa-rebobinar {
+  display: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--azul);
+  border-left: 3px solid var(--azul);
+  padding: 4px 10px;
+  background: rgba(91, 141, 239, 0.1);
+}
+
+html[data-caminho='rebobinar'] .faixa-rebobinar {
+  display: block;
+}
+
+.despertar-duplo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 680px) {
+  .despertar-duplo {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 16px;
+  }
+}
+
+.despertar-pov {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0a0d10;
+  border-top: 2px solid var(--azul);
+}
+
+.despertar-pov img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.despertar-palpebra {
+  position: absolute;
+  inset: 0;
+  background: #090b0d;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.onibus-corredor {
+  height: clamp(118px, 18svh, 175px);
+  background: var(--pista);
+  border-top: 2px solid var(--azul);
+  border-bottom: 1px solid var(--fio-forte);
+  overflow: hidden;
+}
+
+.frases-virada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .frases-virada {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+.frase-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--osso-suave);
+}
+
+.frase-linha {
+  position: relative;
+  display: inline-block;
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 1.2rem + 2.2vw, 2.9rem);
+  line-height: 0.96;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.frase-risco {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54%;
+  height: 3px;
+  background: var(--sirene);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+.frase-nova {
+  border-bottom: 4px solid var(--azul);
+  padding-bottom: 2px;
+}
+
+.fechamento-fontes {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--osso-suave);
+}
+
+@media (max-width: 520px) {
+  .pin {
+    padding-top: 84px;
+  }
+  .trajeto-grade,
+  .despertar-palco {
+    gap: 8px;
+  }
+  .despertar-pov {
+    max-height: 106px;
+  }
+  .onibus-corredor {
+    height: 98px;
+  }
+  .dialogo-caixa {
+    padding: 8px 10px;
+  }
+  .dialogo-texto {
+    font-size: 0.92rem;
+    line-height: 1.36;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--ambar);
+  outline-offset: 2px;
 }

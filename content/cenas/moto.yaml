@@ -1,0 +1,30 @@
+indice: '02'
+relogio: 18h42 · Av. Caxangá / Agamenon
+titulo: O ônibus atrasou. Você puxa para o corredor.
+foto: /images/noite/c4-pov-guidao-recife.jpg
+alt_foto: Visão em primeira pessoa do guidão de uma moto avançando entre carros sob chuva no Recife
+frota_inicio: 181507
+frota_fim: 218501
+vel_inicio: 42
+vel_fim: 86
+eventos:
+  - 'Evento: Corredor aberto · 42–56 km/h'
+  - 'Evento: Garupa segura firme · Pista molhada'
+  - 'ALERTA: Carro fechando corredor à frente'
+estados:
+  - Acelerando
+  - Corredor estreitando
+  - Risco iminente
+dialogos:
+  - voz: Você (pensamento)
+    fala: '“Se eu cortar pelo corredor agora, tiro quinze minutos do engarrafamento. Eu tenho que chegar.”'
+    dado: 'Dado real: frota de motos no Recife subiu de 181.507 (2022) para 218.501 (2025), +20,4% · SENATRAN.'
+  - voz: Garupa
+    fala: '“Vai devagar que o asfalto tá liso de chuva… esse carro da esquerda tá fechando sem dar seta!”'
+    dado: 'Dado real: feridos na garupa quase dobraram (+94,7%, de 532 para 1.036) · Base SAMU (FF p. 13).'
+  - voz: Alerta · Corredor fechado
+    alerta: true
+    fala: '“A porta abriu. O espaço sumiu. Não dá tempo de parar.”'
+    dado: 'CTTU (R23 p. 17): alta das motos estimulada pela “evasão dos usuários de transporte público”.'
+rodape_padrao: 'Frota: 181.507 → 218.501 (+20,4%) · Carros −0,8%'
+rodape_atos: 'Ato I · Câmera subjetiva (dados entram após o impacto)'

@@ -22,7 +22,17 @@ npm run dev
 | `npm run format`       | Formata tudo com Prettier                 |
 | `npm run format:check` | Confere a formatação sem alterar arquivos |
 
-## Estrutura
+## Páginas do site
+
+| Arquivo           | Endereço           | O que é                                                                                |
+| ----------------- | ------------------ | -------------------------------------------------------------------------------------- |
+| `index.html`      | `/`                | Página principal: a história, da capa aos créditos (detalhes em `HISTORIA_E_DADOS.md`) |
+| `dados.html`      | `/dados.html`      | Os dados, abertos pelo botão dos créditos                                              |
+| `app-antigo.html` | `/app-antigo.html` | App anterior, montado com `src/` e `content/`; fora do caminho principal               |
+
+As duas primeiras são autocontidas (imagens embutidas) e também abrem direto no navegador; os dois arquivos precisam estar na mesma pasta. As três entram no build (`vite.config.js`, `build.rollupOptions.input`).
+
+## Estrutura do app antigo
 
 ```
 content/        textos, números e posições (jornalismo e design editam aqui)

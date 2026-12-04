@@ -20,20 +20,25 @@ As outras versões em HTML (propostas visuais, fusão POV e transições) foram 
 - **Movimento da moto (Ato 1):** zoom no ponto de fuga com o painel parado por cima, balanço leve, vibração e rajadas que seguem a velocidade da rolagem. Com movimento reduzido, fica só um zoom lento.
 - O visual segue o sistema da Parte 2, elemento por elemento:
 
-| Elemento                | Como ficou (igual à Parte 2)                                                                                                                                                      |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Cores                   | Os mesmos tokens: `--bg`, `--ink`, `--ink-muted`, vermelho `--accent` para moto, azul `--bus` para ônibus, âmbar `--signal` para rótulos, e `--rule`/`--rule-strong` para filetes |
-| Fontes                  | Barlow Condensed (títulos e números), DM Sans (texto e falas) e JetBrains Mono (rótulos e fontes). A Newsreader fica só na chamada do 192, como na abertura original da Parte 2   |
-| Moldura das cenas       | Cada ato ganhou `.pin-top` (número em âmbar e título) e `.pin-foot` (fontes e entrevistados). A numeração é contínua: 01–06 na história e 07–10 nos dados                         |
-| Foto 9:19,5             | Encaixada entre o topo e o rodapé, com réguas de 2px em cima e embaixo. A foto escurece nas bordas, como as fotos da Parte 2                                                      |
-| Texto narrativo e falas | Faixa escura com filete, sem blur, sem cantos arredondados e sem balão de HQ. O nome vem em Barlow maiúscula âmbar, e o cargo em mono                                             |
-| Cards de números        | Padrão `.odometer`: número em Barlow 800, vermelho para moto e azul para ônibus, com a fonte em mono                                                                              |
-| Gráfico do coletivo     | Feridos em azul e mortos em vermelho, o mesmo par da matriz 72 : 1. Rótulos em mono                                                                                               |
-| 192                     | O "192" em Barlow, com borda vermelha à esquerda e sem glow. Sem feixe giratório e sem faixas zebradas. Os botões têm o estilo das abas da Parte 2                                |
-| Reflexão                | Frase em Barlow maiúscula, como as linhas do mantra da cena 10                                                                                                                    |
-| Impacto                 | Pulso vermelho único e contido, como o `.impact-veil`. A luz da viatura faz um ciclo lento                                                                                        |
-| Encerramento            | Escuro, com a mesma barra de topo, emendando direto nos dados                                                                                                                     |
+| Elemento                | Como ficou (igual à Parte 2)                                                                                                                                                                                                                                          |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cores                   | Os mesmos tokens: `--bg`, `--ink`, `--ink-muted`, vermelho `--accent` para moto, azul `--bus` para ônibus, âmbar `--signal` para rótulos, e `--rule`/`--rule-strong` para filetes                                                                                     |
+| Fontes                  | Barlow Condensed (títulos e números), DM Sans (texto e falas) e JetBrains Mono (rótulos e fontes). A Newsreader fica só na chamada do 192, como na abertura original da Parte 2                                                                                       |
+| Moldura das cenas       | Uma moldura só para toda a história: o mesmo `.pin-top` ("01 A história · Mobilidade urbana no Recife") e o mesmo `.pin-foot` (todas as fontes e os três entrevistados). Sem rótulo de ato e sem filete entre as cenas. Os dados mantêm a numeração da v4, de 02 a 05 |
+| Foto 9:19,5             | Encaixada entre o topo e o rodapé, com réguas de 2px em cima e embaixo. A foto escurece nas bordas, como as fotos da Parte 2                                                                                                                                          |
+| Texto narrativo e falas | Faixa escura com filete, sem blur, sem cantos arredondados e sem balão de HQ. O nome vem em Barlow maiúscula âmbar, e o cargo em mono                                                                                                                                 |
+| Cards de números        | Padrão `.odometer`: número em Barlow 800, vermelho para moto e azul para ônibus, com a fonte em mono                                                                                                                                                                  |
+| Gráfico do coletivo     | Feridos em azul e mortos em vermelho, o mesmo par da matriz 72 : 1. Rótulos em mono                                                                                                                                                                                   |
+| 192                     | O "192" em Barlow, com borda vermelha à esquerda e sem glow. Sem feixe giratório e sem faixas zebradas. Os botões têm o estilo das abas da Parte 2                                                                                                                    |
+| Reflexão                | Frase em Barlow maiúscula, como as linhas do mantra da cena 10                                                                                                                                                                                                        |
+| Impacto                 | Pulso vermelho único e contido, como o `.impact-veil`. A luz da viatura faz um ciclo lento                                                                                                                                                                            |
+| Encerramento            | Escuro, com a mesma barra de topo, emendando direto nos dados                                                                                                                                                                                                         |
 
+- **História contínua:**
+  - Não há divisão visível por atos. Cada cena começa por cima da anterior, sem o quadro deslizar para fora, e entra em fusão durante meia tela de rolagem depois que a anterior termina (`FUSAO = .5` em `dimensionar()` e `fundir()`).
+  - O HUD tem uma entrada só, "História".
+  - O único corte da página fica na passagem da história para os dados (o encerramento e a transição continuam pendentes).
+  - Os nomes "Ato 1" a "Ato 5" ficam só no código (`ATO1`, `#s1`…) e neste documento, como referência ao protótipo.
 - **Classes:** `.pin` e `.cena` do protótipo viraram `.h-pin` e `.h-cena`, porque a Parte 2 também usa `.pin`.
 - **Efeito no celular:** com a moldura, a foto 9:19,5 deixa de ocupar a tela inteira e fica com faixas escuras nas laterais (≈ 25 px em 390 px de largura). Para voltar à tela cheia só no celular, basta esconder `.h-pin .pin-top` e `.h-pin .pin-foot` numa media query.
 
@@ -42,7 +47,7 @@ As outras versões em HTML (propostas visuais, fusão POV e transições) foram 
 - **Tema:** fixo em Noite de Plantão. O CSS e as fotos dos outros 3 temas e a barra de troca de tema saíram.
 - **Cena 1 (192):** saiu, porque repetia a tela 192 do Ato 2 da história.
 - **Movimento reduzido:** segue a preferência do sistema, como antes, mas sem o botão manual.
-- **Numeração:** as cenas viraram 07–10, com o rótulo "Dados".
+- **Numeração:** a original da v4, de 02 a 05 (a história é a 01), com o rótulo "Dados" no HUD.
 - **HUD de progresso** (canto inferior direito, só em telas largas): lista todas as cenas das duas partes, nas cores dos tokens.
 
 ## Repetições entre as partes

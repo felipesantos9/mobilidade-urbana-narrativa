@@ -714,10 +714,10 @@
         overflow-x: clip;
       }
 
+      /* sem filete entre as cenas: a história corre contínua (as cenas se fundem pela rolagem) */
       .h-cena {
         width: 100%;
         position: relative;
-        border-bottom: 1px solid var(--rule);
       }
 
       /* mesma moldura do .pin da Parte 2: topo, palco, rodapé */
@@ -1596,7 +1596,7 @@
 
     <!-- Progresso das cenas (some em telas estreitas) -->
     <aside class="scene-hud" aria-label="Progresso das cenas">
-      <span id="hudLabel">História · Ato 1 · A moto</span>
+      <span id="hudLabel">História</span>
       <span id="hudPct">0%</span>
       <div class="scene-hud__dots" id="hudDots" aria-hidden="true"></div>
     </aside>
@@ -1606,15 +1606,11 @@
     ============================================================ -->
 
     <!-- ATO 1 — Moto, parte 1 (sem pop-up: o site abre direto na rua) -->
-    <section
-      id="s1"
-      class="h-cena"
-      data-cap="História · Ato 1 · A moto"
-      aria-label="Ato 1 — A moto nas ruas do Recife"
-    >
+    <section id="s1" class="h-cena" data-cap="História" aria-label="A moto nas ruas do Recife">
       <div class="h-pin">
         <div class="pin-top">
-          <span><b>01</b> Ato 1 · A moto nas ruas do Recife</span><span>Recife, 2022–2025</span>
+          <span><b>01</b> A história · Mobilidade urbana no Recife</span
+          ><span>Recife, 2022–2025</span>
         </div>
         <div class="h-stage">
           <div class="caixa moto" id="caixa-moto">
@@ -1644,17 +1640,18 @@
           </div>
         </div>
         <div class="pin-foot">
-          <span>Fontes: Senatran · CTTU (R23)</span
-          ><span>Entrevistas: Gustavo Sales · Petrus Moura</span>
+          <span>Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife</span
+          ><span>Entrevistas: Gustavo Sales · Petrus Moura · Jackeline Diniz</span>
         </div>
       </div>
     </section>
 
     <!-- ATO 2 — Tela 192 -->
-    <section id="s2" class="h-cena" data-cap="História · Ato 2 · 192" aria-label="Ato 2 — 192">
+    <section id="s2" class="h-cena" aria-label="192">
       <div class="h-pin" id="emerg">
         <div class="pin-top">
-          <span><b>02</b> Ato 2 · O chamado</span><span>Central 192</span>
+          <span><b>01</b> A história · Mobilidade urbana no Recife</span
+          ><span>Recife, 2022–2025</span>
         </div>
         <div class="h-stage">
           <div class="feixe"></div>
@@ -1670,22 +1667,18 @@
           </div>
         </div>
         <div class="pin-foot">
-          <span>UFPE · Narrativas Inovadoras com Dados</span
-          ><span>Mobilidade Urbana e Transporte Público</span>
+          <span>Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife</span
+          ><span>Entrevistas: Gustavo Sales · Petrus Moura · Jackeline Diniz</span>
         </div>
       </div>
     </section>
 
     <!-- ATO 2 — Moto, parte 2 (números da tragédia) -->
-    <section
-      id="s3"
-      class="h-cena"
-      data-cap="História · Ato 2 · Os números"
-      aria-label="Ato 2 — Os números da tragédia"
-    >
+    <section id="s3" class="h-cena" aria-label="Os números da tragédia">
       <div class="h-pin">
         <div class="pin-top">
-          <span><b>03</b> Ato 2 · Os números da tragédia</span><span>Recife, 2022–2025</span>
+          <span><b>01</b> A história · Mobilidade urbana no Recife</span
+          ><span>Recife, 2022–2025</span>
         </div>
         <div class="h-stage">
           <div class="caixa moto pos" id="caixa-moto2">
@@ -1708,22 +1701,18 @@
           </div>
         </div>
         <div class="pin-foot">
-          <span>Fontes: Samu · Compat · Sinatt</span
-          ><span>Entrevistas: Gustavo Sales · Petrus Moura</span>
+          <span>Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife</span
+          ><span>Entrevistas: Gustavo Sales · Petrus Moura · Jackeline Diniz</span>
         </div>
       </div>
     </section>
 
     <!-- ATO 3 — Reflexão -->
-    <section
-      id="s4"
-      class="h-cena"
-      data-cap="História · Ato 3 · Reflexão"
-      aria-label="Ato 3 — Reflexão"
-    >
+    <section id="s4" class="h-cena" aria-label="Reflexão">
       <div class="h-pin">
         <div class="pin-top">
-          <span><b>04</b> Ato 3 · Reflexão</span><span>Recife</span>
+          <span><b>01</b> A história · Mobilidade urbana no Recife</span
+          ><span>Recife, 2022–2025</span>
         </div>
         <div class="h-stage">
           <div class="caixa fundo">
@@ -1733,22 +1722,18 @@
           <h2 class="frase" id="frase">E se esse cenário fosse diferente?</h2>
         </div>
         <div class="pin-foot">
-          <span>Mobilidade Urbana e Transporte Público</span
-          ><span>E se esse cenário fosse diferente?</span>
+          <span>Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife</span
+          ><span>Entrevistas: Gustavo Sales · Petrus Moura · Jackeline Diniz</span>
         </div>
       </div>
     </section>
 
     <!-- ATO 4 — Ônibus -->
-    <section
-      id="s5"
-      class="h-cena"
-      data-cap="História · Ato 4 · Ônibus"
-      aria-label="Ato 4 — Interior do ônibus"
-    >
+    <section id="s5" class="h-cena" aria-label="Interior do ônibus">
       <div class="h-pin">
         <div class="pin-top">
-          <span><b>05</b> Ato 4 · O transporte coletivo</span><span>Recife, 2022–2025</span>
+          <span><b>01</b> A história · Mobilidade urbana no Recife</span
+          ><span>Recife, 2022–2025</span>
         </div>
         <div class="h-stage">
           <div class="caixa onibus" id="caixa-onibus">
@@ -1758,21 +1743,17 @@
           </div>
         </div>
         <div class="pin-foot">
-          <span>Fontes: Grande Recife (Alepe) · Senatran · CTTU · SDS/Compat</span
-          ><span>Entrevistas: Gustavo Sales · Petrus Moura</span>
+          <span>Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife</span
+          ><span>Entrevistas: Gustavo Sales · Petrus Moura · Jackeline Diniz</span>
         </div>
       </div>
     </section>
 
     <!-- ATO 5 — Encerramento -->
-    <section
-      id="fim"
-      class="h-cena"
-      data-cap="História · Ato 5 · Encerramento"
-      aria-label="Ato 5 — Encerramento"
-    >
+    <section id="fim" class="h-cena" aria-label="Encerramento">
       <div class="pin-top">
-        <span><b>06</b> Ato 5 · Encerramento</span><span>A seguir: os dados</span>
+        <span><b>01</b> A história · Mobilidade urbana no Recife</span
+        ><span>A seguir: os dados</span>
       </div>
       <div class="miolo" id="fim-miolo"></div>
     </section>
@@ -1795,7 +1776,7 @@
           </div>
 
           <div class="pin-top">
-            <span><b>07</b> Dados · A escalada no corredor</span>
+            <span><b>02</b> A escalada no corredor</span>
             <span>Frota registrada (SENATRAN / FF)</span>
           </div>
 
@@ -2128,7 +2109,7 @@
           </div>
 
           <div class="pin-top">
-            <span><b>08</b> Dados · O ponto de impacto e o 192</span>
+            <span><b>03</b> O ponto de impacto e o 192</span>
             <span>SAMU + COMPAT/SDS (2022–2025)</span>
           </div>
 
@@ -2272,7 +2253,7 @@
       >
         <div class="pin">
           <div class="pin-top">
-            <span><b>09</b> Dados · Moto × ônibus nos hospitais e no IML</span>
+            <span><b>04</b> Moto × Ônibus nos hospitais e no IML</span>
             <span>Mesmas bases oficiais</span>
           </div>
 
@@ -2349,7 +2330,7 @@
       >
         <div class="pin">
           <div class="pin-top">
-            <span><b>10</b> Dados · A alternativa coletiva</span>
+            <span><b>05</b> A alternativa coletiva</span>
             <span>Grande Recife: 750 mil → 1,3 milhão/dia</span>
           </div>
 
@@ -2963,7 +2944,10 @@
       btnSom.addEventListener('click', () => (tocando ? desligar() : ligar()));
       $('#seguir').addEventListener('click', () => {
         desligar();
-        C3.sec.scrollIntoView({ behavior: 'smooth' });
+        scrollTo({
+          top: C3.sec.getBoundingClientRect().top + scrollY + FUSAO * C3.pin.clientHeight,
+          behavior: 'smooth',
+        });
       });
 
       /* ============================ Motor de scroll ============================ */
@@ -3068,11 +3052,29 @@
         });
         if (c.extra) c.extra(u);
       }
+      // História contínua: cada cena começa por cima da anterior (o quadro não desliza para fora)
+      // e entra em fusão durante FUSAO tela de rolagem, depois que a anterior termina.
+      const FUSAO = 0.5;
       function dimensionar() {
-        CENAS.forEach((c) => (c.sec.style.height = (c.total + 1) * c.pin.clientHeight + 'px'));
+        CENAS.forEach((c, i) => {
+          const H = c.pin.clientHeight,
+            ultima = i === CENAS.length - 1;
+          c.sec.style.height = (c.total + 1 + (ultima ? 0 : FUSAO)) * H + 'px';
+          c.sec.style.marginTop = i ? -(1 + FUSAO) * H + 'px' : '';
+        });
+      }
+      function fundir() {
+        CENAS.forEach((c, i) => {
+          if (!i) return;
+          const top = c.sec.getBoundingClientRect().top,
+            v = top > 0 ? 0 : suave(seg(-top / c.pin.clientHeight, 0, FUSAO));
+          c.pin.style.opacity = v;
+          c.pin.style.visibility = v > 0.001 ? 'visible' : 'hidden';
+        });
       }
       function render() {
         CENAS.forEach(atualizar);
+        fundir();
         const r = C2.sec.getBoundingClientRect(); // sirene só enquanto a tela 192 está visível
         if (tocando && (r.bottom < 0 || r.top > innerHeight)) desligar();
       }

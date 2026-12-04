@@ -2679,8 +2679,13 @@
           quem: PETRUS,
           txt: `O volume de acidentados em veículos coletivos é muito menor do que em motos. É uma distância tão absurda que não é possível comparar. Uma das nossas grandes discussões é até quando vamos sustentar a motocicleta. Porque podemos abrir mais hospitais de traumatologia, mas eles vão acabar sendo ocupados por acidentados de moto.`,
         },
+        // fala final da Jackeline Diniz (roteiro: encerramento), dentro do ônibus como as outras falas
+        {
+          t: 'fala',
+          quem: JACKELINE,
+          txt: `É necessário que se tenha educação, fiscalização e legislação, essa tríade é fundamental para a mudança da sociedade recentemente. A questão do equilíbrio de transportes individuais e coletivos, na redução da sinistralidade, é fundamental para que a gente consiga de fato reduzir o número de vítimas. Se eu consigo ter um transporte melhor, se eu consigo ter uma velocidade controlada e reduzir os sinistros, eu vou consequentemente reduzir as vítimas.`,
+        },
       ];
-      const FALA_FINAL = `É necessário que se tenha educação, fiscalização e legislação, essa tríade é fundamental para a mudança da sociedade recentemente. A questão do equilíbrio de transportes individuais e coletivos, na redução da sinistralidade, é fundamental para que a gente consiga de fato reduzir o número de vítimas. Se eu consigo ter um transporte melhor, se eu consigo ter uma velocidade controlada e reduzir os sinistros, eu vou consequentemente reduzir as vítimas.`;
 
       /* ============================ UTILITÁRIOS ============================ */
       const $ = (s) => document.querySelector(s),
@@ -2878,9 +2883,8 @@
 
       /* encerramento (Fala 8) */
       (() => {
-        const q = JACKELINE;
         $('#fim-miolo').innerHTML =
-          `<div class="kicker rev">Mobilidade Urbana e Transporte Público</div><div class="fala esq rev">${avatarHTML(q)}<div class="balao"><div class="cab"><b>${q.nome}</b><span>${q.cargo}</span></div><p>${FALA_FINAL}</p></div></div><p class="credito rev">Reportagem multimídia — protótipo de scrollytelling. Textos conforme o roteiro aprovado.</p>`;
+          `<div class="kicker rev">Mobilidade Urbana e Transporte Público</div><p class="credito rev">Reportagem multimídia — protótipo de scrollytelling. Textos conforme o roteiro aprovado.</p>`;
         ligarImgs($('#fim'));
         const io = new IntersectionObserver(
           (es) =>

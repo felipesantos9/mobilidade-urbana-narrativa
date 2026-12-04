@@ -77,7 +77,8 @@ Para recolocar um card, basta voltar a entrada dele em `WDEF` e o `w: '…'` no 
 
 ## Pendências
 
-- **Retratos:** Gustavo, Petrus e Jackeline estão em `assets/historia/` e vão embutidos no HTML. A Jackeline aparece só na fala final, por enquanto.
+- **Retratos:** Gustavo, Petrus e Jackeline estão em `assets/historia/` e vão embutidos no HTML. A Jackeline aparece por enquanto só na última fala do ônibus (a fala final do roteiro).
+- **Encerramento (`#fim`):** sem fala, só com título e crédito. Fica como ponto de partida da transição para os dados (pendente).
 - **Fundo da moto em camadas:** os prompts do Gemini estão em [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md) (seção 5).
 - **Roteiro aprovado:** textos, falas e cenas que faltam estão listados em [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md) (seção 2).
 - **Números divergentes:** resolvidos pelo roteiro. A história agora traz 218.501 (Senatran) e ≈ 40,7×, em linha com a Parte 2.

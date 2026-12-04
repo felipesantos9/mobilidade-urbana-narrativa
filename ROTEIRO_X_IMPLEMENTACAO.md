@@ -150,17 +150,43 @@ Legenda: **OK** = igual ou equivalente; **FEITO** = ajustado ao roteiro em 04/12
 | Roteiro: feridos "**quase 132** vezes menor"                                | 16.037 / 121 = **132,5**, ou seja, mais de 132. "Quase 132" fica abaixo do valor                                                     | "cerca de 132 vezes" (ajuste no roteiro, não na Parte 2)                  |
 | Comparação 16.037 × 121                                                     | Mistura bases: **Samu** para a moto e **CTTU** para o ônibus. A própria cena 09 diz que a CTTU soma ocupantes de ônibus aos de carro | A equipe de dados precisa confirmar de onde vem o 121 (CTTU "preliminar") |
 
-### 3.3 Está na Parte 2, mas não está no roteiro
+### 3.3 Está na Parte 2, mas não está no roteiro: pertinência para o projeto
 
-Nenhum desses números contradiz o roteiro, mas nenhum foi aprovado nele. A equipe de dados precisa confirmar cada um.
+Critério: o dado **reforça a tese do roteiro** (crescimento da moto ligado à fragilidade do coletivo, custo humano e de saúde, coletivo como alternativa mais segura)? E ele **pode ser defendido** (base clara, mesma unidade de comparação)? Nenhuma fonte primária foi reaberta (ver 3.4).
 
-- **Garupas feridos:** 532 → 1.036, +94,7% (conta ✓ +94,74%). Condutores: +35% (sem base para conferir).
-- **Automóveis:** −0,8% (sem base para conferir).
-- **SAMU/USIATT 2025:** 2.173 × 30 (72 : 1; conta ✓ 72,4).
-- **Grande Recife na Alepe:** 750 mil → 1,3 milhão de passageiros por dia. O texto aprovado não traz esse dado.
-- **"No pós-pandemia, o hábito do transporte individual ficou"** (cena 07): é uma afirmação interpretativa sem fonte no roteiro.
+| Dado na Parte 2 (cena)                                                              | Conta                    | Pertinência                                                                                                                                                                                                                 | Recomendação                                                                                                                                         |
+| ----------------------------------------------------------------------------------- | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Garupas feridos** 532 → 1.036 (+94,7%); condutores +35% (07 e 08)                 | +94,74% ✓; +35% sem base | **Alta.** O roteiro fala do "corpo do condutor e do passageiro" vulnerável, e o dado mostra que o passageiro é quem mais cresce entre os feridos. É um achado próprio da Parte 2                                            | **Manter.** Conferir o +35% e os valores absolutos de condutores na fonte (SAMU, "FF p. 13")                                                         |
+| **Automóveis −0,8%** no mesmo período (07)                                          | sem base                 | **Alta.** Mostra que a troca é por moto, e não uma motorização geral. Isso sustenta a "evasão do transporte público" (CTTU R23) que o roteiro cita                                                                          | **Manter.** Conferir o valor absoluto na Senatran                                                                                                    |
+| **SAMU/USIATT 2025:** 2.173 motociclistas × 30 usuários de ônibus (72 : 1) (09)     | 72,4 ✓                   | **Alta, e metodologicamente melhor que o "132×" do roteiro:** compara moto e ônibus **na mesma base** (SAMU → USIATT), enquanto o roteiro cruza SAMU (16.037) com CTTU (121)                                                | **Manter.** Explicar na legenda que 2.173 são os **levados às unidades**, não os 4.232 atendimentos de 2025, para o leitor não estranhar a diferença |
+| **Hospitais 2024:** 71,7% motociclistas × 1,06% usuários de ônibus (09)             | 67,6 : 1                 | **Alta.** É a origem do "7 em cada 10" do roteiro (Sinatt, HR e HGV) e acrescenta a contraparte do ônibus                                                                                                                   | **Manter.** Corrigir para 68 : 1 e trocar "hospitais sentinela" por "Hospital da Restauração e Getúlio Vargas", como no roteiro                      |
+| **"Invisibilidade oficial":** a CTTU soma ocupantes de ônibus aos de carro (09)     | —                        | **Média-alta.** É um bom achado de método, mas **contradiz o roteiro**, que cita "dados preliminares da CTTU" com 121 feridos em ônibus                                                                                     | **Manter, ajustando:** "nos **relatórios anuais** da CTTU…". A equipe de dados precisa confirmar se os 121 vêm de pedido específico à CTTU           |
+| **"Ainda falta o volume de viagens por modal…"** (09)                               | —                        | **Alta.** É uma ressalva honesta e protege a comparação moto × ônibus                                                                                                                                                       | **Manter**                                                                                                                                           |
+| **Grande Recife na Alepe:** 750 mil → 1,3 milhão de passageiros/dia, 2023–2025 (10) | +73%                     | **Baixa e arriscada.** É uma declaração em audiência, não uma série de dados. Um aumento de 73% na demanda do ônibus **enfraquece a tese da evasão** (CTTU R23) que o roteiro sustenta, e o roteiro aprovado não usa o dado | **Tirar** da Parte 2 e da história (Ato 4), ou contextualizar (retomada pós-pandemia? mudança de contagem?) com fonte documental                     |
+| **"No pós-pandemia, o hábito do transporte individual ficou"** (07)                 | —                        | **Baixa.** É uma afirmação interpretativa sem fonte. O roteiro explica o crescimento por tarifa, tempo, segurança, subsídio e evasão                                                                                        | **Reescrever** com o enquadramento do roteiro (ex.: "Entre 2022 e 2025, a frota de motos…"), sem atribuir causa à pandemia                           |
+| **"A culpa não é de quem precisa se mover…"** (10)                                  | —                        | **Alta.** Repete a posição do Cepam e da Jackeline no roteiro ("não são os vilões")                                                                                                                                         | **Manter**                                                                                                                                           |
 
-**Conclusão:** os números centrais da Parte 2 (frota, Samu, Compat, 41 : 1, 7 em 10) estão corretos na conta e conversam com o roteiro. Os ajustes necessários são a frase do "7 em cada 10" (escopo), o arredondamento 67/68 : 1 e a confirmação dos dados que o roteiro não traz.
+**Problemas de apresentação dos dados encontrados nesta revisão:**
+
+- **Contador da frota (cena 07):**
+  - O contador interpola em linha reta de 181.507 a 218.501 e mostra os rótulos "2022", "2023" e "2024" no caminho.
+  - Os valores exibidos com o rótulo de 2023 (≈ 190.755 a 200.004) e de 2024 **não são dados reais**. O roteiro traz 2023 = **192.532**.
+  - **Correção:** usar os valores reais por ano. Falta o de 2024 (`PENDENTE`). Até lá, mostrar só "2022 → 2025".
+- **Siglas de fonte que o leitor não decifra:** "FF p. 12–13", "C23/C24", "R23 p. 17" e "ONB" (rodapés das cenas 07 a 09).
+  - **Correção:** escrever o nome do documento por extenso, ou levar as siglas para uma nota de fontes no fim.
+- **Escopo do "7 em cada 10" (cena 08):** ver 3.2.
+
+### 3.4 O que esta validação não cobre
+
+- Os números foram conferidos na conta e contra o roteiro aprovado. **As fontes primárias não foram reabertas**: Senatran, SAMU, Compat/SDS, Sinatt, USIATT, CTTU e o `TRABALHO_ANALISADO_COMPARADO_v3.docx` no Drive.
+- Os valores sem base aqui (condutores +35%, automóveis −0,8%, 1.754/26, 2.173/30) dependem dessa conferência.
+
+**Conclusão:**
+
+- **Conferem com o roteiro e na conta:** os números centrais da Parte 2 (frota, Samu, Compat, 41 : 1 e 7 em 10).
+- **Fora do roteiro e pertinentes, para manter com ajuste de redação:** garupas, automóveis, USIATT 72 : 1 e hospitais 68 : 1.
+- **Pouco pertinentes ou arriscados:** o dado da Alepe e a frase do pós-pandemia.
+- **Erros de apresentação a corrigir:** os anos intermediários do contador e o escopo do "7 em cada 10".
 
 ---
 

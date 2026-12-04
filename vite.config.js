@@ -12,4 +12,6 @@ const yaml = () => ({
 
 export default defineConfig({
   plugins: [yaml()],
+  // `npm run dev` abre direto a página principal (história + dados), que recarrega a cada novo build
+  server: { open: '/historia-e-dados.html' },
 });

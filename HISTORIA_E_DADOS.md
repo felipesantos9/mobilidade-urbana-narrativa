@@ -1,6 +1,6 @@
 # História e dados em duas páginas
 
-Arquivos: **`historia-e-dados.html`** (página principal: a história) e **`dados.html`** (os dados). Abrem direto no navegador, sem `npm run dev`; para o botão entre elas funcionar, os dois precisam estar na mesma pasta.
+Arquivos: **`index.html`** (página principal: a história; até 2026-12-04 se chamava `historia-e-dados.html`) e **`dados.html`** (os dados). No site: `/` e `/dados.html`. Abrem direto no navegador, sem `npm run dev`; para o botão entre elas funcionar, os dois precisam estar na mesma pasta.
 
 A página principal vai da capa aos créditos. O botão "Ver os dados da reportagem →" dos créditos abre `dados.html`, que começa com a tela 192 de passagem e tem o link "← Voltar à história". Desde 2026-12-04 os dois arquivos são editados direto (o build a partir do `index (6).html` foi aposentado).
 

@@ -1,4 +1,4 @@
-# Roteiro aprovado × `historia-e-dados.html`
+# Roteiro aprovado × `index.html` (antigo `historia-e-dados.html`)
 
 Base: o Google Doc "TEXTOS MOBILIDADE URBANA E TRANSPORTE PÚBLICO" (aba "Preliminar"), lido em 04/12/2026. Ele foi comparado com o `historia-e-dados.html` deste branch.
 

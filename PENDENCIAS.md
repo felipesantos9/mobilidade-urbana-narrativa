@@ -111,7 +111,8 @@ Regra combinada: **o que a história mostra em dados, a Parte 2 aprofunda.**
 
 - [x] História termina numa tela no padrão do 192 com botão para os dados — `d925f3e`.
 - [x] Dados numa página separada (`dados.html`), aberta pelo botão dos créditos; a página principal termina nos créditos. A tela 192 de passagem virou a abertura da página de dados.
-- [ ] **[você]** App antigo (`src/`, `content/`, `index.html` da raiz): manter sem uso, remover, ou fazer a página nova virar o `index.html`.
+- [x] A história virou o `index.html` (raiz do site) e os dados ficam em `dados.html`; os dois entram no build da Vercel.
+- [ ] **[você]** App antigo, agora em `app-antigo.html` (com `src/` e `content/`): manter publicado fora do caminho principal ou remover.
 - [ ] **[você]** Push deste branch (`claude/gallant-lewin-f46311`) e da tag `v1.0`. O push gera preview na Vercel, e por isso aguarda sua ordem.
 
 ---

@@ -12,6 +12,16 @@ const yaml = () => ({
 
 export default defineConfig({
   plugins: [yaml()],
-  // `npm run dev` abre direto a página principal (história + dados), que recarrega a cada novo build
-  server: { open: '/historia-e-dados.html' },
+  // `npm run dev` abre direto a página principal (a história)
+  server: { open: '/' },
+  // Três páginas no site: a história (raiz), os dados e o app antigo (mantido fora do caminho principal)
+  build: {
+    rollupOptions: {
+      input: {
+        historia: 'index.html',
+        dados: 'dados.html',
+        appAntigo: 'app-antigo.html',
+      },
+    },
+  },
 });

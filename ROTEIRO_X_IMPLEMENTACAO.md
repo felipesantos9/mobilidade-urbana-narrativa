@@ -2,6 +2,8 @@
 
 Base: o Google Doc "TEXTOS MOBILIDADE URBANA E TRANSPORTE PÚBLICO" (aba "Preliminar"), lido em 04/12/2026. Ele foi comparado com o `historia-e-dados.html` deste branch.
 
+**Pendências consolidadas em [`PENDENCIAS.md`](PENDENCIAS.md).**
+
 **Atualização (04/12/2026):** os textos que **já existiam** na história foram trocados pelas versões do roteiro (narração, falas, cargos, card `w2`, destaques e fala final da Jackeline). Os itens marcados **FEITO** abaixo saíram desse ajuste. Os trechos que só existem no roteiro (Thiago, Cepam, TomTom, INSS e as falas 1 e 2 da Jackeline) continuam **FALTA**. O parágrafo da Alepe e o card `l1`, que não estão no roteiro, foram mantidos até sua decisão.
 
 Os textos ficam em `_textos-roteiro.js`, a peça do gerador que monta `ATO1`, `ATO2`, `ATO4` e `FALA_FINAL`.
@@ -35,14 +37,14 @@ Legenda: **OK** = igual ou equivalente; **FEITO** = ajustado ao roteiro em 04/12
 
 ### 2.1 Estrutura de páginas
 
-| Roteiro                                                                        | Página atual                                              | Situação                                                                                                                                                               |
-| ------------------------------------------------------------------------------ | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| "Página inicial com imagem de fundo que pode ser uma rua" + abertura do Thiago | Não existe: a página começa direto no POV da moto (Ato 1) | **FALTA**: nova cena antes do Ato 1                                                                                                                                    |
-| "Página normal da moto"                                                        | Ato 1 (`#s1`)                                             | OK                                                                                                                                                                     |
-| "Página inicial do 192"                                                        | Ato 2, tela 192 (`#s2`)                                   | OK                                                                                                                                                                     |
-| "Página 'E se esse cenário fosse diferente?'"                                  | Ato 3, Reflexão (`#s4`), só com a frase                   | **AJUSTAR**: falta o parágrafo "E se, em vez de termos um trânsito centrado…"                                                                                          |
-| Parte do ônibus (gráfico dentro do ônibus)                                     | Ato 4 (`#s5`)                                             | OK na estrutura; textos na 2.3                                                                                                                                         |
-| "Página de encerramento, com destaque para fala interativa"                    | Ato 5 (`#fim`), com a fala do Gustavo                     | **AJUSTADO**: a fala final da Jackeline passou para dentro do ônibus, a seu pedido. O encerramento ficou só com título e crédito, aguardando a transição para os dados |
+| Roteiro                                                                        | Página atual                                              | Situação                                                                                                                               |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| "Página inicial com imagem de fundo que pode ser uma rua" + abertura do Thiago | Não existe: a página começa direto no POV da moto (Ato 1) | **FALTA**: nova cena antes do Ato 1                                                                                                    |
+| "Página normal da moto"                                                        | Ato 1 (`#s1`)                                             | OK                                                                                                                                     |
+| "Página inicial do 192"                                                        | Ato 2, tela 192 (`#s2`)                                   | OK                                                                                                                                     |
+| "Página 'E se esse cenário fosse diferente?'"                                  | Ato 3, Reflexão (`#s4`), só com a frase                   | **AJUSTAR**: falta o parágrafo "E se, em vez de termos um trânsito centrado…"                                                          |
+| Parte do ônibus (gráfico dentro do ônibus)                                     | Ato 4 (`#s5`)                                             | OK na estrutura; textos na 2.3                                                                                                         |
+| "Página de encerramento, com destaque para fala interativa"                    | Ato 5 (`#fim`), com a fala do Gustavo                     | **AJUSTADO**: a fala final da Jackeline está no ônibus, e a história termina numa tela no padrão do 192 que leva aos dados — `d925f3e` |
 
 ### 2.2 Personagem e entrevistados
 
@@ -75,10 +77,10 @@ Legenda: **OK** = igual ou equivalente; **FEITO** = ajustado ao roteiro em 04/12
 | 15  | Fala Petrus 2 (custo, 80% ≥ 72 h)                                         | Uma fala longa que junta 15 e 17                                                      | **FEITO** (fala própria, texto do roteiro)                                                            |
 | 16  | HR e HGV: 95%, 7 em cada 10, 4 em cada 10 (Sinatt)                        | Igual (só "segundo dados do" × "conforme o")                                          | **FEITO** (texto do roteiro; 7 em 10 e 4 em 10 em destaque)                                           |
 | 17  | Fala Petrus 3 (vagas na tomografia, bloco e UTI; fisioterapia)            | Dentro da fala longa do item 15                                                       | **FEITO** (fala própria, texto do roteiro)                                                            |
-| 18  | Cepam: motociclistas "não são os vilões"                                  | —                                                                                     | **FALTA**                                                                                             |
-| 19  | Fala Jackeline 1 (aplicativo de entrega)                                  | —                                                                                     | **FALTA**                                                                                             |
-| 20  | CTTU: excesso de velocidade; TomTom: "pior trânsito do Brasil"            | —                                                                                     | **FALTA**                                                                                             |
-| 21  | Fala Jackeline 2 (conduta)                                                | —                                                                                     | **FALTA**                                                                                             |
+| 18  | Cepam: motociclistas "não são os vilões"                                  | —                                                                                     | **FEITO** (texto do roteiro) — `d925f3e`                                                              |
+| 19  | Fala Jackeline 1 (aplicativo de entrega)                                  | —                                                                                     | **FEITO** (texto do roteiro) — `d925f3e`                                                              |
+| 20  | CTTU: excesso de velocidade; TomTom: "pior trânsito do Brasil"            | —                                                                                     | **FEITO** (texto do roteiro, com card w5 TomTom) — `d925f3e`                                          |
+| 21  | Fala Jackeline 2 (conduta)                                                | —                                                                                     | **FEITO** (texto do roteiro) — `d925f3e`                                                              |
 | 22  | Thiago: desatenção dos motoristas; ônibus sem espaço delimitado           | —                                                                                     | **FALTA**                                                                                             |
 | 23  | "E se, em vez de termos um trânsito centrado…"                            | Só a frase "E se esse cenário fosse diferente?"                                       | **FALTA** o parágrafo                                                                                 |
 | 24  | Fala Gustavo 4 (faixas exclusivas, Antônio de Góes, **no Pina**)          | Versão longa                                                                          | **FEITO** (texto do roteiro aplicado)                                                                 |
@@ -103,11 +105,11 @@ Legenda: **OK** = igual ou equivalente; **FEITO** = ajustado ao roteiro em 04/12
 
 | Dado do roteiro                                              | Página atual                                                            | Situação                                                     |
 | ------------------------------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------ |
-| +20,38% na frota de duas rodas (Senatran)                    | Card `w1` removido no commit `81b6889` porque a Parte 2 mostra o número | **CONFLITO**: o roteiro pede o card                          |
+| +20,38% na frota de duas rodas (Senatran)                    | Card `w1` removido no commit `81b6889` porque a Parte 2 mostra o número | **FEITO**: card `w1` de volta (Senatran) — `d925f3e`         |
 | +6,07% de 2022 (181.507) para 2023 (192.532) (Senatran)      | No lugar, card `w2` com +9,33% (CTTU)                                   | **FEITO**: card `w2` com +6,07%, 181.507 → 192.532, Senatran |
-| +41,8% feridos, de 2.985 para 4.232 (Samu)                   | Card `w3` removido no `81b6889`                                         | **CONFLITO**                                                 |
-| +84,6% mortes; 244 em quatro anos (Compat)                   | Card `w4` removido no `81b6889`                                         | **CONFLITO**                                                 |
-| 64,7% de congestionamento, ≈ 130 h perdidas por ano (TomTom) | —                                                                       | **FALTA**                                                    |
+| +41,8% feridos, de 2.985 para 4.232 (Samu)                   | Card `w3` removido no `81b6889`                                         | **FEITO**: card `w3` de volta — `d925f3e`                    |
+| +84,6% mortes; 244 em quatro anos (Compat)                   | Card `w4` removido no `81b6889`                                         | **FEITO**: card `w4` de volta — `d925f3e`                    |
+| 64,7% de congestionamento, ≈ 130 h perdidas por ano (TomTom) | —                                                                       | **FEITO**: card `w5` — `d925f3e`                             |
 
 > **Decisão sua:** a remoção de `w1`/`w3`/`w4` seguiu o seu pedido de tirar repetições entre as partes, mas o roteiro aprovado pede esses três números no guidão.
 >

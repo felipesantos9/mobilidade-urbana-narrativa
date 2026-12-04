@@ -52,18 +52,7 @@ As outras versões em HTML (propostas visuais, fusão POV e transições) foram 
 
 ## Repetições entre as partes
 
-A história não mostra mais cards com números que a Parte 2 apresenta. O texto narrativo e as falas continuam iguais.
-
-| Card da história                                    | Situação     | Onde o número aparece na Parte 2                        |
-| --------------------------------------------------- | ------------ | ------------------------------------------------------- |
-| `w1` · +20,4% na frota de motos                     | **Removido** | Dados · A frota (contador de 181.507 a 218.501, +20,4%) |
-| `w3` · +41,8% feridos (2.985 → 4.232)               | **Removido** | Dados · O 192 (16.037 feridos, +41,8%)                  |
-| `w4` · +84,6% mortes, 244 em 4 anos                 | **Removido** | Dados · O 192 (244 mortes, de 39 para 72, +84,6%)       |
-| `w2` · +6,07% de 2022 para 2023 (Senatran, roteiro) | Mantido      | Não aparece                                             |
-| `l1` · +34,62% na frota de ônibus                   | Mantido      | Não aparece                                             |
-| `l2` · gráfico de vítimas no coletivo               | Mantido      | Só o total de 6 mortes se repete (Moto × ônibus)        |
-
-Para recolocar um card, basta voltar a entrada dele em `WDEF` e o `w: '…'` no trecho correspondente de `ATO1` ou `ATO2`.
+Regra combinada: **o que a história mostra em dados, a Parte 2 aprofunda.** Os cards do guidão seguem o roteiro: `w1` +20,38% na frota, `w2` +6,07% de 2022 para 2023, `w3` +41,8% feridos, `w4` +84,6% mortes e `w5` 64,7% de congestionamento (TomTom). O ônibus tem `l1` (+34,62%, fora do roteiro) e o gráfico `l2`. A tabela do que a Parte 2 ainda precisa aprofundar está em [`PENDENCIAS.md`](PENDENCIAS.md), seção 4.
 
 **Números que ainda se repetem dentro do texto da história** (texto do roteiro aprovado, mantido como está):
 
@@ -78,7 +67,7 @@ Para recolocar um card, basta voltar a entrada dele em `WDEF` e o `w: '…'` no 
 ## Pendências
 
 - **Retratos:** Gustavo, Petrus e Jackeline estão em `assets/historia/` e vão embutidos no HTML. A Jackeline aparece por enquanto só na última fala do ônibus (a fala final do roteiro).
-- **Encerramento (`#fim`):** sem fala, só com título e crédito. Fica como ponto de partida da transição para os dados (pendente).
+- **Fechamento (`#fim`):** tela no padrão do 192 ("Agora, os dados por trás dessa história", texto `PENDENTE` de aprovação) com o botão "Ver os dados ↓". Entra por fusão depois do ônibus, como as outras cenas. O corte para os dados vem logo depois.
 - **Fundo da moto em camadas:** os prompts do Gemini estão em [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md) (seção 5).
 - **Roteiro aprovado:** textos, falas e cenas que faltam estão listados em [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md) (seção 2).
 - **Números divergentes:** resolvidos pelo roteiro. A história agora traz 218.501 (Senatran) e ≈ 40,7×, em linha com a Parte 2.

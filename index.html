@@ -2203,6 +2203,19 @@
         pointer-events: auto;
         scrollbar-width: thin;
       }
+
+      /* celular: título da capa em duas linhas fixas ("Quando todos" / "querem chegar:"),
+         com o corpo ajustado à largura para a 2ª linha caber sem quebrar */
+      @media (max-width: 600px) {
+        .capa-titulo {
+          font-size: min(11vw, 3.4rem);
+        }
+
+        .capa-linha {
+          display: block;
+          white-space: nowrap;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2236,7 +2249,10 @@
         <div class="h-stage">
           <div class="capa-c">
             <h1 id="capa-h1">
-              <span class="capa-titulo">Quando todos querem chegar:</span>
+              <span class="capa-titulo"
+                ><span class="capa-linha">Quando todos</span>
+                <span class="capa-linha">querem chegar:</span></span
+              >
               <span class="capa-sub"
                 >os impactos dos sinistros de moto e ônibus na saúde e na segurança do Recife</span
               >

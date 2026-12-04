@@ -2390,11 +2390,10 @@
         svg: `<svg viewBox="0 14 140 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect y="14" width="140" height="160" fill="#dfe7ee"/><g stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 174V146Q6 112 44 106H96Q134 112 134 146V174Z" fill="#fff"/><path d="M54 106H86L70 142Z" fill="#2f8f8a"/><path d="M42 106L62 106L70 142L48 126Z" fill="#eef2f6"/><path d="M98 106L78 106L70 142L92 126Z" fill="#eef2f6"/><path d="M47 128Q45 168 70 172" fill="none"/><rect x="60" y="86" width="20" height="22" fill="#d39a74"/><ellipse cx="43" cy="64" rx="4.5" ry="7" fill="#e3ad88"/><ellipse cx="97" cy="64" rx="4.5" ry="7" fill="#e3ad88"/><ellipse cx="70" cy="62" rx="26" ry="30" fill="#e3ad88"/><path d="M44 56Q42 28 70 27Q98 28 96 56Q92 42 70 42Q48 42 44 56Z" fill="#8c8f94"/><path d="M60 80Q70 86 80 80" fill="none"/><rect x="94" y="134" width="30" height="24" rx="3" fill="#fff" stroke-width="2.5"/><rect x="98" y="138" width="9" height="9" fill="#9bb7d4" stroke-width="1.5"/><path d="M110 140H120M110 145H118M98 152H120" stroke-width="1.8" fill="none"/></g><g fill="none" stroke="#1a1a1a" stroke-width="2.4"><circle cx="58" cy="64" r="8"/><circle cx="82" cy="64" r="8"/><path d="M66 64H74"/></g><circle cx="58" cy="64" r="2.4" fill="#1a1a1a"/><circle cx="82" cy="64" r="2.4" fill="#1a1a1a"/><path d="M50 50Q58 46 66 49M74 49Q82 46 90 50" stroke="#6b6e73" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
       };
 
+      // Cards de dados da história. Saíram w1 (+20,4% frota), w3 (+41,8% feridos) e
+      // w4 (+84,6% mortes): a Parte 2 mostra esses números nas cenas "A frota" e "O 192".
       const WDEF = {
-        w1: { pos: 'wE', n: '+20,4%', c: 'na frota', f: 'Samu e Compat' },
         w2: { pos: 'wD', n: '+9,33%', c: 'em dois anos', f: 'CTTU' },
-        w3: { pos: 'wE', n: '+41,8%', c: 'feridos: 2.985 (2022) → 4.232 (2025)', f: 'Samu' },
-        w4: { pos: 'wD', n: '+84,6%', c: 'vítimas fatais · 244 mortos em 4 anos', f: 'Compat' },
         l1: {
           pos: 'cL1',
           n: '+34,62%',
@@ -2413,12 +2412,10 @@
       const ATO1 = [
         {
           t: 'texto',
-          w: 'w1',
           txt: `Todos os dias, recifenses saem de casa com o mesmo objetivo: chegar ao trabalho, à escola ou a qualquer outro compromisso. E, nos últimos anos, as motocicletas ganharam cada vez mais espaço nas ruas do Recife. De 2022 até 2025, conforme os dados cruzados do Serviço de Atendimento Móvel de Urgência (Samu) com o Comitê Municipal de Prevenção de Acidentes de Trânsito (Compat), o total da frota de motos em circulação pela capital aumentou de 181.507 para 218.500.`,
         },
         {
           t: 'texto',
-          w: 'w1',
           txt: `O número de motocicletas no Recife, no entanto, não pode ser explicado apenas pela preferência dos recifenses pelo transporte individual.`,
         },
         {
@@ -2449,12 +2446,10 @@
       const ATO2 = [
         {
           t: 'texto',
-          w: 'w3',
           txt: `Enquanto as motocicletas ganham espaço no trânsito do Recife, os números de vítimas também revelam um cenário preocupante. De 2022 a 2025, o Samu registrou mais de 16 mil atendimentos a motociclistas feridos no trânsito do Recife.`,
         },
         {
           t: 'texto',
-          w: 'w4',
           txt: `Ainda mais preocupante, também houve um aumento no número de motociclistas mortos após sinistros no trânsito. Em 2022, 39 motociclistas morreram no trânsito da capital pernambucana. Em 2025, o número chegou a 72 condutores mortos, segundo dados preliminares do Comitê Municipal de Prevenção de Acidentes de Trânsito (Compat).`,
         },
         {

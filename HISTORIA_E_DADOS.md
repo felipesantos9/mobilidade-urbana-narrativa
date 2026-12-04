@@ -40,7 +40,7 @@ As outras versões em HTML (propostas visuais, fusão POV e transições) foram 
   - O único corte da página fica na passagem da história para os dados (o encerramento e a transição continuam pendentes).
   - Os nomes "Ato 1" a "Ato 5" ficam só no código (`ATO1`, `#s1`…) e neste documento, como referência ao protótipo.
 - **Classes:** `.pin` e `.cena` do protótipo viraram `.h-pin` e `.h-cena`, porque a Parte 2 também usa `.pin`.
-- **Efeito no celular:** com a moldura, a foto 9:19,5 deixa de ocupar a tela inteira e fica com faixas escuras nas laterais (≈ 25 px em 390 px de largura). Para voltar à tela cheia só no celular, basta esconder `.h-pin .pin-top` e `.h-pin .pin-foot` numa media query.
+- **Celular (até 600 px de largura):** a história ocupa a tela inteira, sem topo, rodapé, margens nem réguas. A caixa deixa de ter a proporção fixa 9:19,5 e as fotos se ajustam pela altura, cortando as laterais. Os cards e textos continuam em % da caixa, e a máscara do painel da moto fica em % da foto, então continua alinhada aos mostradores.
 
 **Dados (versão 4)**
 

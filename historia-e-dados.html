@@ -1567,6 +1567,362 @@
           border: 0;
         }
       }
+
+      /* ============================================================
+         PARTE 1 · ELEMENTOS DO index (6).html NO NOITE DE PLANTÃO
+         Máquina de escrever, discos nos mostradores, cards e gráfico do ônibus,
+         balão com retrato e crachá, listas com marcação. O estilo HQ dos
+         designers (borda grossa, sombra em retícula, fios) fica de fora.
+      ============================================================ */
+      /* o motor do index (6) só mexe em visibility na moto (corte seco) e em opacity no ônibus */
+      .narr,
+      .fala,
+      .circ,
+      .wc,
+      .piso {
+        opacity: 1;
+        visibility: hidden;
+      }
+
+      .hq::before,
+      .hq::after,
+      .fio {
+        display: none;
+      }
+
+      /* fundo ilustrado da moto (SVG do index 6) só aparece se a foto faltar */
+      .wire-moto > svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .wire-moto > .el {
+        z-index: 6;
+      }
+
+      .tem-foto .wire-moto > .el {
+        display: none;
+      }
+
+      .ref {
+        left: var(--x);
+        top: var(--y);
+        width: var(--w);
+      }
+
+      /* ---------- texto digitado ao rolar ---------- */
+      .ch {
+        opacity: 0;
+      }
+
+      .ch.on,
+      .fade .ch {
+        opacity: 1;
+      }
+
+      /* números em destaque ({{...}}): "cor diferente e corpo um pouco maior" (roteiro) */
+      .hl {
+        color: var(--accent);
+        font-weight: 700;
+        font-size: 1.15em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .parte.off {
+        display: none;
+      }
+
+      .narr {
+        z-index: 4;
+        transform-origin: 50% 100%;
+      }
+
+      /* ---------- discos sobre os mostradores (padrão .odometer da Parte 2) ---------- */
+      .circ {
+        z-index: 8;
+        aspect-ratio: 1;
+      }
+
+      .disco {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 1px solid var(--rule-strong);
+        background: rgba(14, 17, 20, 0.92);
+        container-type: inline-size;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: var(--ink);
+        padding: 12% 13%;
+      }
+
+      .disco .anel {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        rotate: -90deg;
+      }
+
+      .disco .anel circle:first-child {
+        stroke: var(--rule);
+      }
+
+      .disco .arco {
+        stroke: var(--accent);
+        stroke-linecap: butt;
+      }
+
+      .disco .n {
+        position: relative;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 21cqw;
+        line-height: 0.95;
+        color: var(--signal);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .disco .c {
+        position: relative;
+        font-family: var(--font-body);
+        font-size: 8.4cqw;
+        line-height: 1.2;
+        margin-top: 2cqw;
+      }
+
+      .disco .f {
+        position: relative;
+        font-family: var(--font-mono);
+        font-size: 6.6cqw;
+        line-height: 1.2;
+        margin-top: 2.4cqw;
+        color: var(--ink-muted);
+      }
+
+      /* ---------- cards e gráfico do ônibus (azul do coletivo) ---------- */
+      .wc {
+        z-index: 5;
+        padding: 12px 14px;
+        line-height: 1.25;
+        background: rgba(14, 17, 20, 0.92);
+        border: 1px solid var(--rule);
+        border-top: 2px solid var(--bus);
+        color: var(--ink);
+      }
+
+      .wc .n {
+        display: block;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(1.9rem, 1.6rem + 1vw, 2.4rem);
+        line-height: 0.9;
+        color: var(--bus);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .wc .c {
+        display: block;
+        font-family: var(--font-body);
+        font-size: 13px;
+        line-height: 1.35;
+        margin-top: 4px;
+      }
+
+      .wc .f {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        line-height: 1.3;
+        margin-top: 6px;
+        color: var(--ink-muted);
+      }
+
+      .chart h4 {
+        margin-bottom: 2px;
+      }
+
+      .chart .sub {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        line-height: 1.3;
+        color: var(--ink-muted);
+      }
+
+      .barras4 {
+        gap: 10px;
+        padding-top: 20px;
+      }
+
+      .par {
+        height: 120px;
+        justify-content: center;
+        gap: 4px;
+        background: repeating-linear-gradient(to top, transparent 0 29px, var(--rule) 29px 30px);
+      }
+
+      .b {
+        max-width: 26px;
+      }
+
+      /* ---------- texto no piso do corredor ---------- */
+      .piso {
+        z-index: 5;
+        background: rgba(14, 17, 20, 0.92);
+        border: 1px solid var(--rule);
+        border-top: 2px solid var(--bus);
+        color: var(--ink);
+      }
+
+      .check {
+        list-style: none;
+        margin-top: 10px;
+      }
+
+      .check li {
+        position: relative;
+        padding-left: 22px;
+        margin-bottom: 6px;
+        font-weight: 700;
+      }
+
+      .check li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.45em;
+        width: 10px;
+        height: 10px;
+        background: var(--bus);
+      }
+
+      /* ---------- entrevistados: balão em cima, retrato e crachá embaixo ---------- */
+      .fala {
+        z-index: 7;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .fala.dir {
+        flex-direction: column;
+      }
+
+      .balao {
+        flex: none;
+        padding: 0;
+        pointer-events: auto;
+      }
+
+      .rolagem {
+        max-height: 36svh;
+        overflow-y: auto;
+        padding: 12px 14px;
+        overscroll-behavior: contain;
+        touch-action: pan-y;
+        scrollbar-width: thin;
+      }
+
+      .mais {
+        display: none;
+        position: absolute;
+        right: 12px;
+        bottom: -9px;
+        z-index: 2;
+        padding: 2px 8px;
+        background: var(--signal);
+        color: var(--bg);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .dir .mais {
+        right: auto;
+        left: 12px;
+      }
+
+      .balao.rolavel .mais {
+        display: block;
+      }
+
+      .linha {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+      }
+
+      .dir .linha {
+        flex-direction: row-reverse;
+      }
+
+      /* nome como .beat-title; cargo como rótulo mono (.mantra-item__label) */
+      .cracha {
+        min-width: 0;
+        max-width: calc(100% - 84px);
+        padding: 8px 10px;
+        background: rgba(14, 17, 20, 0.94);
+        border: 1px solid var(--rule);
+        border-top: 2px solid var(--signal);
+      }
+
+      .dir .cracha {
+        text-align: right;
+      }
+
+      .cracha b {
+        display: block;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.15rem;
+        line-height: 0.94;
+        text-transform: uppercase;
+        color: var(--signal);
+      }
+
+      .cracha span {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        line-height: 1.4;
+        color: var(--ink-muted);
+        margin-top: 4px;
+      }
+
+      /* ---------- reflexão (#f1 título, #f2 parágrafo do roteiro) ---------- */
+      #s4 .fr {
+        position: absolute;
+        z-index: 3;
+        left: 0;
+        right: 0;
+        padding: 0 28px;
+        text-align: center;
+        color: var(--ink);
+        opacity: 0;
+      }
+
+      #s4 #f1 {
+        font-family: var(--font-display);
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: clamp(2.4rem, 1.6rem + 5vw, 4.4rem);
+        line-height: 0.94;
+      }
+
+      #s4 #f2 {
+        max-width: 34ch;
+        margin: 0 auto;
+        font-family: var(--font-body);
+        font-size: clamp(1.05rem, 0.95rem + 0.6vw, 1.3rem);
+        line-height: 1.45;
+      }
     </style>
   </head>
   <body>
@@ -1585,7 +1941,6 @@
          PARTE 1 · A HISTÓRIA (protótipo de alta fidelidade dos designers)
     ============================================================ -->
 
-    <!-- ATO 1 — Moto, parte 1 (sem pop-up: o site abre direto na rua) -->
     <section id="s1" class="h-cena" data-cap="História" aria-label="A moto nas ruas do Recife">
       <div class="h-pin">
         <div class="pin-top">
@@ -1595,16 +1950,15 @@
         <div class="h-stage">
           <div class="caixa moto" id="caixa-moto">
             <div class="wire wire-moto">
-              <div class="predios"></div>
-              <div class="estrada"></div>
-              <div class="faixa"></div>
-              <div class="espelho e"></div>
-              <div class="espelho d"></div>
-              <div class="guidao"></div>
-              <div class="tanque"></div>
-              <div class="ref e"></div>
-              <div class="ref d"></div>
-              <div class="vel">86</div>
+              <div class="el haste e"></div>
+              <div class="el haste d"></div>
+              <div class="el espelho e"></div>
+              <div class="el espelho d"></div>
+              <div class="el guidao"></div>
+              <div class="el tanque"></div>
+              <div class="el ref" data-id="wE"></div>
+              <div class="el ref" data-id="wD"></div>
+              <div class="el vel">86</div>
             </div>
             <img
               data-foto="moto"
@@ -1620,13 +1974,14 @@
           </div>
         </div>
         <div class="pin-foot">
-          <span>Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife</span
+          <span
+            >Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife ·
+            TomTom</span
           ><span>Entrevistas: Gustavo Sales · Petrus Moura · Jackeline Diniz</span>
         </div>
       </div>
     </section>
 
-    <!-- ATO 2 — Tela 192 -->
     <section id="s2" class="h-cena" aria-label="192">
       <div class="h-pin" id="emerg">
         <div class="pin-top">
@@ -1647,14 +2002,15 @@
           </div>
         </div>
         <div class="pin-foot">
-          <span>Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife</span
+          <span
+            >Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife ·
+            TomTom</span
           ><span>Entrevistas: Gustavo Sales · Petrus Moura · Jackeline Diniz</span>
         </div>
       </div>
     </section>
 
-    <!-- ATO 2 — Moto, parte 2 (números da tragédia) -->
-    <section id="s3" class="h-cena" aria-label="Os números da tragédia">
+    <section id="s3" class="h-cena" aria-label="A realidade dos acidentes">
       <div class="h-pin">
         <div class="pin-top">
           <span><b>01</b> A história · Mobilidade urbana no Recife</span
@@ -1663,16 +2019,15 @@
         <div class="h-stage">
           <div class="caixa moto pos" id="caixa-moto2">
             <div class="wire wire-moto">
-              <div class="predios"></div>
-              <div class="estrada"></div>
-              <div class="faixa"></div>
-              <div class="espelho e"></div>
-              <div class="espelho d"></div>
-              <div class="guidao"></div>
-              <div class="tanque"></div>
-              <div class="ref e"></div>
-              <div class="ref d"></div>
-              <div class="vel">0</div>
+              <div class="el haste e"></div>
+              <div class="el haste d"></div>
+              <div class="el espelho e"></div>
+              <div class="el espelho d"></div>
+              <div class="el guidao"></div>
+              <div class="el tanque"></div>
+              <div class="el ref" data-id="wE"></div>
+              <div class="el ref" data-id="wD"></div>
+              <div class="el vel">0</div>
             </div>
             <img data-foto="moto" id="img-moto-2" alt="Visão da moto, parada" />
             <div class="luz-sirene"></div>
@@ -1681,13 +2036,14 @@
           </div>
         </div>
         <div class="pin-foot">
-          <span>Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife</span
+          <span
+            >Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife ·
+            TomTom</span
           ><span>Entrevistas: Gustavo Sales · Petrus Moura · Jackeline Diniz</span>
         </div>
       </div>
     </section>
 
-    <!-- ATO 3 — Reflexão -->
     <section id="s4" class="h-cena" aria-label="Reflexão">
       <div class="h-pin">
         <div class="pin-top">
@@ -1699,37 +2055,45 @@
             <div class="wire wire-bus"></div>
             <img data-foto="onibus" alt="" />
           </div>
-          <h2 class="frase" id="frase">E se esse cenário fosse diferente?</h2>
+          <h2 class="fr" id="f1">E se esse cenário fosse diferente?</h2>
+          <p class="fr" id="f2">
+            E se, em vez de termos um trânsito centrado majoritariamente nas motos, fosse possível
+            mudar a lógica de comportamento no trânsito e equilibrar os transportes individuais e
+            coletivos no Recife? Afinal, se todos precisam chegar a algum lugar, o tráfego precisa
+            ser pensado para todos.
+          </p>
         </div>
         <div class="pin-foot">
-          <span>Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife</span
+          <span
+            >Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife ·
+            TomTom</span
           ><span>Entrevistas: Gustavo Sales · Petrus Moura · Jackeline Diniz</span>
         </div>
       </div>
     </section>
 
-    <!-- ATO 4 — Ônibus -->
-    <section id="s5" class="h-cena" aria-label="Interior do ônibus">
+    <section id="s5" class="h-cena" aria-label="O interior do ônibus">
       <div class="h-pin">
         <div class="pin-top">
           <span><b>01</b> A história · Mobilidade urbana no Recife</span
           ><span>Recife, 2022–2025</span>
         </div>
         <div class="h-stage">
-          <div class="caixa onibus" id="caixa-onibus">
+          <div class="caixa onibus fade" id="caixa-onibus">
             <div class="wire wire-bus"></div>
             <img data-foto="onibus" id="img-onibus" alt="Interior do ônibus" />
             <div class="camada"></div>
           </div>
         </div>
         <div class="pin-foot">
-          <span>Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife</span
+          <span
+            >Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife ·
+            TomTom</span
           ><span>Entrevistas: Gustavo Sales · Petrus Moura · Jackeline Diniz</span>
         </div>
       </div>
     </section>
 
-    <!-- ATO 5 — Encerramento -->
     <section id="fim" class="h-cena" aria-label="Fim da história: a seguir, os dados">
       <div class="h-pin" id="emerg-fim">
         <div class="pin-top">
@@ -1744,7 +2108,9 @@
           </div>
         </div>
         <div class="pin-foot">
-          <span>Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife</span
+          <span
+            >Fontes: Senatran · Samu · Compat · Sinatt · CTTU · SDS-PE · Grande Recife ·
+            TomTom</span
           ><span>Entrevistas: Gustavo Sales · Petrus Moura · Jackeline Diniz</span>
         </div>
       </div>
@@ -2515,25 +2881,44 @@
       document.querySelectorAll('img[data-foto]').forEach((i) => (i.src = FOTOS[i.dataset.foto]));
 
       /* =====================================================================
-   POSIÇÃO DOS CARDS SOBRE AS FOTOS (x/y = centro, w = largura, em % da foto)
+   POSIÇÃO DOS OVERLAYS SOBRE AS FOTOS (x/y = centro, w = largura, em % da foto)
+   wE/wD = máscaras circulares sobre os dois mostradores do guidão
    Calibre arrastando: abra  index.html?ajuste  e cole o objeto exibido aqui.
    ===================================================================== */
       const POS = {
-        wE: { x: 31, y: 76, w: 40 }, // moto: card sobre o velocímetro (foto moto-pov-noite.jpg)
-        wD: { x: 69, y: 76, w: 40 }, // moto: card sobre o conta-giros
-        cL1: { x: 23, y: 50, w: 38 }, // ônibus: card lateral esquerdo (assento)
-        cL2: { x: 76, y: 50, w: 44 }, // ônibus: card lateral direito (assento) — gráfico
-        cC: { x: 50, y: 75, w: 86 }, // ônibus: texto no piso do corredor
+        wE: { x: 31, y: 76, w: 36 }, // moto: disco sobre o velocímetro (foto moto-pov-noite.jpg)
+        wD: { x: 69, y: 76, w: 36 }, // moto: disco sobre o conta-giros
+        cL1: { x: 27, y: 50, w: 46 }, // ônibus: card lateral esquerdo (assento)
+        cL2: { x: 50, y: 44, w: 90 }, // ônibus: card lateral direito (assento) — gráfico
+        cC: { x: 50, y: 75, w: 90 }, // ônibus: texto no piso do corredor
       };
 
-      /* ======================= CONTEÚDO DA REPORTAGEM ======================= */
+      /* ============================ ENTREVISTADOS ============================ */
+      const AV = (
+        o,
+      ) => `<svg viewBox="0 14 140 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><pattern id="h${o.id}" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line y2="4" stroke="#000" stroke-width="1.2"/></pattern><pattern id="d${o.id}" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.1"/></pattern></defs>
+<rect y="14" width="140" height="160" fill="${o.bg}"/><rect y="14" width="140" height="160" fill="url(#d${o.id})" opacity=".3"/><path d="M0 14H64L20 174H0Z" fill="#f3efe8" opacity=".92"/><path d="M96 14H140V82Z" opacity=".88"/>
+<g stroke="#000" stroke-linejoin="round" stroke-linecap="round"><path d="M4 174V148Q6 114 46 108H94Q134 114 136 148V174Z" fill="${o.top}" stroke-width="4.5"/><path d="M94 108Q134 114 136 148V174H112Q120 130 94 108Z" fill="url(#h${o.id})" stroke="none"/>
+<path d="M58 84H82V110Q70 118 58 110Z" fill="${o.skin}" stroke-width="3.5"/><path d="M58 98Q70 106 82 98V110Q70 118 58 110Z" opacity=".35" stroke="none"/>
+<ellipse cx="44" cy="64" rx="4" ry="7" fill="${o.skin}" stroke-width="3"/><ellipse cx="96" cy="64" rx="4" ry="7" fill="${o.skin}" stroke-width="3"/>${o.back || ''}
+<path d="M45 56Q44 30 70 28Q96 30 95 56Q97 84 70 97Q43 84 45 56Z" fill="${o.skin}" stroke-width="4.5"/><path d="M70 29Q96 30 95 56Q97 84 70 97Z" fill="url(#h${o.id})" stroke="none"/>
+<path d="M70 62L66 76Q70 79 75 76" fill="none" stroke-width="2"/><path d="M60 86Q70 91 80 86" fill="none" stroke-width="2.6"/>${o.front}</g>
+<path d="M51 63Q58 58 66 62Q58 67 51 63ZM74 62Q82 58 89 63Q82 67 74 62Z" fill="#f3efe8" stroke="#000" stroke-width="2"/><circle cx="59" cy="62.5" r="2.6"/><circle cx="81" cy="62.5" r="2.6"/><path d="M51 52Q59 47 67 51M73 51Q81 47 89 52" stroke="${o.brow}" stroke-width="4" fill="none" stroke-linecap="round"/>${o.over || ''}</svg>`;
       const GUSTAVO = {
         nome: 'Gustavo Sales',
         cargo:
           'Pós-graduado em engenharia de tráfego e mestre em gestão de infraestruturas e transportes pela UFPE',
         img: FOTOS.gustavo,
         lado: 'esq',
-        svg: `<svg viewBox="0 14 140 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect y="14" width="140" height="160" fill="#dfe7ee"/><g stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 174V146Q6 112 44 106H96Q134 112 134 146V174Z" fill="#fff"/><path d="M46 106L62 106L70 124L54 118Z" fill="#eef2f6"/><path d="M94 106L78 106L70 124L86 118Z" fill="#eef2f6"/><path d="M62 106H78L70 124Z" fill="#c98b64"/><path d="M70 124V174" fill="none"/><circle cx="66" cy="140" r="1.6"/><circle cx="66" cy="156" r="1.6"/><rect x="60" y="86" width="20" height="22" fill="#b9794f"/><ellipse cx="43" cy="64" rx="4.5" ry="7" fill="#c98b64"/><ellipse cx="97" cy="64" rx="4.5" ry="7" fill="#c98b64"/><ellipse cx="70" cy="62" rx="26" ry="30" fill="#c98b64"/><path d="M45 68Q47 96 70 99Q93 96 95 68Q89 81 70 81Q51 81 45 68Z" fill="#2a211c"/><path d="M43 57Q40 28 70 26Q100 28 97 57Q94 41 70 41Q50 41 43 57Z" fill="#1f1a17"/><path d="M62 85Q70 89 78 85" fill="none" stroke="#e8c9b0" stroke-width="2.5"/></g><circle cx="59" cy="63" r="2.4" fill="#1a1a1a"/><circle cx="81" cy="63" r="2.4" fill="#1a1a1a"/><path d="M52 51Q59 47 66 50M74 50Q81 47 88 51" stroke="#1f1a17" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+        svg: AV({
+          id: 'G',
+          bg: '#2a62ff',
+          skin: '#c98b64',
+          top: '#f3efe8',
+          brow: '#1f1a17',
+          front:
+            '<path d="M46 108L62 108L70 128L52 120ZM94 108L78 108L70 128L88 120Z" fill="#fff" stroke-width="3.5"/><path d="M45 70Q47 98 70 101Q93 98 95 70Q89 83 70 83Q51 83 45 70Z" fill="#2a211c" stroke-width="3.5"/><path d="M43 57Q38 26 70 24Q102 26 97 57Q95 42 70 41Q48 42 43 57Z" fill="#1f1a17" stroke-width="4"/>',
+        }),
       };
       const PETRUS = {
         nome: 'Petrus Moura',
@@ -2541,54 +2926,78 @@
           'Diretor-geral do Hospital da Restauração, no Recife, e médico-cirurgião na área de trauma',
         img: FOTOS.petrus,
         lado: 'dir',
-        svg: `<svg viewBox="0 14 140 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect y="14" width="140" height="160" fill="#dfe7ee"/><g stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 174V146Q6 112 44 106H96Q134 112 134 146V174Z" fill="#fff"/><path d="M54 106H86L70 142Z" fill="#2f8f8a"/><path d="M42 106L62 106L70 142L48 126Z" fill="#eef2f6"/><path d="M98 106L78 106L70 142L92 126Z" fill="#eef2f6"/><path d="M47 128Q45 168 70 172" fill="none"/><rect x="60" y="86" width="20" height="22" fill="#d39a74"/><ellipse cx="43" cy="64" rx="4.5" ry="7" fill="#e3ad88"/><ellipse cx="97" cy="64" rx="4.5" ry="7" fill="#e3ad88"/><ellipse cx="70" cy="62" rx="26" ry="30" fill="#e3ad88"/><path d="M44 56Q42 28 70 27Q98 28 96 56Q92 42 70 42Q48 42 44 56Z" fill="#8c8f94"/><path d="M60 80Q70 86 80 80" fill="none"/><rect x="94" y="134" width="30" height="24" rx="3" fill="#fff" stroke-width="2.5"/><rect x="98" y="138" width="9" height="9" fill="#9bb7d4" stroke-width="1.5"/><path d="M110 140H120M110 145H118M98 152H120" stroke-width="1.8" fill="none"/></g><g fill="none" stroke="#1a1a1a" stroke-width="2.4"><circle cx="58" cy="64" r="8"/><circle cx="82" cy="64" r="8"/><path d="M66 64H74"/></g><circle cx="58" cy="64" r="2.4" fill="#1a1a1a"/><circle cx="82" cy="64" r="2.4" fill="#1a1a1a"/><path d="M50 50Q58 46 66 49M74 49Q82 46 90 50" stroke="#6b6e73" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+        svg: AV({
+          id: 'P',
+          bg: '#e5202e',
+          skin: '#e3ad88',
+          top: '#f3efe8',
+          brow: '#6b6e73',
+          front:
+            '<path d="M42 108L62 108L70 146L46 128ZM98 108L78 108L70 146L94 128Z" fill="#fff" stroke-width="3.5"/><path d="M56 110Q50 152 70 158Q90 152 84 110" fill="none" stroke-width="3"/><circle cx="70" cy="159" r="5" fill="#ffd21f" stroke-width="2.5"/><path d="M44 56Q42 28 70 27Q98 28 96 56Q92 42 70 42Q48 42 44 56Z" fill="#9a9da3" stroke-width="4"/><g fill="none" stroke-width="2.8"><circle cx="58" cy="63" r="9"/><circle cx="82" cy="63" r="9"/><path d="M67 63H73"/></g>',
+        }),
       };
       const JACKELINE = {
         nome: 'Jackeline Diniz',
         cargo: 'Coordenadora do Comitê Estadual de Prevenção de Acidentes de Moto (Cepam)',
         img: FOTOS.jackeline,
         lado: 'esq',
-        svg: '',
+        svg: AV({
+          id: 'J',
+          bg: '#ffd21f',
+          skin: '#b57a54',
+          top: '#2a62ff',
+          brow: '#2b1b14',
+          back: '<path d="M34 72Q26 20 70 18Q114 20 106 72L112 150Q70 160 28 150Z" fill="#2b1b14" stroke-width="4"/>',
+          front:
+            '<path d="M56 108H84L70 142Z" fill="#f3efe8" stroke-width="3.5"/><path d="M44 58Q48 30 72 29Q96 31 96 58Q86 43 70 45Q54 45 44 58Z" fill="#2b1b14" stroke-width="4"/><circle cx="44" cy="76" r="3.5" fill="#e5202e" stroke-width="2"/><circle cx="96" cy="76" r="3.5" fill="#e5202e" stroke-width="2"/>',
+        }),
       };
 
+      /* ======================= WIDGETS (círculos no guidão / cards no ônibus) ======================= */
       const WDEF = {
         w1: {
           pos: 'wE',
           n: '+20,38%',
-          c: 'na frota de veículos de duas rodas (2022–2025)',
+          c: 'na frota de duas rodas (2022–2025)',
           f: 'Senatran',
+          anel: 0.5,
         },
         w2: {
           pos: 'wD',
           n: '+6,07%',
-          c: 'na frota de duas rodas: 181.507 (2022) → 192.532 (2023)',
+          c: '181.507 (2022) → 192.532 (2023)',
           f: 'Senatran',
+          anel: 0.4,
         },
         w3: {
           pos: 'wE',
           n: '+41,8%',
-          c: 'motociclistas feridos: 2.985 (2022) → 4.232 (2025)',
+          c: '2.985 feridos (2022) → 4.232 (2025)',
           f: 'Samu',
+          anel: 0.7,
         },
         w4: {
           pos: 'wD',
           n: '+84,6%',
-          c: 'nas vítimas fatais · 244 motociclistas mortos em quatro anos',
+          c: 'vítimas fatais · 244 mortos em 4 anos',
           f: 'Compat',
+          anel: 0.85,
         },
         w5: {
-          pos: 'wE',
+          pos: 'wD',
           n: '64,7%',
-          c: 'de congestionamento · cerca de 130 horas perdidas por ano no horário de pico',
+          c: 'de congestionamento · ~130 h perdidas por ano no pico',
           f: 'TomTom (2025)',
+          anel: 0.647,
         },
         l1: {
           pos: 'cL1',
-          n: '+34,62%',
-          c: 'na frota: de 6.655 ônibus e micro-ônibus (2022) para 8.959 (2025)',
+          card: true,
+          n: '+34,1%',
+          c: '6.717 ônibus e micro-ônibus (2022) → 9.010 (2025)',
           f: 'Senatran',
         },
-        l2: { pos: 'cL2', tipo: 'chart' },
+        l2: { pos: 'cL2', chart: true },
       };
       const GRAFICO = [
         { ano: 2022, f: 41, m: 3 },
@@ -2597,15 +3006,19 @@
         { ano: 2025, f: 33, m: 0 },
       ];
 
-      // Textos conforme o roteiro aprovado ("TEXTOS MOBILIDADE URBANA E TRANSPORTE PÚBLICO", aba Preliminar).
-      // Trechos do protótipo + bloco Cepam/TomTom (leva o card w5). Ainda faltam: Thiago, parágrafo do 'E se', INSS e o fechamento.
-      // <strong class="destaque">: "colocar os números em cor diferente e com o corpo de texto um pouco maior".
+      /* ======================= TEXTOS DA REPORTAGEM ({{...}} = número em destaque) ======================= */
+      /* ======================= TEXTOS DA REPORTAGEM ({{...}} = número em destaque) =======================
+   Estrutura, etapas de dados (t:'w'), destaques e listas: index (6).html (designers).
+   Textos: roteiro aprovado ("TEXTOS MOBILIDADE URBANA E TRANSPORTE PÚBLICO"), exceto onde indicado.
+   Fora daqui por divergirem do roteiro (decisão pendente em PENDENCIAS.md): "Mais que isso, as motos se
+   tornaram…" (Ato 1) e "Diante do apresentado, é inegável…" (Ato 2, no lugar do parágrafo do Cepam). */
       const ATO1 = [
+        // 1ª frase: index (6), no lugar da abertura com o Thiago (ainda não entrou); o resto: roteiro
         {
           t: 'texto',
-          w: 'w1',
-          txt: `Os veículos de duas rodas como as motocicletas ocupam ainda mais espaço nas ruas do Recife para atender a essas necessidades. De 2022 até 2025, conforme os dados da Secretaria Nacional de Trânsito (Senatran), o total da frota de motocicletas, motonetas e ciclomotores em circulação pela capital aumentou de <strong class="destaque">181.507</strong> para <strong class="destaque">218.501</strong>.`,
+          txt: `Todos os dias, recifenses saem de casa com o mesmo objetivo: chegar ao trabalho, à escola ou a qualquer outro compromisso. Os veículos de duas rodas como as motocicletas ocupam ainda mais espaço nas ruas do Recife para atender a essas necessidades. De 2022 até 2025, conforme os dados da Secretaria Nacional de Trânsito (Senatran), o total da frota de motocicletas, motonetas e ciclomotores em circulação pela capital aumentou de {{181.507}} para {{218.501}}.`,
         },
+        { t: 'w', w: 'w1' },
         {
           t: 'texto',
           txt: `O número de motocicletas no Recife, no entanto, não pode ser explicado apenas pela preferência dos recifenses pelo transporte individual.`,
@@ -2617,9 +3030,9 @@
         },
         {
           t: 'texto',
-          w: 'w2',
           txt: `A preferência também está relacionada à forma como a cidade organiza as prioridades no trânsito. No Relatório Anual de Segurança Viária de 2023, organizado pela Autarquia de Trânsito e Transporte Urbano do Recife (CTTU), um dos fatores que explica o crescimento da frota de motocicletas, especificamente de um ano para o outro, é a evasão dos usuários do transporte público.`,
         },
+        { t: 'w', w: 'w2' },
         {
           t: 'fala',
           quem: GUSTAVO,
@@ -2638,27 +3051,27 @@
       const ATO2 = [
         {
           t: 'texto',
-          w: 'w3',
-          txt: `Enquanto as motocicletas ganham espaço no trânsito do Recife, os números de vítimas também revelam um cenário preocupante. De 2022 a 2025, o Serviço de Atendimento Móvel de Urgência (Samu) registrou 16.037 atendimentos a motociclistas feridos no trânsito do Recife.`,
+          txt: `Enquanto as motocicletas ganham espaço no trânsito do Recife, os números de vítimas também revelam um cenário preocupante. De 2022 a 2025, o Serviço de Atendimento Móvel de Urgência (Samu) registrou {{16.037}} atendimentos a motociclistas feridos no trânsito do Recife.`,
         },
         {
           t: 'fala',
           quem: GUSTAVO,
           txt: `Quando uma pessoa sai de casa, ela pensa muito mais no tempo de viagem e no custo de se deslocar do que na própria segurança. Muitas vezes, ela entende que esse risco acontece com as outras pessoas, mas não com ela.`,
         },
+        { t: 'w', w: 'w3' },
         {
           t: 'texto',
-          w: 'w4',
-          txt: `Ainda mais preocupante, também houve um aumento no número de motociclistas mortos após sinistros no trânsito. Em 2022, <strong class="destaque">39</strong> motociclistas morreram no trânsito da capital pernambucana. Em 2025, o número chegou a <strong class="destaque">72</strong> condutores mortos, segundo dados preliminares do Comitê Municipal de Prevenção de Acidentes de Trânsito (Compat).`,
+          txt: `Ainda mais preocupante, também houve um aumento no número de motociclistas mortos após sinistros no trânsito. Em 2022, {{39}} motociclistas morreram no trânsito da capital pernambucana. Em 2025, o número chegou a {{72}} condutores mortos, segundo dados preliminares do Comitê Municipal de Prevenção de Acidentes de Trânsito (Compat).`,
         },
         {
           t: 'fala',
           quem: PETRUS,
-          txt: `Esses pacientes geram um custo muito elevado para a saúde pública, porque são atendidos de imediato por várias especialidades, como neurocirurgia, cirurgia geral e traumatologia; e são feitos exames de imagem e tomografias de corpo inteiro. Mais de 80% dos pacientes politraumatizados ficam internados por, ao menos, 72 horas.`,
+          txt: `Esses pacientes geram um custo muito elevado para a saúde pública, porque são atendidos de imediato por várias especialidades, como neurocirurgia, cirurgia geral e traumatologia; e são feitos exames de imagem e tomografias de corpo inteiro. Mais de {{80%}} dos pacientes politraumatizados ficam internados por, ao menos, {{72 horas}}.`,
         },
+        { t: 'w', w: 'w4' },
         {
           t: 'texto',
-          txt: `O reflexo dessa realidade extrapola as ruas e sobrecarrega a rede de saúde pública do estado. No Hospital da Restauração e no Hospital Getúlio Vargas, que concentram 95% dos atendimentos, <strong class="destaque">cerca de 7 em cada 10 vítimas feridas</strong> que dão entrada nessas unidades são motociclistas, conforme o Sistema de Informações de Atendimentos de Acidentes de Trânsito (Sinatt). Desses, aproximadamente <strong class="destaque">4 em cada 10 pacientes</strong> precisam de internação hospitalar prolongada, gerando um custo humano e financeiro para o sistema público.`,
+          txt: `O reflexo dessa realidade extrapola as ruas e sobrecarrega a rede de saúde pública do estado. No Hospital da Restauração e no Hospital Getúlio Vargas, que concentram {{95%}} dos atendimentos, cerca de {{7 em cada 10}} vítimas feridas que dão entrada nessas unidades são motociclistas, conforme o Sistema de Informações de Atendimentos de Acidentes de Trânsito (Sinatt). Desses, aproximadamente {{4 em cada 10}} pacientes precisam de internação hospitalar prolongada, gerando um custo humano e financeiro para o sistema público.`,
         },
         {
           t: 'fala',
@@ -2676,9 +3089,9 @@
         },
         {
           t: 'texto',
-          w: 'w5',
           txt: `No Recife, a CTTU registrou que, de 2022 a 2025, a maior parte dos sinistros de moto foram motivados pelo excesso de velocidade. Na capital com o pior trânsito do Brasil, de acordo com um levantamento realizado pela consultoria TomTom em 2025, a aceleração é exigida socialmente aos motoristas, que colocam suas vidas em risco para “fazer o trânsito andar”.`,
         },
+        { t: 'w', w: 'w5' },
         {
           t: 'fala',
           quem: JACKELINE,
@@ -2686,28 +3099,28 @@
         },
       ];
       const ATO4 = [
-        // Fora do roteiro aprovado: parágrafo da Alepe e card l1 (+34,62% frota de ônibus). Mantidos até decisão.
+        // Alepe e card l1: fora do roteiro; mantidos como no index (6) até decisão
         {
           t: 'piso',
-          w: 'l1',
-          txt: `Em audiência na Assembleia Legislativa de Pernambuco (Alepe), em agosto de 2025, o presidente do Grande Recife Consórcio de Transporte (CTM), Matheus Freitas, disse que os passageiros diários subiram de 750 mil para 1,3 milhão entre 2023 e 2025. Logo, a cidade continua enfrentando o desafio de oferecer um transporte coletivo capaz de atender às necessidades de todos.`,
+          txt: `Em audiência na Assembleia Legislativa de Pernambuco (Alepe), em agosto de 2025, o presidente do Grande Recife Consórcio de Transporte (CTM), Matheus Freitas, disse que os passageiros diários subiram de {{750 mil}} para {{1,3 milhão}} de 2023 a 2025. Logo, existe a demanda pelo transporte coletivo, que divide espaço com carros e motos no trânsito.`,
         },
+        { t: 'w', w: 'l1' },
         {
           t: 'fala',
           quem: GUSTAVO,
-          txt: `Os principais corredores da cidade deveriam ter faixas exclusivas para o transporte público. Por exemplo, na Avenida Antônio de Góes, no Pina, existem seis faixas veiculares, e uma delas é exclusiva para o transporte público: essa via transporta cinco vezes mais pessoas do que as cinco outras faixas.`,
+          txt: `Os principais corredores da cidade deveriam ter faixas exclusivas para o transporte público. Por exemplo, na Avenida Antônio de Góes, no Pina, existem seis faixas veiculares, e uma delas é exclusiva para o transporte público: essa via transporta {{cinco vezes}} mais pessoas do que as cinco outras faixas.`,
         },
         {
-          t: 'texto',
-          w: 'l2',
-          txt: `De acordo com dados preliminares da CTTU, apenas 121 pessoas, entre condutores e passageiros de ônibus, foram feridas em sinistros de trânsito entre 2022 e 2025. Nesse mesmo período, somente seis pessoas morreram em sinistros dentro dos transportes coletivos do Recife, segundo a Secretaria de Defesa Social de Pernambuco (SDS-PE) e o Compat.`,
+          t: 'piso',
+          txt: `De acordo com dados preliminares da CTTU, apenas {{121}} pessoas, entre condutores e passageiros de ônibus, foram feridas em sinistros de trânsito entre 2022 e 2025. Nesse mesmo período, somente {{seis}} pessoas morreram em sinistros dentro dos transportes coletivos do Recife, segundo a Secretaria de Defesa Social de Pernambuco (SDS-PE) e o Compat.`,
+        },
+        { t: 'w', w: 'l2' },
+        {
+          t: 'piso',
+          txt: `O número de feridos em ônibus é quase {{132 vezes}} menor do que em sinistros de moto, e as vítimas fatais são cerca de {{40,7 vezes}} menores em comparação aos sinistros com condutores e passageiros de motocicletas.`,
         },
         {
-          t: 'texto',
-          txt: `O número de feridos em ônibus é quase 132 vezes menor do que em sinistros de moto, e as vítimas fatais são cerca de 40,7 vezes menores em comparação aos sinistros com condutores e passageiros de motocicletas.`,
-        },
-        {
-          t: 'texto',
+          t: 'piso',
           txt: `O tamanho e a estrutura dos ônibus, com sua massa maior, armação metálica reforçada para sustentar a carroceria e estrutura em gaiola, que permite maior estabilidade em caso de curvas, oferecem maior resistência a impactos em colisões do que veículos individuais. Em caso de sinistros, os passageiros, muitas vezes, sequer sentem a força do impacto de batidas e manobras.`,
         },
         {
@@ -2715,7 +3128,26 @@
           quem: PETRUS,
           txt: `O volume de acidentados em veículos coletivos é muito menor do que em motos. É uma distância tão absurda que não é possível comparar. Uma das nossas grandes discussões é até quando vamos sustentar a motocicleta. Porque podemos abrir mais hospitais de traumatologia, mas eles vão acabar sendo ocupados por acidentados de moto.`,
         },
-        // fala final da Jackeline Diniz (roteiro: encerramento), dentro do ônibus como as outras falas
+        // lista só com os nomes, como no index (6); as descrições de cada benefício estão no roteiro (decisão pendente)
+        {
+          t: 'piso',
+          txt: `Para além dos custos hospitalares imediatos, existe outro gasto público que, a longo prazo, também afeta a gestão financeira dos cofres públicos: a seguridade social. Para os acidentados de moto assegurados pelo Instituto Nacional do Seguro Social (INSS), existem programas de suporte como:`,
+          lista: [
+            'Auxílio por Incapacidade Temporária',
+            'Auxílio-Acidente',
+            'Aposentadoria por Incapacidade Permanente',
+          ],
+        },
+        {
+          t: 'piso',
+          txt: `Diante disso, tanto a segurança e a saúde dos condutores de transportes individuais como o trânsito do Recife se beneficiarão com maiores investimentos para o transporte coletivo. E como é possível fazer isso e reduzir o número de sinistros e vítimas?`,
+        },
+        {
+          t: 'piso',
+          txt: `Jackeline Diniz afirma que a solução parte da educação, fiscalização e legislação de trânsito. Segundo ela, a combinação dos três faz com que a velocidade deixe de ser a principal exigência, melhorando a vida de quem usa o transporte individual. Junto a isso, adiciona que é necessário investir na ampliação de linhas, na melhoria das frotas, na redução dos tempos de espera, na segurança dos passageiros e na implantação de corredores exclusivos para ônibus, colaborando com quem utiliza os transportes coletivos.`,
+          lista: ['Educação', 'Fiscalização', 'Legislação'],
+        },
+        // fala final da Jackeline (roteiro), dentro do ônibus como as outras falas
         {
           t: 'fala',
           quem: JACKELINE,
@@ -2731,8 +3163,12 @@
       const suave = (t) => t * t * (3 - 2 * t),
         entra = (t) => t * t * t;
       const wc = (t) => t.trim().split(/\s+/).length;
+      const marcar = (r) =>
+        r.parentNode.classList.toggle(
+          'rolavel',
+          r.scrollHeight > r.clientHeight + 4 && r.scrollTop + r.clientHeight < r.scrollHeight - 6,
+        );
       const AJUSTE = new URLSearchParams(location.search).has('ajuste');
-
       const aplicar = (id) =>
         $$(`[data-id="${id}"]`).forEach((e) => {
           const p = POS[id];
@@ -2741,7 +3177,7 @@
           e.style.setProperty('--w', p.w + '%');
         });
 
-      /* divide textos longos em "páginas" (sempre no fim de frases; o texto original é preservado) */
+      /* divide textos longos em "páginas" no fim de frases (o texto original é preservado) */
       function dividir(txt, max) {
         const fr = txt.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ"“(])/),
           out = [];
@@ -2762,12 +3198,29 @@
           out[out.length - 2] += ' ' + out.pop();
         return out;
       }
-
-      /* imagens locais: se faltarem, o wireframe/vetor provisório continua visível */
+      /* cada letra vira um <span> (máquina de escrever); {{...}} marca números em destaque */
+      const mkTW = (txt) =>
+        txt
+          .split(/\{\{(.+?)\}\}/)
+          .map((s, i) =>
+            [...s].map((ch) => `<span class="ch${i % 2 ? ' hl' : ''}">${ch}</span>`).join(''),
+          )
+          .join('');
+      function digitar(tw, f) {
+        const L = tw.chars.length,
+          alvo = Math.round(f * L);
+        if (alvo === tw.n) return;
+        if (alvo > tw.n) for (let i = tw.n; i < alvo; i++) tw.chars[i].classList.add('on');
+        else for (let i = tw.n - 1; i >= alvo; i--) tw.chars[i].classList.remove('on');
+        tw.n = alvo;
+      }
       function ligarImgs(raiz) {
         raiz.querySelectorAll('img').forEach((img) => {
-          const ok = () => img.closest('.avatar')?.classList.add('foto');
-          const falha = () => (img.style.display = 'none');
+          const ok = () => {
+              img.closest('.avatar')?.classList.add('foto');
+              if (img.matches('.caixa.moto>img')) img.parentNode.classList.add('tem-foto');
+            },
+            falha = () => (img.style.display = 'none');
           img.addEventListener('load', ok);
           img.addEventListener('error', falha);
           if (img.complete) {
@@ -2777,8 +3230,133 @@
       }
       const avatarHTML = (q) =>
         `<div class="avatar">${q.svg}<img src="${q.img}" alt="${q.nome}"></div>`;
+      const falaHTML = (q, txt, cargo) =>
+        `<div class="balao"><div class="rolagem"><span class="tw">${mkTW(txt)}</span></div><span class="mais">↓ role o texto</span></div><div class="linha">${avatarHTML(q)}<div class="cracha"><b>${q.nome}</b>${cargo ? `<span>${q.cargo}</span>` : ''}</div></div>`;
+
+      /* ==================== Cenário da moto: HQ editorial (tinta, hachura, retícula) ==================== */
+      function motoWire() {
+        let s = 7;
+        const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280,
+          f = (n) => n.toFixed(1),
+          K = '#0b0b0e',
+          B = '#f3efe8';
+        const st = (w, c = K) =>
+          `stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+        let o = `<svg viewBox="0 0 360 780" preserveAspectRatio="none"><defs><pattern id="mh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line y2="5" stroke="${K}" stroke-width="1.3"/></pattern><pattern id="md" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5"/></pattern></defs>`;
+        o += `<rect width="360" height="300" fill="#ecdcc0"/><rect y="140" width="360" height="160" fill="url(#md)" opacity=".2"/><circle cx="240" cy="262" r="56" fill="#2a62ff" transform="translate(6 5)"/><circle cx="240" cy="262" r="56" fill="#e5202e"/><circle cx="240" cy="262" r="56" fill="url(#md)" opacity=".4"/>`;
+        for (const [fill, hmin, hrng] of [
+          ['#2b3350', 50, 90],
+          ['#12141c', 30, 60],
+        ])
+          for (let x = -8; x < 370;) {
+            const w = 14 + rnd() * 22,
+              h = hmin + rnd() * hrng;
+            o += `<rect x="${f(x)}" y="${f(300 - h)}" width="${f(w)}" height="${f(h)}" fill="${fill}" ${st(2)}/><rect x="${f(x + w * 0.55)}" y="${f(300 - h)}" width="${f(w * 0.45)}" height="${f(h)}" fill="url(#mh)" opacity=".4"/>`;
+            for (let wy = 300 - h + 7; wy < 292; wy += 10)
+              for (let wx = x + 3; wx < x + w - 4; wx += 8)
+                if (rnd() < 0.2)
+                  o += `<rect x="${f(wx)}" y="${f(wy)}" width="3.5" height="4.5" fill="#ffd21f"/>`;
+            x += w + 1;
+          }
+        o += `<rect y="300" width="360" height="480" fill="#8d8a84"/><polygon points="174,300 186,300 500,780 -140,780" fill="#26282f"/><polygon points="174,300 186,300 500,780 -140,780" fill="url(#mh)" opacity=".5"/>`;
+        o += `<polygon points="174,300 -140,780 -500,780 150,300" fill="#a9a59b"/><polygon points="186,300 500,780 860,780 210,300" fill="#a9a59b"/><line x1="174" y1="300" x2="-140" y2="780" ${st(6)}/><line x1="186" y1="300" x2="500" y2="780" ${st(6)}/>`;
+        [73, 287].forEach(
+          (x) =>
+            (o += `<line x1="180" y1="300" x2="${x}" y2="780" stroke="${B}" stroke-width="5" stroke-dasharray="26 22" style="stroke-dashoffset:calc(var(--rod,0px)*-.5)"/>`),
+        );
+        for (let i = 0; i < 14; i++) {
+          const y = 340 + rnd() * 420,
+            x = 180 + (rnd() - 0.5) * (y - 300) * 0.9;
+          o += `<polyline points="${f(x)},${f(y)} ${f(x + 10 + rnd() * 14)},${f(y + 6)} ${f(x + 6)},${f(y + 16 + rnd() * 10)}" fill="none" ${st(1.2)} opacity=".6"/>`;
+        }
+        o += `<ellipse cx="130" cy="650" rx="24" ry="6" fill="${K}"/><ellipse cx="130" cy="650" rx="17" ry="4" fill="none" stroke="${B}" stroke-width="1.5"/>`;
+        const fac = (sd) => {
+          const X = (x) => (sd ? 360 - x : x),
+            yt = (x) => -80 + (330 * x) / 150,
+            yb = (x) => 411 - (111 * x) / 150,
+            q = (x, k) => f(yt(x) + (yb(x) - yt(x)) * k),
+            poly = `${X(0)},-80 ${X(150)},250 ${X(150)},300 ${X(0)},411`;
+          let g = `<polygon points="${poly}" fill="#1b2038" ${st(5)}/>`;
+          for (let i = 0; i < 6; i++) {
+            const a = 8 + i * 23,
+              b = a + 14;
+            for (let j = 0; j < 7; j++) {
+              const f1 = 0.05 + j * 0.13,
+                f2 = f1 + 0.07;
+              g += `<polygon points="${X(a)},${q(a, f1)} ${X(b)},${q(b, f1)} ${X(b)},${q(b, f2)} ${X(a)},${q(a, f2)}" fill="${rnd() < 0.3 ? '#ffd21f' : '#3b4468'}" ${st(1.3)}/>`;
+            }
+          }
+          return g + `<polygon points="${poly}" fill="url(#mh)" opacity=".4"/>`;
+        };
+        o += fac(0) + fac(1);
+        o += `<polygon points="30,300 30,200 120,200" fill="${B}" opacity="0"/>`;
+        const sc = (y) => (y - 300) / 220;
+        [
+          [345, -1],
+          [375, 1],
+          [410, -1],
+          [455, 1],
+          [520, -1],
+          [600, 1],
+        ].forEach(([y, l]) => {
+          const k = sc(y),
+            x = 180 + l * (6 + ((y - 300) / 480) * 314) + l * 16 * k;
+          o += `<g transform="translate(${f(x)} ${y}) scale(${f(k)})"><g class="bob" style="animation-delay:${f(rnd())}s"><polygon points="-8,1 18,1 22,5 -4,5" opacity=".55"/><rect x="-5" y="-14" width="4" height="14" fill="#1b2438" ${st(2)}/><rect x="1" y="-14" width="4" height="14" fill="#1b2438" ${st(2)}/><rect x="-7" y="-34" width="14" height="22" rx="4" fill="${l < 0 ? '#e5202e' : '#2a62ff'}" ${st(2.4)}/><rect x="-7" y="-23" width="14" height="11" rx="3" fill="url(#mh)" opacity=".6"/><circle cx="0" cy="-40" r="6" fill="#c98b64" ${st(2.2)}/><path d="M-6.5 -41Q0 -51 6.5 -41Z" fill="${K}"/></g></g>`;
+        });
+        [
+          [330, -1],
+          [365, 1],
+          [430, -1],
+          [500, 1],
+        ].forEach(([y, l]) => {
+          const k = sc(y) * 1.1,
+            x = 180 + l * (26 + ((y - 300) / 480) * 330);
+          o += `<g transform="translate(${f(x)} ${y}) scale(${f(k)})"><rect x="-2.5" y="-84" width="5" height="84" fill="#2a2d35" ${st(2)}/><path d="M0 -84Q-18 -92 -24 -76" fill="none" ${st(3.5)}/><ellipse cx="-24" cy="-76" rx="9" ry="3.5" fill="#ffd21f" ${st(2)}/></g>`;
+        });
+        const car = (
+          x,
+          y,
+          k,
+          c,
+        ) => `<g transform="translate(${f(x)} ${y}) scale(${f(k)})"><g class="bob" style="animation-delay:${f(rnd() * 2)}s"><polygon points="-30,3 48,3 56,11 -22,11" opacity=".65"/><g stroke="${B}" stroke-width="1.6" opacity=".7"><path d="M-70 -24H-42M-82 -12H-44M62 -20H88"/></g>
+    <rect x="-32" y="-26" width="64" height="24" rx="5" fill="${c}" ${st(3.6)}/><path d="M-23 -26L-17 -44H17L23 -26Z" fill="${c}" ${st(3.6)}/><path d="M-18 -41L-15 -28H15L18 -41Z" fill="#101626" ${st(2)}/><path d="M-11 -40L-14 -29" stroke="${B}" stroke-width="2.2"/>
+    <rect x="-32" y="-12" width="64" height="10" fill="url(#mh)" opacity=".55"/><rect x="-28" y="-20" width="12" height="6" rx="2" fill="#e5202e" ${st(1.6)}/><rect x="16" y="-20" width="12" height="6" rx="2" fill="#e5202e" ${st(1.6)}/><rect x="-8" y="-13" width="16" height="7" fill="${B}" ${st(1.4)}/><rect x="-28" y="-5" width="11" height="7" rx="2" ${st(1.4)}/><rect x="17" y="-5" width="11" height="7" rx="2" ${st(1.4)}/></g></g>`;
+        const L = (y) => 180 - (213.5 * (y - 300)) / 480,
+          R = (y) => 180 + (213.5 * (y - 300)) / 480;
+        o += `<g transform="translate(180 396) scale(.45)"><g class="bob"><polygon points="-46,3 66,3 74,12 -38,12" opacity=".6"/><rect x="-46" y="-76" width="92" height="76" rx="6" fill="${B}" ${st(5)}/><rect x="-46" y="-52" width="92" height="9" fill="#2a62ff" ${st(3)}/><rect x="-38" y="-70" width="76" height="16" fill="#101626" ${st(3)}/><rect x="-46" y="-30" width="92" height="30" fill="url(#mh)" opacity=".5"/><rect x="-40" y="-18" width="14" height="8" rx="2" fill="#e5202e" ${st(2.4)}/><rect x="26" y="-18" width="14" height="8" rx="2" fill="#e5202e" ${st(2.4)}/><rect x="-14" y="-14" width="28" height="9" fill="${B}" ${st(2)}/></g></g>`;
+        o +=
+          car(L(430), 430, 0.4, '#2a62ff') +
+          car(R(400), 400, 0.3, '#c9c9c9') +
+          car(L(560), 560, 0.8, '#ffd21f') +
+          car(R(520), 520, 0.68, '#d4121f') +
+          car(180, 350, 0.2, '#555');
+        for (let i = 0; i < 12; i++) {
+          const x2 = i % 2 ? 360 + rnd() * 20 : -20 - rnd() * 20,
+            y2 = 360 + rnd() * 400;
+          o += `<line x1="${f(180 + (rnd() - 0.5) * 60)}" y1="300" x2="${f(x2)}" y2="${f(y2)}" stroke="${B}" stroke-width="${f(0.8 + rnd() * 1.4)}" opacity=".3"/>`;
+        }
+        o += `<text transform="translate(26 112) rotate(-90)" font-family="'Big Shoulders Display',Impact,sans-serif" font-weight="900" font-size="24" letter-spacing="4" fill="${K}" opacity=".7">RECIFE — 08:12 — HORA DO PICO</text><rect x="330" y="40" width="10" height="150" fill="#e5202e" ${st(2.5)}/>`;
+        return o + '</svg>';
+      }
+      $$('.wire-moto').forEach((w) => w.insertAdjacentHTML('afterbegin', motoWire()));
 
       /* =================== Wireframe provisório do ônibus =================== */
+      const BUSINK = (() => {
+        const K = '#0b0b0e',
+          st = (w) =>
+            `stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+        const pes = (x, y, k, c) =>
+          `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-22 0Q-22 -30 0 -34Q22 -30 22 0Z" fill="${c}" ${st(3.5)}/><path d="M0 -34Q22 -30 22 0H8Q10 -22 0 -34Z" fill="url(#bh)"/><rect x="-6" y="-42" width="12" height="9" fill="#b57a54" ${st(2.5)}/><circle cx="0" cy="-52" r="12" fill="#2b1b14" ${st(3.5)}/><path d="M0 -64Q12 -60 12 -52Q10 -44 6 -42Q6 -56 0 -64Z" fill="url(#bh)"/></g>`;
+        let o = `<defs><pattern id="bh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line y2="5" stroke="${K}" stroke-width="1.3"/></pattern><pattern id="bd" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4"/></pattern></defs>`;
+        o += `<polygon points="0,0 360,0 250,250 110,250" fill="url(#bh)" opacity=".3"/><polygon points="0,0 110,250 0,560" fill="url(#bd)" opacity=".18"/><polygon points="360,0 250,250 360,560" fill="url(#bd)" opacity=".18"/><polygon points="140,400 220,400 372,780 -12,780" fill="url(#bh)" opacity=".4"/>`;
+        o += `<g fill="none" ${st(4.5)}><polygon points="110,250 250,250 250,400 110,400"/><polyline points="110,250 0,0"/><polyline points="250,250 360,0"/><polyline points="0,560 110,400"/><polyline points="360,560 250,400"/><polyline points="140,400 -12,780"/><polyline points="220,400 372,780"/></g>`;
+        o += `<g fill="none" ${st(3)} stroke="#ffd21f">${[96, 134, 172, 224, 262, 300].map((x, i) => `<path d="M${x} 0V${22 + (i % 2) * 8}" /><ellipse cx="${x}" cy="${46 + (i % 2) * 8}" rx="9" ry="13"/>`).join('')}</g><g fill="none" ${st(1.6)}>${[96, 134, 172, 224, 262, 300].map((x, i) => `<ellipse cx="${x}" cy="${46 + (i % 2) * 8}" rx="9" ry="13"/>`).join('')}</g>`;
+        o +=
+          pes(152, 455, 0.9, '#d4121f') +
+          pes(214, 520, 1.3, '#2a62ff') +
+          pes(124, 690, 2.1, '#ffd21f');
+        return o;
+      })();
       function busWire() {
         const f = (n) => n.toFixed(1);
         let o = '';
@@ -2825,96 +3403,104 @@
         });
         return (
           o +
-          `<text x="180" y="770" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="600" fill="#fff" opacity=".7">onibus.jpg · fundo provisório</text></svg>`
+          BUSINK +
+          `<text x="180" y="770" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="700" fill="#fff" opacity=".7">onibus.jpg · fundo provisório</text></svg>`
         );
       }
       $$('.wire-bus').forEach((w) => (w.innerHTML = busWire()));
 
-      /* ============ Montagem das cenas: beats (texto / fala / piso / widgets) ============ */
+      /* ============ Montagem das cenas (beats: texto / fala / piso / widget) ============ */
       const vistos = new Set();
       function montar(sec, lista, ini) {
-        const camada = sec.querySelector('.camada');
+        const camada = sec.querySelector('.camada'),
+          fade = sec.querySelector('.caixa').classList.contains('fade');
         let t = ini;
-        const c = {
-          sec,
-          pin: sec.querySelector('.h-pin'),
-          caixa: sec.querySelector('.caixa'),
-          beats: lista,
-          widgets: [],
-          total: 0,
-        };
+        const c = { sec, pin: sec.querySelector('.h-pin'), beats: lista, total: 0, fade };
         lista.forEach((b) => {
-          b.partes = dividir(b.txt, b.t === 'fala' ? 45 : b.t === 'piso' ? 38 : 60);
-          b.tempos = b.partes.map((p) => 0.5 + wc(p) / 150);
-          b.a = t;
-          b.b = t + b.tempos.reduce((s, x) => s + x, 0);
-          t = b.b + 0.15;
-          let acc = b.a;
-          b.lim = b.tempos.map((x) => (acc += x));
-          if (b.t === 'fala') {
-            b.primeira = !vistos.has(b.quem.nome);
-            vistos.add(b.quem.nome);
-          }
-          const partes = b.partes.map((p) => `<p class="parte">${p}</p>`).join(''),
-            el = document.createElement('div');
-          if (b.t === 'texto') {
-            el.className = 'narr';
-            el.innerHTML = partes;
-          } else if (b.t === 'piso') {
-            el.className = 'ov vidro piso';
-            el.dataset.id = 'cC';
-            el.innerHTML = `<div class="partes">${partes}</div>`;
-          } else {
+          b.slots = [];
+          const el = document.createElement('div');
+          if (b.t === 'w') {
+            const d = WDEF[b.w];
+            b.dur = 0.9;
+            el.dataset.id = d.pos;
+            b.d = d;
+            if (d.chart) {
+              el.className = 'ov wc hq chart';
+              el.innerHTML = `<h4>Vítimas no Transporte Coletivo (Recife)</h4><div class="sub">2022–2025 · feridos (CTTU) e mortos (SDS-PE/Compat)</div><div class="barras4">${GRAFICO.map((g) => `<div class="g"><div class="par"><span class="b f" data-v="${g.f}"><em>${g.f}</em></span><span class="b m" data-v="${g.m}"><em>${g.m}</em></span></div><label>${g.ano}</label></div>`).join('')}</div><div class="leg"><i class="f"></i>Feridos (CTTU)<br><i class="m"></i>Mortos (SDS/Compat)</div>`;
+              b.bars = [...el.querySelectorAll('.b')];
+            } else if (d.card) {
+              el.className = 'ov wc hq';
+              el.innerHTML = `<span class="n">${d.n}</span><span class="c">${d.c}</span><span class="f">Fonte: ${d.f}</span>`;
+            } else {
+              el.className = 'ov circ';
+              el.innerHTML = `<div class="disco"><svg class="anel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"/><circle class="arco" cx="50" cy="50" r="45" fill="none" stroke="#e5202e" stroke-width="5" stroke-dasharray="283" stroke-dashoffset="283" stroke-linecap="round"/></svg><span class="n">${d.n}</span><span class="c">${d.c}</span><span class="f">${d.f}</span></div>`;
+              b.arco = el.querySelector('.arco');
+            }
+          } else if (b.t === 'fala') {
             const q = b.quem;
+            b.primeira = !vistos.has(q.nome);
+            vistos.add(q.nome);
+            b.dur = 0.5 + wc(b.txt) / 110;
             el.className = 'fala ' + q.lado;
-            el.innerHTML =
-              avatarHTML(q) +
-              `<div class="balao"><div class="cab"><b>${q.nome}</b><span>${q.cargo}</span></div><div class="partes">${partes}</div></div>`;
+            el.innerHTML = falaHTML(q, b.txt, true);
+            b.slots.push({ a: 0, b: b.dur, tw: el.querySelector('.tw') });
+            b.rol = el.querySelector('.rolagem');
+            b.rol.addEventListener('scroll', () => marcar(b.rol), { passive: true });
+          } else {
+            const partes = dividir(b.txt, b.t === 'piso' ? 26 : 34);
+            let acc = 0;
+            partes.forEach((p) => {
+              const d = 0.35 + wc(p) / 200;
+              b.slots.push({ a: acc, b: acc + d, txt: p });
+              acc += d;
+            });
+            b.dur = acc;
+            el.className = b.t === 'texto' ? 'narr hq' : 'ov piso hq';
+            if (b.t === 'piso') el.dataset.id = 'cC';
+            el.insertAdjacentHTML('beforeend', '');
+            el.innerHTML = `<div class="partes">${b.slots.map((s, i) => `<div class="parte"><span class="tw">${mkTW(s.txt)}</span>${i === b.slots.length - 1 && b.lista ? `<ul class="check">${b.lista.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>`;
+            b.partesEl = [...el.querySelectorAll('.parte')];
+            b.slots.forEach((s, i) => (s.tw = el.querySelectorAll('.tw')[i]));
           }
+          b.slots.forEach((s) => {
+            s.a += t;
+            s.b += t;
+            s.tw.chars = [...s.tw.querySelectorAll('.ch')];
+            s.tw.n = 0;
+          });
+          b.a = t;
+          b.b = t + b.dur;
+          t = b.b + (fade ? 0 : 0.08);
+          if (b.t === 'texto')
+            el.insertAdjacentHTML('beforeend', '<i class="fio"></i><i class="fio up"></i>');
           camada.appendChild(el);
           ligarImgs(el);
           b.el = el;
-          b.pe = [...el.querySelectorAll('.parte')];
-        });
-        const faixas = {};
-        lista.forEach((b) => {
-          if (b.w) {
-            const f = faixas[b.w] || (faixas[b.w] = { a: b.a, b: b.b });
-            f.a = Math.min(f.a, b.a);
-            f.b = Math.max(f.b, b.b);
-          }
-        });
-        Object.entries(faixas).forEach(([id, f]) => {
-          const d = WDEF[id],
-            el = document.createElement('div');
-          el.className = 'ov wg';
-          el.dataset.id = d.pos;
-          const w = { el, a: f.a, b: f.b, bars: [] };
-          if (d.tipo === 'chart') {
-            el.classList.add('chart');
-            el.innerHTML = `<h4>Vítimas no Transporte Coletivo (Recife)</h4><div class="barras4">${GRAFICO.map((g) => `<div class="g"><div class="par"><span class="b f" data-v="${g.f}"><em>${g.f}</em></span><span class="b m" data-v="${g.m}"><em>${g.m}</em></span></div><label>${g.ano}</label></div>`).join('')}</div><div class="leg"><i class="f"></i>Feridos (CTTU)<br><i class="m"></i>Mortos (SDS/Compat)</div>`;
-            w.bars = [...el.querySelectorAll('.b')];
-          } else
-            el.innerHTML = `<span class="n">${d.n}</span><span class="c">${d.c}</span><span class="f">Fonte: ${d.f}</span>`;
-          camada.appendChild(el);
-          c.widgets.push(w);
         });
         c.fimBeats = t;
         return c;
       }
-
+      function partirFalas(lista) {
+        return lista.flatMap((b) =>
+          b.t !== 'fala'
+            ? [b]
+            : dividir(b.txt.replace(/^“|”$/g, ''), 45).map((txt) => ({ ...b, txt: `“${txt}”` })),
+        );
+      }
+      ATO1.splice(0, ATO1.length, ...partirFalas(ATO1));
+      ATO2.splice(0, ATO2.length, ...partirFalas(ATO2));
+      ATO4.splice(0, ATO4.length, ...partirFalas(ATO4));
       const C1 = montar($('#s1'), ATO1, 0);
-      const TS = C1.fimBeats; // início da queda
+      const TS = C1.fimBeats;
       C1.total = TS + 1.9;
       const C3 = montar($('#s3'), ATO2, 0.9);
       C3.total = C3.fimBeats + 0.9;
-      const C5 = montar($('#s5'), ATO4, 0.35);
-      C5.total = C5.fimBeats + 0.5;
-      const C2 = { sec: $('#s2'), pin: $('#s2 .h-pin'), total: 2.6, beats: [], widgets: [] };
-      const C4 = { sec: $('#s4'), pin: $('#s4 .h-pin'), total: 3.4, beats: [], widgets: [] };
-      const C6 = { sec: $('#fim'), pin: $('#fim .h-pin'), total: 1.6, beats: [], widgets: [] };
+      const C5 = montar($('#s5'), ATO4, 0.4);
+      C5.total = C5.fimBeats + 0.6;
+      const C2 = { sec: $('#s2'), pin: $('#s2 .h-pin'), total: 2.6, beats: [] };
+      const C4 = { sec: $('#s4'), pin: $('#s4 .h-pin'), total: 6.2, beats: [] };
+      const C6 = { sec: $('#fim'), pin: $('#fim .h-pin'), total: 1.6, beats: [] };
       const CENAS = [C1, C2, C3, C4, C5, C6];
-
       Object.keys(POS).forEach(aplicar);
       ligarImgs(document);
 
@@ -2980,8 +3566,9 @@
         escM = $('#s1 .escuro'),
         dica = $('#s1 .dica');
       const esc2 = $('#caixa-moto2 .escuro'),
-        emc = $('#emerg .em-c');
-      const frase = $('#frase'),
+        emc = $('#emerg .em-c'),
+        f1 = $('#f1'),
+        f2 = $('#f2'),
         fundo = $('#s4 .fundo');
 
       const frenteM = $('#s1 .moto-frente'),
@@ -3013,16 +3600,16 @@
         if (rajada > 0.01) agendar(); // deixa a rajada assentar depois que a rolagem para
       }
       C1.extra = (u) => {
-        caixaM.style.setProperty('--rod', Math.min(u, TS) * 700 + 'px'); // pista em movimento
+        caixaM.style.setProperty('--rod', Math.min(u, TS) * 700 + 'px');
         mover(u);
         dica.style.opacity = 1 - seg(u, 0, 0.35);
         const sh = seg(u, TS + 0.1, TS + 0.6),
           amp = sh > 0 && sh < 1 ? 1 - sh : 0,
-          queda = entra(seg(u, TS + 0.5, TS + 1.3));
+          queda = entra(seg(u, TS + 0.5, TS + 1.3)); // acidente: tremor + tombo
         caixaM.style.transform = `translate(${amp * 18 * Math.sin(sh * 50)}px,${amp * 10 * Math.cos(sh * 43) + queda * 100}px) rotate(${-45 * queda}deg) scale(${1 + 0.12 * queda})`;
         caixaM.style.filter = queda ? `blur(${queda * 3}px)` : '';
         flash.style.opacity = u >= TS + 0.1 ? 0.9 * (1 - seg(u, TS + 0.1, TS + 0.45)) : 0;
-        escM.style.opacity = seg(u, TS + 1.1, TS + 1.8); // fade para preto
+        escM.style.opacity = seg(u, TS + 1.1, TS + 1.8);
       };
       C2.extra = (u) => {
         emc.style.opacity = suave(seg(u, 0.1, 0.7)) * (1 - suave(seg(u, C2.total - 0.7, C2.total)));
@@ -3042,8 +3629,11 @@
         document.getElementById('cena-moto').scrollIntoView({ behavior: 'smooth' }),
       );
       C4.extra = (u) => {
-        frase.style.opacity = suave(seg(u, 0.5, 1.2)) * (1 - suave(seg(u, 1.9, 2.6)));
-        fundo.style.opacity = suave(seg(u, 2.4, 3.3));
+        f1.style.top = '34%';
+        f2.style.top = '26%';
+        f1.style.opacity = suave(seg(u, 0.5, 1.2)) * (1 - suave(seg(u, 2.1, 2.8)));
+        f2.style.opacity = suave(seg(u, 3, 3.7)) * (1 - suave(seg(u, 4.8, 5.4)));
+        fundo.style.opacity = suave(seg(u, 5, 6));
       };
 
       function atualizar(c) {
@@ -3052,33 +3642,40 @@
         if (r.bottom < -H * 0.3 || r.top > H * 1.3) return;
         const u = clamp(-r.top / H, 0, c.total);
         c.beats.forEach((b) => {
-          const vin = b.a === 0 ? 1 : suave(seg(u, b.a, b.a + 0.2)),
-            vout = 1 - suave(seg(u, b.b - 0.2, b.b)),
-            v = vin * vout;
-          b.el.style.opacity = v;
+          let v;
+          if (c.fade)
+            v =
+              suave(seg(u, b.a - 0.1, b.a + 0.15)) *
+              (1 - suave(seg(u, b.b - 0.15, b.b))) *
+              (u < b.b ? 1 : 0); // ônibus: transições suaves
+          else v = u >= b.a && u < b.b ? 1 : 0; // moto: corte seco + typewriter
           b.el.style.visibility = v > 0.01 ? 'visible' : 'hidden';
-          if (b.t === 'texto')
-            b.el.style.transform = `translateY(${-(1 - vin) * 24 + (1 - vout) * 24}px)`;
-          else if (b.t === 'fala') b.el.style.transform = `translateY(${(1 - v) * 40}px)`;
-          else b.el.style.transform = `translateY(${-(1 - vin) * 16 + (1 - vout) * 16}px)`;
-          const n = b.pe.length;
-          if (n > 1)
-            b.pe.forEach((p, i) => {
-              const ini = i ? b.lim[i - 1] : 0,
-                fim = b.lim[i];
-              p.style.opacity =
-                (i ? suave(seg(u, ini - 0.07, ini + 0.07)) : 1) *
-                (i < n - 1 ? 1 - suave(seg(u, fim - 0.07, fim + 0.07)) : 1);
-            });
-        });
-        c.widgets.forEach((w) => {
-          const v = suave(seg(u, w.a, w.a + 0.2)) * (1 - suave(seg(u, w.b - 0.2, w.b)));
-          w.el.style.opacity = v;
-          w.el.style.visibility = v > 0.01 ? 'visible' : 'hidden';
-          if (w.bars.length) {
-            const k = suave(seg(u, w.a + 0.1, w.a + 0.9));
-            w.bars.forEach((s) => (s.style.height = (s.dataset.v / 41) * 100 * k + '%'));
+          if (c.fade) b.el.style.opacity = v;
+          if (b.t === 'texto') {
+            const em = suave(seg(u, b.a, b.a + 0.3));
+            b.el.style.transform = `translateY(${(1 - em) * 70}svh) scale(${0.8 + 0.2 * em})`;
+          } // emerge de trás do guidão
+          if (v <= 0.01) return;
+          if (b.t === 'w') {
+            if (b.arco)
+              b.arco.style.strokeDashoffset = 283 * (1 - b.d.anel * suave(seg(u, b.a, b.a + 0.6)));
+            if (b.bars) {
+              const k = suave(seg(u, b.a + 0.1, b.a + 0.8));
+              b.bars.forEach((s) => (s.style.height = (s.dataset.v / 45) * 100 * k + '%'));
+            }
+            return;
           }
+          b.slots.forEach((s, i) => {
+            const ate = s.a + (s.b - s.a) * 0.55,
+              f = c.fade ? 1 : seg(u, s.a, ate);
+            if (b.partesEl)
+              b.partesEl[i].classList.toggle(
+                'off',
+                !(u >= s.a && (u < s.b || i === b.slots.length - 1)),
+              );
+            if (!c.fade) digitar(s.tw, f);
+            if (b.rol) marcar(b.rol);
+          });
         });
         if (c.extra) c.extra(u);
       }
@@ -3105,8 +3702,8 @@
       function render() {
         CENAS.forEach(atualizar);
         fundir();
-        const r = C2.sec.getBoundingClientRect(); // sirene só enquanto a tela 192 está visível
-        if (tocando && (r.bottom < 0 || r.top > innerHeight)) desligar();
+        const r = C2.sec.getBoundingClientRect();
+        if (tocando && (r.bottom < 0 || r.top > innerHeight)) desligar(); // sirene só enquanto a tela 192 está visível
       }
       let aguardando = false;
       const agendar = () => {
@@ -3124,7 +3721,7 @@
         const painel = document.createElement('div');
         painel.id = 'painel';
         painel.innerHTML =
-          '<b>Modo ajuste</b> — arraste os cards. <button id="mn">−</button><button id="mp">+</button> largura<pre></pre>';
+          '<b>Modo ajuste</b> — arraste círculos e cards. <button id="mn">−</button><button id="mp">+</button> largura<pre></pre>';
         document.body.appendChild(painel);
         const pre = painel.querySelector('pre');
         let sel = null,

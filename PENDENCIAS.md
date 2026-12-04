@@ -8,6 +8,7 @@ Arquivo vivo: cada item é marcado com `[x]` assim que é resolvido, e o commit 
 - **Depois da 1.0:**
   - `d925f3e`: dados do guidão, bloco Cepam/TomTom e fechamento tipo 192.
   - O commit deste documento.
+  - **Protótipo atualizado:** a Parte 1 passou a ser gerada do `index (6).html` dos designers (versão mais nova), com tudo o que já existia reaplicado por cima (ver seção 9).
 
 **Legenda de quem resolve:** **[você]** = decisão ou validação sua; **[eu]** = posso fazer assim que você liberar; **[dados]** = equipe de dados.
 
@@ -21,9 +22,10 @@ Arquivo vivo: cada item é marcado com `[x]` assim que é resolvido, e o commit 
   - A tela final no padrão do 192.
   - A história em tela cheia no celular.
   - O movimento da moto no Ato 1.
+  - Novidades do `index (6)`: discos com anel sobre os mostradores, texto digitado ao rolar, números em destaque, listas com marcação e falas divididas em vários balões.
 - [ ] **[você]** Aprovar o texto da tela final. Ele foi **escrito por mim** e não está no roteiro: "192" + "Agora, os dados por trás dessa história" + botão "Ver os dados ↓". Fica `PENDENTE`.
-- [ ] **[você]** Decidir se o parágrafo da Alepe (750 mil → 1,3 milhão de passageiros) e o card `l1` (+34,62% na frota de ônibus) ficam:
-  - Os dois **não estão no roteiro**.
+- [ ] **[você]** Decidir se o parágrafo da Alepe (750 mil → 1,3 milhão de passageiros) e o card `l1` ficam:
+  - Os dois **não estão no roteiro**. Estão como no `index (6)`: texto da Alepe revisto pelos designers ("Logo, existe a demanda pelo transporte coletivo…") e `l1` = +34,1% (6.717 → 9.010 ônibus e micro-ônibus, Senatran), que antes era +34,62%.
   - O dado da Alepe **enfraquece a tese da evasão** do transporte público.
 - [ ] **[você]** Decidir como apresentar:
   - Arquivo baixado.
@@ -41,7 +43,8 @@ A história ainda tem mais texto que imagem. Pela ordem de impacto e esforço:
 - [ ] **[eu]** **Velocímetro vivo:** o número do velocímetro sobe com a rolagem até a queda. Esforço médio. Fica melhor com as camadas do Gemini (item 6).
 - [ ] **[você]** **Trajeto do Thiago:** linha com os 4 ônibus (Alto da Bondade → TI Xambá → Encruzilhada → TI Macaxeira → Dois Irmãos) e "2 h de ônibus × 20 min de moto". Depende do texto do Thiago entrar (item 3).
 - [ ] **[você]** **INSS:** 3 marcos numa linha (afastamento a partir do 16º dia → auxílio-acidente → aposentadoria por incapacidade). Depende do texto do INSS entrar.
-- [ ] **[você]** **Tríade educação · fiscalização · legislação** como fechamento gráfico da fala final da Jackeline.
+- [x] **Tríade educação · fiscalização · legislação:** lista com marcação no texto da solução, antes da fala final da Jackeline (vem do `index (6)`).
+- [x] **Discos nos mostradores:** o anel de cada dado do guidão se preenche na proporção do número (vem do `index (6)`).
 
 ## 3. Conteúdo do roteiro que ainda falta na história
 
@@ -50,8 +53,10 @@ A história ainda tem mais texto que imagem. Pela ordem de impacto e esforço:
 - [ ] **[eu]** Thiago: "o ônibus virou sinônimo de desgaste…".
 - [ ] **[eu]** Thiago: cuidados e percepção de perigo.
 - [ ] **[eu]** Thiago: desatenção dos motoristas e falta de espaço para o ônibus.
-- [ ] **[eu]** Parágrafo "E se, em vez de termos um trânsito centrado…" na tela da reflexão.
-- [ ] **[eu]** INSS (3 benefícios), "Diante disso…", "E como é possível…", a solução segundo a Jackeline e "Para Thiago, isso já é um fato…".
+- [x] Parágrafo "E se, em vez de termos um trânsito centrado…" na tela da reflexão (vem do `index (6)`).
+- [x] INSS (3 benefícios, só os nomes), "Diante disso…", "E como é possível…" e a solução segundo a Jackeline, com os textos do roteiro na estrutura do `index (6)`.
+- [ ] **[você]** INSS: o roteiro descreve cada benefício; o `index (6)` lista só os nomes. Manter a lista curta ou pôr as descrições?
+- [ ] **[eu]** "Para Thiago, isso já é um fato…" (depende do Thiago).
 - [x] Cards do guidão w1, w3, w4 (de volta, com o texto do roteiro) e w5 TomTom (novo) — `d925f3e`.
 - [x] Bloco Cepam: texto, duas falas da Jackeline e CTTU/TomTom — `d925f3e`.
 - [x] Textos existentes trocados pelas versões do roteiro — `a042a4a`.
@@ -124,3 +129,30 @@ Comparação com as duas referências: o protótipo dos designers (`projetao mob
 | **Divisão por atos:** rótulos "Ato N", moldura por cena e filetes                                                                                        | Protótipo + adaptação | Pedido seu: história contínua                                                                 | Não                                                  |
 | **Fundos provisórios** (desenho da moto e do ônibus)                                                                                                     | Protótipo             | Cobertos pelas fotos reais. Continuam no código como reserva                                  | —                                                    |
 | **Faixa central animada** (`--rod`)                                                                                                                      | Protótipo             | Só aparecia no fundo provisório, invisível com a foto. Volta com as camadas (pista sem faixa) | [ ] **[eu]** quando as camadas chegarem              |
+
+---
+
+## 9. Protótipo atualizado (`index (6).html`): o que entrou e o que diverge do roteiro
+
+A Parte 1 agora é gerada do `index (6).html`. Tudo o que já existia continua: história contínua com fusão, fotos e retratos, movimento da moto, cargo em todas as falas, fala final da Jackeline no ônibus, fechamento tipo 192, tela cheia no celular e estética Noite de Plantão.
+
+**Entrou do `index (6)`:** discos com anel nos mostradores, máquina de escrever, `{{números em destaque}}`, texto que sobe de trás do guidão, cards e gráfico do ônibus maiores, listas com marcação, balão com rolagem, retrato com crachá, reflexão com o parágrafo "E se…", fontes com TomTom.
+
+**Não entrou (e por quê):**
+
+- Estilo HQ (bordas grossas, retícula, fios pendurados, fonte Courier): estética fixada em Noite de Plantão.
+- Painel de encerramento `#s6`: a fala final da Jackeline está inteira no ônibus e a história termina na tela tipo 192. As fontes do painel foram para o rodapé da história.
+- A fala final no `#s6` estava **sem** a primeira frase ("É necessário que se tenha educação…"). Ficou a versão completa do roteiro.
+
+**Divergências do `index (6)` com o roteiro (ficou o roteiro, salvo onde indicado):**
+
+| Trecho                                 | `index (6)`                                                 | Roteiro / o que ficou                                                 | Decisão                                      |
+| -------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------- | -------------------------------------------- |
+| Abertura                               | "Todos os dias, recifenses saem de casa…" + "A cada ano, …" | 1ª frase do `index (6)` (o Thiago ainda não entrou) + 2ª do roteiro   | [ ] **[você]** confirmar até o Thiago entrar |
+| Card w1                                | +20,4%, fonte "Samu e Compat"                               | +20,38%, Senatran (a frota é dado da Senatran)                        | [ ] **[você]**                               |
+| Card w2                                | +5,51%, 172.210 → 181.693, CTTU                             | +6,07%, 181.507 → 192.532, Senatran                                   | [ ] **[você]**                               |
+| "Mais que isso, as motos se tornaram…" | parágrafo novo                                              | Fora (não está no roteiro)                                            | [ ] **[você]**                               |
+| Parágrafo do Cepam                     | trocado por "Diante do apresentado, é inegável…"            | Parágrafo do Cepam do roteiro                                         | [ ] **[você]**                               |
+| Samu, Petrus                           | "mais de 16 mil"; "oito vezes / 57 vezes"                   | 16.037; textos do roteiro                                             | [ ] **[você]**                               |
+| Fechamento                             | um piso só "Diante disso… Com educação…"                    | "Diante disso…" e a solução da Jackeline em pisos separados (roteiro) | [ ] **[você]**                               |
+| Petrus, cargo                          | "…médico-cirurgião de trauma"                               | "…na área de trauma" (roteiro)                                        | —                                            |

@@ -4,10 +4,10 @@ Arquivo: **`historia-e-dados.html`**. Ele abre direto no navegador, sem `npm run
 
 A página tem duas partes, uma depois da outra na rolagem, sem transição especial por enquanto:
 
-| Parte            | Referência                                                              | O que entra                                                                           |
-| ---------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| **1 · História** | Protótipo dos designers (`projetao mobilidade - site versao nova.html`) | Atos 1 a 5: moto, tela 192, números, reflexão, ônibus e a fala final do Gustavo Sales |
-| **2 · Dados**    | `scrollytelling-dinamico.html`, versão 4 (Noite de Plantão)             | Cenas 2 a 5: a frota, o impacto e o 192, moto × ônibus e o coletivo                   |
+| Parte            | Referência                                                   | O que entra                                                                                                        |
+| ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| **1 · História** | Protótipo dos designers (`index (6).html`, versão mais nova) | História contínua: moto, tela 192, números, reflexão, ônibus (fala final da Jackeline Diniz) e tela final tipo 192 |
+| **2 · Dados**    | `scrollytelling-dinamico.html`, versão 4 (Noite de Plantão)  | Cenas 2 a 5: a frota, o impacto e o 192, moto × ônibus e o coletivo                                                |
 
 As outras versões em HTML (propostas visuais, fusão POV e transições) foram descontinuadas. Elas continuam no histórico do Git, e a última versão das transições, com a lista de ideias, está no commit `cca7dba`.
 
@@ -15,7 +15,7 @@ As outras versões em HTML (propostas visuais, fusão POV e transições) foram 
 
 **História (protótipo)**
 
-- O texto, as falas e o motor de scroll estão iguais ao protótipo. O roteiro aprovado já pede mudanças: veja [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md).
+- Motor de scroll, estrutura e elementos do `index (6)` (discos nos mostradores, máquina de escrever, cards, gráfico, listas, balão com crachá). Textos do roteiro aprovado; falas longas divididas em vários balões. Divergências em [`PENDENCIAS.md`](PENDENCIAS.md), seção 9.
 - **Fundos:** `assets/historia/moto-pov-noite.jpg` (Atos 1 e 2) e `assets/historia/onibus-interior.jpg` (Atos 3 e 4). Eles vão embutidos no HTML (`const FOTOS`), e os cards da moto (`POS.wE`/`POS.wD`) foram recalibrados sobre os mostradores dessa foto.
 - **Movimento da moto (Ato 1):** zoom no ponto de fuga com o painel parado por cima, balanço leve, vibração e rajadas que seguem a velocidade da rolagem. Com movimento reduzido, fica só um zoom lento.
 - O visual segue o sistema da Parte 2, elemento por elemento:

@@ -1,13 +1,13 @@
-# História e dados numa página só
+# História e dados em duas páginas
 
-Arquivo: **`historia-e-dados.html`**. Ele abre direto no navegador, sem `npm run dev`.
+Arquivos: **`historia-e-dados.html`** (página principal: a história) e **`dados.html`** (os dados). Abrem direto no navegador, sem `npm run dev`; para o botão entre elas funcionar, os dois precisam estar na mesma pasta.
 
-A página tem duas partes, uma depois da outra na rolagem, sem transição especial por enquanto:
+A página principal vai da capa aos créditos. O botão "Ver os dados da reportagem →" dos créditos abre `dados.html`, que começa com a tela 192 de passagem e tem o link "← Voltar à história". Desde 2026-12-04 os dois arquivos são editados direto (o build a partir do `index (6).html` foi aposentado).
 
-| Parte            | Referência                                                   | O que entra                                                                                                        |
-| ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| **1 · História** | Protótipo dos designers (`index (6).html`, versão mais nova) | História contínua: moto, tela 192, números, reflexão, ônibus (fala final da Jackeline Diniz) e tela final tipo 192 |
-| **2 · Dados**    | `scrollytelling-dinamico.html`, versão 4 (Noite de Plantão)  | Cenas 2 a 5: a frota, o impacto e o 192, moto × ônibus e o coletivo                                                |
+| Parte            | Referência                                                   | O que entra                                                                                                  |
+| ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| **1 · História** | Protótipo dos designers (`index (6).html`, versão mais nova) | Capa, moto, tela 192, números, reflexão, ônibus (fala final da Jackeline Diniz) e créditos; com som opcional |
+| **2 · Dados**    | `scrollytelling-dinamico.html`, versão 4 (Noite de Plantão)  | Cenas 2 a 5: a frota, o impacto e o 192, moto × ônibus e o coletivo                                          |
 
 As outras versões em HTML (propostas visuais, fusão POV e transições) foram descontinuadas. Elas continuam no histórico do Git, e a última versão das transições, com a lista de ideias, está no commit `cca7dba`.
 
@@ -67,10 +67,11 @@ Regra combinada: **o que a história mostra em dados, a Parte 2 aprofunda.** Os 
 ## Pendências
 
 - **Retratos:** Gustavo, Petrus e Jackeline estão em `assets/historia/` e vão embutidos no HTML. A Jackeline aparece por enquanto só na última fala do ônibus (a fala final do roteiro).
-- **Fechamento (`#fim`):** tela no padrão do 192 ("Agora, os dados por trás dessa história", texto `PENDENTE` de aprovação) com o botão "Ver os dados ↓". Entra por fusão depois do ônibus, como as outras cenas. O corte para os dados vem logo depois.
+- **Créditos e passagem para os dados:** os créditos fecham a página principal; a tela 192 ("Agora, os dados por trás dessa história", texto `PENDENTE` de aprovação) abre `dados.html`.
+- **Som:** estrutura e situação de cada som em [`PENDENCIAS.md`](PENDENCIAS.md), seção 10.
 - **Fundo da moto em camadas:** os prompts do Gemini estão em [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md) (seção 5).
 - **Roteiro aprovado:** textos, falas e cenas que faltam estão listados em [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md) (seção 2).
 - **Números divergentes:** resolvidos pelo roteiro. A história agora traz 218.501 (Senatran) e ≈ 40,7×, em linha com a Parte 2.
 - **Abertura do Ato 1:** o primeiro parágrafo do roteiro diz "para atender a essas necessidades", referência à abertura do Thiago, que ainda não entrou. Até ela entrar, a frase fica sem antecedente.
-- **Transição entre as partes:** ainda não começou.
+- **Transição entre as partes:** agora é a troca de página pelo botão dos créditos.
 - **Validação visual:** celular, zoom e movimento reduzido estão `PENDENTE`.

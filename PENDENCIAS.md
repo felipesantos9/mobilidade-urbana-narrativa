@@ -19,15 +19,16 @@ Arquivo vivo: cada item é marcado com `[x]` assim que é resolvido, e o commit 
 - [ ] **[você]** Ver no navegador e no celular os pontos que ainda não foram vistos:
   - Os 5 cards do guidão (posição sobre os mostradores).
   - A fusão entre as cenas.
-  - A tela final no padrão do 192.
+  - A abertura da página de dados (`dados.html`), no padrão do 192, com o link "← Voltar à história".
   - A história em tela cheia no celular.
   - O movimento da moto no Ato 1.
   - Novidades do `index (6)`: discos com anel sobre os mostradores, texto digitado ao rolar, números em destaque, listas com marcação e falas divididas em vários balões.
   - Narração do ônibus com a mesma estética da moto: faixa no topo, digitada ao rolar e subindo de baixo (antes era caixa no piso com borda azul, aparecendo inteira).
   - Gráfico de vítimas no transporte coletivo (`l2`) parado por mais tempo: agora fica completo por cerca de 1,25 tela de rolagem (antes sumia logo depois de as barras terminarem de crescer). Dizer se ainda está curto ou ficou longo.
   - Capa com o título "Quando todos querem chegar: os impactos dos sinistros de moto e ônibus na saúde e na segurança do Recife", barra que se estende e dica "Role para começar ↓" (padrão da abertura da Parte 2), sobre a foto da moto escurecida.
-  - Créditos no fim da história (antes do 192), com o mesmo fundo da capa: integrantes do grupo com o curso, disciplina e professores. No celular, conferir se cabem sem rolar dentro da tela.
-- [ ] **[você]** Aprovar o texto da tela final. Ele foi **escrito por mim** e não está no roteiro: "192" + "Agora, os dados por trás dessa história" + botão "Ver os dados ↓". Fica `PENDENTE`.
+  - Créditos no fim da história, com o mesmo fundo da capa: integrantes do grupo com o curso, disciplina, professores e o botão "Ver os dados da reportagem →". É a última tela da página principal. No celular, conferir se cabem sem rolar dentro da tela.
+  - Botão fixo "Som: desligado/ligado" no canto inferior esquerdo: conferir se atrapalha o retrato das falas no celular.
+- [ ] **[você]** Aprovar os textos **escritos por mim** (não estão no roteiro), `PENDENTE`: abertura dos dados ("192" + "Agora, os dados por trás dessa história" + "Role para ver os dados ↓"), botão dos créditos ("Ver os dados da reportagem →") e convite do som ("Ativar som · melhor com fones").
 - [ ] **[você]** Decidir se o parágrafo da Alepe (750 mil → 1,3 milhão de passageiros) e o card `l1` ficam:
   - Os dois **não estão no roteiro**. Estão como no `index (6)`: texto da Alepe revisto pelos designers ("Logo, existe a demanda pelo transporte coletivo…") e `l1` = +34,1% (6.717 → 9.010 ônibus e micro-ônibus, Senatran), que antes era +34,62%.
   - O dado da Alepe **enfraquece a tese da evasão** do transporte público.
@@ -109,7 +110,7 @@ Regra combinada: **o que a história mostra em dados, a Parte 2 aprofunda.**
 ## 7. Transição e repositório
 
 - [x] História termina numa tela no padrão do 192 com botão para os dados — `d925f3e`.
-- [ ] **[você]** Animação de passagem da tela final para os dados: hoje é o único corte da página, como combinado. Ainda não foi desenhada.
+- [x] Dados numa página separada (`dados.html`), aberta pelo botão dos créditos; a página principal termina nos créditos. A tela 192 de passagem virou a abertura da página de dados.
 - [ ] **[você]** App antigo (`src/`, `content/`, `index.html` da raiz): manter sem uso, remover, ou fazer a página nova virar o `index.html`.
 - [ ] **[você]** Push deste branch (`claude/gallant-lewin-f46311`) e da tag `v1.0`. O push gera preview na Vercel, e por isso aguarda sua ordem.
 
@@ -160,3 +161,28 @@ A Parte 1 agora é gerada do `index (6).html`. Tudo o que já existia continua: 
 | Samu, Petrus                           | "mais de 16 mil"; "oito vezes / 57 vezes"                   | 16.037; textos do roteiro                                             | [ ] **[você]**                               |
 | Fechamento                             | um piso só "Diante disso… Com educação…"                    | "Diante disso…" e a solução da Jackeline em pisos separados (roteiro) | [ ] **[você]**                               |
 | Petrus, cargo                          | "…médico-cirurgião de trauma"                               | "…na área de trauma" (roteiro)                                        | —                                            |
+
+## 10. Som da história
+
+Decisões suas: sons gravados vêm de **banco de sons livres**; o som começa desligado, com **convite na capa**; a batida é **realista, sem nada relativo a sofrimento** (sem voz, grito ou gemido).
+
+| Momento                       | Som                                              | Tipo                          | Situação                        |
+| ----------------------------- | ------------------------------------------------ | ----------------------------- | ------------------------------- |
+| Capa e moto                   | Cidade à noite                                   | Fundo, arquivo do banco       | Provisório sintetizado          |
+| Moto                          | Motor (giro segue o velocímetro e a rolagem)     | Fundo, arquivo do banco       | Provisório sintetizado          |
+| Clarão do acidente            | Freada + batida de metal                         | Pontual, arquivo do banco     | Provisório sintetizado          |
+| Tela 192                      | Discagem 1-9-2 + dois toques de chamada (425 Hz) | Pontual, sintetizado          | Final                           |
+| Fim do 192 e começo da cena 3 | Sirene se aproximando e parando                  | Fundo, sintetizado            | Final (a mesma sirene de antes) |
+| Falas do Petrus na cena 3     | Bipe de monitor                                  | Pontual repetido, sintetizado | Final                           |
+| Reflexão                      | Silêncio                                         | —                             | Final                           |
+| Ônibus                        | Interior do ônibus                               | Fundo, arquivo do banco       | Provisório sintetizado          |
+| Entrada no ônibus             | Porta pneumática                                 | Pontual, arquivo do banco     | Provisório sintetizado          |
+| Perto do fim do ônibus        | Campainha de parada                              | Pontual, arquivo do banco     | Provisório sintetizado          |
+| Créditos                      | O ônibus some aos poucos                         | —                             | Final                           |
+
+- Em todas as falas o fundo abaixa (cerca de 35% na moto e no 192, 40% no ônibus).
+- Os arquivos do banco entram em `const SONS` (data URI); enquanto um falta, toca a versão sintetizada.
+- [ ] **[você]** Autorizar a busca e o download dos 6 arquivos do banco (cidade, motor, batida, ônibus, porta, campainha), ou mandar os arquivos. Antes de baixar eu listo nome, origem, licença e tamanho de cada um.
+- [ ] **[você]** Ouvir e aprovar volumes, momentos e a batida (validação de áudio é sua, como a visual).
+- [ ] **[você]** No iPhone, o som só toca com a chave de silencioso desligada (limite do iOS para Web Audio).
+- [ ] Créditos dos sons nos créditos da página, quando os arquivos do banco entrarem.

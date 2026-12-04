@@ -49,32 +49,33 @@ As outras versões em HTML (propostas visuais, fusão POV e transições) foram 
 
 A história não mostra mais cards com números que a Parte 2 apresenta. O texto narrativo e as falas continuam iguais.
 
-| Card da história                      | Situação     | Onde o número aparece na Parte 2                        |
-| ------------------------------------- | ------------ | ------------------------------------------------------- |
-| `w1` · +20,4% na frota de motos       | **Removido** | Dados · A frota (contador de 181.507 a 218.501, +20,4%) |
-| `w3` · +41,8% feridos (2.985 → 4.232) | **Removido** | Dados · O 192 (16.037 feridos, +41,8%)                  |
-| `w4` · +84,6% mortes, 244 em 4 anos   | **Removido** | Dados · O 192 (244 mortes, de 39 para 72, +84,6%)       |
-| `w2` · +9,33% em dois anos (CTTU)     | Mantido      | Não aparece                                             |
-| `l1` · +34,62% na frota de ônibus     | Mantido      | Não aparece                                             |
-| `l2` · gráfico de vítimas no coletivo | Mantido      | Só o total de 6 mortes se repete (Moto × ônibus)        |
+| Card da história                                    | Situação     | Onde o número aparece na Parte 2                        |
+| --------------------------------------------------- | ------------ | ------------------------------------------------------- |
+| `w1` · +20,4% na frota de motos                     | **Removido** | Dados · A frota (contador de 181.507 a 218.501, +20,4%) |
+| `w3` · +41,8% feridos (2.985 → 4.232)               | **Removido** | Dados · O 192 (16.037 feridos, +41,8%)                  |
+| `w4` · +84,6% mortes, 244 em 4 anos                 | **Removido** | Dados · O 192 (244 mortes, de 39 para 72, +84,6%)       |
+| `w2` · +6,07% de 2022 para 2023 (Senatran, roteiro) | Mantido      | Não aparece                                             |
+| `l1` · +34,62% na frota de ônibus                   | Mantido      | Não aparece                                             |
+| `l2` · gráfico de vítimas no coletivo               | Mantido      | Só o total de 6 mortes se repete (Moto × ônibus)        |
 
 Para recolocar um card, basta voltar a entrada dele em `WDEF` e o `w: '…'` no trecho correspondente de `ATO1` ou `ATO2`.
 
-**Números que ainda se repetem dentro do texto da história** (decisão de edição, não alterados):
+**Números que ainda se repetem dentro do texto da história** (texto do roteiro aprovado, mantido como está):
 
 - **Ato 1:**
-  - A frota passa de 181.507 para **218.500**, com fonte Samu/Compat. Na Parte 2 é **218.501**, com fonte SENATRAN. Os números divergem.
-  - A relação que a CTTU (R23) faz entre a frota de motos e a evasão do transporte público também é citada na Parte 2, na cena "A frota".
-- **Ato 2:** "mais de 16 mil" atendimentos, 39 → 72 mortes e "7 em cada 10". A Parte 2 repete os três na cena "O 192".
+  - A frota passa de 181.507 para 218.501 (Senatran), o mesmo valor e a mesma fonte da Parte 2.
+  - A relação que a CTTU (R23) faz entre a frota de motos e a evasão do transporte público também é citada na cena "A frota".
+- **Ato 2:** 16.037 atendimentos, 39 → 72 mortes e "7 em cada 10". A Parte 2 repete os três na cena "O 192".
 - **Ato 4:**
-  - A audiência na Alepe (750 mil → 1,3 milhão de passageiros) aparece quase com o mesmo texto no fechamento da Parte 2.
-  - As 6 mortes em ônibus e o "cerca de 57 vezes menores" aparecem na Parte 2 como 244 contra 6 (≈ 41:1). As proporções divergem.
+  - A audiência na Alepe (750 mil → 1,3 milhão de passageiros) aparece quase com o mesmo texto no fechamento da Parte 2. Esse parágrafo não está no roteiro.
+  - As 6 mortes em ônibus e o "cerca de 40,7 vezes menores" equivalem ao 244 contra 6 (≈ 41:1) da Parte 2.
 
 ## Pendências
 
-- **Retratos:** `gustavo.png` e `petrus.png` ainda não estão no repositório (aparece o vetor provisório). O roteiro também pede `jackeline.png`.
+- **Retratos:** Gustavo, Petrus e Jackeline estão em `assets/historia/` e vão embutidos no HTML. A Jackeline aparece só na fala final, por enquanto.
 - **Fundo da moto em camadas:** os prompts do Gemini estão em [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md) (seção 5).
 - **Roteiro aprovado:** textos, falas e cenas que faltam estão listados em [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md) (seção 2).
-- **Números divergentes:** 218.500 contra 218.501, e 57× contra 41:1. O roteiro aprovado resolve os dois (218.501 e ≈ 40,7×), mas o texto da história ainda traz os valores antigos.
+- **Números divergentes:** resolvidos pelo roteiro. A história agora traz 218.501 (Senatran) e ≈ 40,7×, em linha com a Parte 2.
+- **Abertura do Ato 1:** o primeiro parágrafo do roteiro diz "para atender a essas necessidades", referência à abertura do Thiago, que ainda não entrou. Até ela entrar, a frase fica sem antecedente.
 - **Transição entre as partes:** ainda não começou.
 - **Validação visual:** celular, zoom e movimento reduzido estão `PENDENTE`.

@@ -2,7 +2,9 @@
 
 Base: o Google Doc "TEXTOS MOBILIDADE URBANA E TRANSPORTE PÚBLICO" (aba "Preliminar"), lido em 04/12/2026. Ele foi comparado com o `historia-e-dados.html` deste branch.
 
-Este documento só cruza as fontes. **Nenhum texto do roteiro foi aplicado na página.** Neste bloco, a página mudou apenas nos fundos e na animação da moto (seção 1).
+**Atualização (04/12/2026):** os textos que **já existiam** na história foram trocados pelas versões do roteiro (narração, falas, cargos, card `w2`, destaques e fala final da Jackeline). Os itens marcados **FEITO** abaixo saíram desse ajuste. Os trechos que só existem no roteiro (Thiago, Cepam, TomTom, INSS e as falas 1 e 2 da Jackeline) continuam **FALTA**. O parágrafo da Alepe e o card `l1`, que não estão no roteiro, foram mantidos até sua decisão.
+
+Os textos ficam em `_textos-roteiro.js`, a peça do gerador que monta `ATO1`, `ATO2`, `ATO4` e `FALA_FINAL`.
 
 ---
 
@@ -29,7 +31,7 @@ Este documento só cruza as fontes. **Nenhum texto do roteiro foi aplicado na p�
 
 ## 2. Roteiro × implementação
 
-Legenda: **OK** = igual ou equivalente; **AJUSTAR** = existe, mas o texto ou o número difere do roteiro; **FALTA** = não existe na página.
+Legenda: **OK** = igual ou equivalente; **FEITO** = ajustado ao roteiro em 04/12; **AJUSTAR** = existe, mas o texto ou o número difere do roteiro; **FALTA** = não existe na página.
 
 ### 2.1 Estrutura de páginas
 
@@ -40,7 +42,7 @@ Legenda: **OK** = igual ou equivalente; **AJUSTAR** = existe, mas o texto ou o n
 | "Página inicial do 192"                                                        | Ato 2, tela 192 (`#s2`)                                   | OK                                                                            |
 | "Página 'E se esse cenário fosse diferente?'"                                  | Ato 3, Reflexão (`#s4`), só com a frase                   | **AJUSTAR**: falta o parágrafo "E se, em vez de termos um trânsito centrado…" |
 | Parte do ônibus (gráfico dentro do ônibus)                                     | Ato 4 (`#s5`)                                             | OK na estrutura; textos na 2.3                                                |
-| "Página de encerramento, com destaque para fala interativa"                    | Ato 5 (`#fim`), com a fala do Gustavo                     | **AJUSTAR**: o roteiro fecha com a fala da **Jackeline Diniz**                |
+| "Página de encerramento, com destaque para fala interativa"                    | Ato 5 (`#fim`), com a fala do Gustavo                     | **FEITO**: fala final da Jackeline Diniz                                      |
 
 ### 2.2 Personagem e entrevistados
 
@@ -48,47 +50,47 @@ Legenda: **OK** = igual ou equivalente; **AJUSTAR** = existe, mas o texto ou o n
 | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Thiago Castro** (fio narrativo inteiro)  | **FALTA**. São 6 trechos: abertura, trajeto de 4 ônibus/2 h, decisão (20 min), cuidados e percepção de perigo, desatenção dos motoristas, conclusão ("Para Thiago…") |
 | **Gustavo Sales**                          | Existe. Cargo OK                                                                                                                                                     |
-| **Petrus Moura**                           | Existe. O roteiro diz "diretor-geral do Hospital da Restauração, no Recife, e médico-cirurgião na área de trauma". A página diz "…de trauma": **AJUSTAR** o cargo    |
-| **Jackeline Diniz**, coordenadora do Cepam | **FALTA**: 3 falas (aplicativo/velocidade, conduta, tríade final), avatar e retrato (`jackeline.png`)                                                                |
-| Retratos `gustavo.png` e `petrus.png`      | Continuam faltando (aparece o vetor provisório)                                                                                                                      |
+| **Petrus Moura**                           | **FEITO**: cargo como no roteiro                                                                                                                                     |
+| **Jackeline Diniz**, coordenadora do Cepam | **PARCIAL**: retrato e fala final entraram; faltam as falas 1 e 2 (itens 19 e 21)                                                                                    |
+| Retratos `gustavo.png` e `petrus.png`      | **FEITO**: `assets/historia/gustavo.png`, `petrus.png` e `jackeline.png`, embutidos no HTML                                                                          |
 
 ### 2.3 Texto, trecho a trecho (na ordem do roteiro)
 
-| #   | Trecho do roteiro                                                         | Página atual                                                                          | Situação                                                                                 |
-| --- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| 1   | Abertura do Thiago ("Todos os dias, Thiago Castro sai de casa…")          | Ato 1 abre com "Todos os dias, recifenses saem de casa…"                              | **FALTA** (texto novo)                                                                   |
-| 2   | Frota 181.507 → **218.501**, fonte **Senatran**                           | 181.507 → **218.500**, fonte **Samu/Compat**                                          | **AJUSTAR** número e fonte. O roteiro confirma 218.501, igual à Parte 2                  |
-| 3   | "Não pode ser explicado apenas pela preferência…"                         | Igual                                                                                 | OK                                                                                       |
-| 4   | Fala Gustavo 1 (objeções: tarifa, tempo, segurança)                       | Versão longa ("por conta do aumento do custo do combustível…")                        | **AJUSTAR** para a versão editada                                                        |
-| 5   | Thiago: Alto da Bondade → UFRPE, 4 ônibus, 2 h; moto em 20 min            | —                                                                                     | **FALTA**                                                                                |
-| 6   | CTTU R23: "um dos fatores… especificamente de um ano para o outro"        | "a prefeitura relacionou o crescimento… à evasão"                                     | **AJUSTAR** a redação                                                                    |
-| 7   | Fala Gustavo 2 (porta a porta)                                            | Versão longa                                                                          | **AJUSTAR**                                                                              |
-| 8   | Thiago: "o ônibus virou sinônimo de desgaste…"                            | —                                                                                     | **FALTA**                                                                                |
-| 9   | "Nela, o corpo do condutor e do passageiro está vulnerável…"              | Versão longa ("não há uma estrutura de cabine…")                                      | **AJUSTAR**                                                                              |
-| 10  | Fala Petrus 1 ("O para-choque da moto…")                                  | Versão longa                                                                          | **AJUSTAR**                                                                              |
-| 11  | Samu: **16.037** atendimentos                                             | "mais de 16 mil"                                                                      | **AJUSTAR** para 16.037                                                                  |
-| 12  | Fala Gustavo 3 ("Quando uma pessoa sai de casa…")                         | Igual                                                                                 | OK                                                                                       |
-| 13  | Thiago: cuidados, fechadas bruscas                                        | —                                                                                     | **FALTA**                                                                                |
-| 14  | Mortes 39 → 72 (Compat)                                                   | Igual                                                                                 | OK no texto; falta o destaque (2.5)                                                      |
-| 15  | Fala Petrus 2 (custo, 80% ≥ 72 h)                                         | Uma fala longa que junta 15 e 17                                                      | **AJUSTAR**: dividir em duas falas, com o texto editado                                  |
-| 16  | HR e HGV: 95%, 7 em cada 10, 4 em cada 10 (Sinatt)                        | Igual (só "segundo dados do" × "conforme o")                                          | OK no texto; falta o destaque (2.5)                                                      |
-| 17  | Fala Petrus 3 (vagas na tomografia, bloco e UTI; fisioterapia)            | Dentro da fala longa do item 15                                                       | **AJUSTAR** (fala própria)                                                               |
-| 18  | Cepam: motociclistas "não são os vilões"                                  | —                                                                                     | **FALTA**                                                                                |
-| 19  | Fala Jackeline 1 (aplicativo de entrega)                                  | —                                                                                     | **FALTA**                                                                                |
-| 20  | CTTU: excesso de velocidade; TomTom: "pior trânsito do Brasil"            | —                                                                                     | **FALTA**                                                                                |
-| 21  | Fala Jackeline 2 (conduta)                                                | —                                                                                     | **FALTA**                                                                                |
-| 22  | Thiago: desatenção dos motoristas; ônibus sem espaço delimitado           | —                                                                                     | **FALTA**                                                                                |
-| 23  | "E se, em vez de termos um trânsito centrado…"                            | Só a frase "E se esse cenário fosse diferente?"                                       | **FALTA** o parágrafo                                                                    |
-| 24  | Fala Gustavo 4 (faixas exclusivas, Antônio de Góes, **no Pina**)          | Versão longa                                                                          | **AJUSTAR**                                                                              |
-| 25  | 121 feridos e 6 mortos no coletivo (CTTU; SDS-PE e Compat)                | Igual em conteúdo ("acidentes" × "sinistros")                                         | OK; ajuste fino de redação                                                               |
-| 26  | Feridos **quase 132×** menores; mortes **≈ 40,7×** menores                | "quase **oito** vezes" e "cerca de **57** vezes"                                      | **AJUSTAR**. O roteiro resolve a divergência anterior: 40,7 bate com o 41 : 1 da Parte 2 |
-| 27  | Estrutura do ônibus ("estrutura em gaiola…")                              | Outra redação ("imitam, inclusive, um cômodo") misturada com a lista de investimentos | **AJUSTAR**                                                                              |
-| 28  | Fala Petrus 4 ("O volume de acidentados…")                                | Versão longa                                                                          | **AJUSTAR**                                                                              |
-| 29  | INSS: 3 benefícios (auxílio temporário, auxílio-acidente, aposentadoria)  | —                                                                                     | **FALTA**                                                                                |
-| 30  | "Diante disso…" e "E como é possível…"                                    | —                                                                                     | **FALTA**                                                                                |
-| 31  | Jackeline: educação, fiscalização e legislação; investimentos no coletivo | Parte da lista de investimentos está no item 27                                       | **FALTA** (texto novo)                                                                   |
-| 32  | "Para Thiago, isso já é um fato…"                                         | —                                                                                     | **FALTA**                                                                                |
-| 33  | Encerramento: fala final da **Jackeline**                                 | Fala final do **Gustavo** ("A modernização…")                                         | **AJUSTAR** (trocar a fala e o retrato)                                                  |
+| #   | Trecho do roteiro                                                         | Página atual                                                                          | Situação                                                       |
+| --- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| 1   | Abertura do Thiago ("Todos os dias, Thiago Castro sai de casa…")          | Ato 1 abre com "Todos os dias, recifenses saem de casa…"                              | **FALTA** (texto novo)                                         |
+| 2   | Frota 181.507 → **218.501**, fonte **Senatran**                           | 181.507 → **218.500**, fonte **Samu/Compat**                                          | **FEITO** (texto do roteiro aplicado)                          |
+| 3   | "Não pode ser explicado apenas pela preferência…"                         | Igual                                                                                 | OK                                                             |
+| 4   | Fala Gustavo 1 (objeções: tarifa, tempo, segurança)                       | Versão longa ("por conta do aumento do custo do combustível…")                        | **FEITO** (texto do roteiro aplicado)                          |
+| 5   | Thiago: Alto da Bondade → UFRPE, 4 ônibus, 2 h; moto em 20 min            | —                                                                                     | **FALTA**                                                      |
+| 6   | CTTU R23: "um dos fatores… especificamente de um ano para o outro"        | "a prefeitura relacionou o crescimento… à evasão"                                     | **FEITO** (texto do roteiro aplicado)                          |
+| 7   | Fala Gustavo 2 (porta a porta)                                            | Versão longa                                                                          | **FEITO** (texto do roteiro aplicado)                          |
+| 8   | Thiago: "o ônibus virou sinônimo de desgaste…"                            | —                                                                                     | **FALTA**                                                      |
+| 9   | "Nela, o corpo do condutor e do passageiro está vulnerável…"              | Versão longa ("não há uma estrutura de cabine…")                                      | **FEITO** (texto do roteiro aplicado)                          |
+| 10  | Fala Petrus 1 ("O para-choque da moto…")                                  | Versão longa                                                                          | **FEITO** (texto do roteiro aplicado)                          |
+| 11  | Samu: **16.037** atendimentos                                             | "mais de 16 mil"                                                                      | **FEITO** (texto do roteiro aplicado)                          |
+| 12  | Fala Gustavo 3 ("Quando uma pessoa sai de casa…")                         | Igual                                                                                 | **FEITO** (agora depois do texto do Samu, na ordem do roteiro) |
+| 13  | Thiago: cuidados, fechadas bruscas                                        | —                                                                                     | **FALTA**                                                      |
+| 14  | Mortes 39 → 72 (Compat)                                                   | Igual                                                                                 | **FEITO** (39 e 72 em destaque)                                |
+| 15  | Fala Petrus 2 (custo, 80% ≥ 72 h)                                         | Uma fala longa que junta 15 e 17                                                      | **FEITO** (fala própria, texto do roteiro)                     |
+| 16  | HR e HGV: 95%, 7 em cada 10, 4 em cada 10 (Sinatt)                        | Igual (só "segundo dados do" × "conforme o")                                          | **FEITO** (texto do roteiro; 7 em 10 e 4 em 10 em destaque)    |
+| 17  | Fala Petrus 3 (vagas na tomografia, bloco e UTI; fisioterapia)            | Dentro da fala longa do item 15                                                       | **FEITO** (fala própria, texto do roteiro)                     |
+| 18  | Cepam: motociclistas "não são os vilões"                                  | —                                                                                     | **FALTA**                                                      |
+| 19  | Fala Jackeline 1 (aplicativo de entrega)                                  | —                                                                                     | **FALTA**                                                      |
+| 20  | CTTU: excesso de velocidade; TomTom: "pior trânsito do Brasil"            | —                                                                                     | **FALTA**                                                      |
+| 21  | Fala Jackeline 2 (conduta)                                                | —                                                                                     | **FALTA**                                                      |
+| 22  | Thiago: desatenção dos motoristas; ônibus sem espaço delimitado           | —                                                                                     | **FALTA**                                                      |
+| 23  | "E se, em vez de termos um trânsito centrado…"                            | Só a frase "E se esse cenário fosse diferente?"                                       | **FALTA** o parágrafo                                          |
+| 24  | Fala Gustavo 4 (faixas exclusivas, Antônio de Góes, **no Pina**)          | Versão longa                                                                          | **FEITO** (texto do roteiro aplicado)                          |
+| 25  | 121 feridos e 6 mortos no coletivo (CTTU; SDS-PE e Compat)                | Igual em conteúdo ("acidentes" × "sinistros")                                         | **FEITO** (texto do roteiro)                                   |
+| 26  | Feridos **quase 132×** menores; mortes **≈ 40,7×** menores                | "quase **oito** vezes" e "cerca de **57** vezes"                                      | **FEITO** (132× e 40,7×, com parágrafo próprio)                |
+| 27  | Estrutura do ônibus ("estrutura em gaiola…")                              | Outra redação ("imitam, inclusive, um cômodo") misturada com a lista de investimentos | **FEITO** (texto do roteiro aplicado)                          |
+| 28  | Fala Petrus 4 ("O volume de acidentados…")                                | Versão longa                                                                          | **FEITO** (texto do roteiro aplicado)                          |
+| 29  | INSS: 3 benefícios (auxílio temporário, auxílio-acidente, aposentadoria)  | —                                                                                     | **FALTA**                                                      |
+| 30  | "Diante disso…" e "E como é possível…"                                    | —                                                                                     | **FALTA**                                                      |
+| 31  | Jackeline: educação, fiscalização e legislação; investimentos no coletivo | Parte da lista de investimentos está no item 27                                       | **FALTA** (texto novo)                                         |
+| 32  | "Para Thiago, isso já é um fato…"                                         | —                                                                                     | **FALTA**                                                      |
+| 33  | Encerramento: fala final da **Jackeline**                                 | Fala final do **Gustavo** ("A modernização…")                                         | **FEITO** (fala e retrato da Jackeline, com cargo)             |
 
 **Está na página, mas não está no roteiro aprovado** (sair ou ficar é decisão de vocês):
 
@@ -99,13 +101,13 @@ Legenda: **OK** = igual ou equivalente; **AJUSTAR** = existe, mas o texto ou o n
 
 ### 2.4 Dados que o roteiro manda pôr "no guidão da moto"
 
-| Dado do roteiro                                              | Página atual                                                            | Situação                                           |
-| ------------------------------------------------------------ | ----------------------------------------------------------------------- | -------------------------------------------------- |
-| +20,38% na frota de duas rodas (Senatran)                    | Card `w1` removido no commit `81b6889` porque a Parte 2 mostra o número | **CONFLITO**: o roteiro pede o card                |
-| +6,07% de 2022 (181.507) para 2023 (192.532) (Senatran)      | No lugar, card `w2` com +9,33% (CTTU)                                   | **AJUSTAR** (trocar o número, a legenda e a fonte) |
-| +41,8% feridos, de 2.985 para 4.232 (Samu)                   | Card `w3` removido no `81b6889`                                         | **CONFLITO**                                       |
-| +84,6% mortes; 244 em quatro anos (Compat)                   | Card `w4` removido no `81b6889`                                         | **CONFLITO**                                       |
-| 64,7% de congestionamento, ≈ 130 h perdidas por ano (TomTom) | —                                                                       | **FALTA**                                          |
+| Dado do roteiro                                              | Página atual                                                            | Situação                                                     |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------ |
+| +20,38% na frota de duas rodas (Senatran)                    | Card `w1` removido no commit `81b6889` porque a Parte 2 mostra o número | **CONFLITO**: o roteiro pede o card                          |
+| +6,07% de 2022 (181.507) para 2023 (192.532) (Senatran)      | No lugar, card `w2` com +9,33% (CTTU)                                   | **FEITO**: card `w2` com +6,07%, 181.507 → 192.532, Senatran |
+| +41,8% feridos, de 2.985 para 4.232 (Samu)                   | Card `w3` removido no `81b6889`                                         | **CONFLITO**                                                 |
+| +84,6% mortes; 244 em quatro anos (Compat)                   | Card `w4` removido no `81b6889`                                         | **CONFLITO**                                                 |
+| 64,7% de congestionamento, ≈ 130 h perdidas por ano (TomTom) | —                                                                       | **FALTA**                                                    |
 
 > **Decisão sua:** a remoção de `w1`/`w3`/`w4` seguiu o seu pedido de tirar repetições entre as partes, mas o roteiro aprovado pede esses três números no guidão.
 >
@@ -114,10 +116,10 @@ Legenda: **OK** = igual ou equivalente; **AJUSTAR** = existe, mas o texto ou o n
 
 ### 2.5 Pedidos de destaque e gráfico do roteiro
 
-| Pedido                                                                                                                             | Situação                                                                                                                       |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| "Colocar os números em cor diferente e com o corpo de texto um pouco maior": 181.507/218.501; 39/72; "7 em cada 10"/"4 em cada 10" | **FALTA**. O texto narrativo não tem marcação de destaque. Sugestão: `<strong class="destaque">` em `--accent`, ~1,15× o corpo |
-| "Gráfico de barras dentro do ônibus" (feridos 41/22/25/33; mortos 3/3/0/0)                                                         | OK: card `l2` (`GRAFICO`), com os mesmos valores                                                                               |
+| Pedido                                                                                                                             | Situação                                                            |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| "Colocar os números em cor diferente e com o corpo de texto um pouco maior": 181.507/218.501; 39/72; "7 em cada 10"/"4 em cada 10" | **FEITO**: `<strong class="destaque">` em `--accent`, 1,15× o corpo |
+| "Gráfico de barras dentro do ônibus" (feridos 41/22/25/33; mortos 3/3/0/0)                                                         | OK: card `l2` (`GRAFICO`), com os mesmos valores                    |
 
 ---
 

@@ -27,7 +27,6 @@ Arquivo vivo: cada item é marcado com `[x]` assim que é resolvido, e o commit 
   - Gráfico de vítimas no transporte coletivo (`l2`) parado por mais tempo: agora fica completo por cerca de 1,25 tela de rolagem (antes sumia logo depois de as barras terminarem de crescer). Dizer se ainda está curto ou ficou longo.
   - Capa com o título "Quando todos querem chegar: os impactos dos sinistros de moto e ônibus na saúde e na segurança do Recife", barra que se estende e dica "Role para começar ↓" (padrão da abertura da Parte 2), sobre a foto da moto escurecida.
   - Créditos no fim da história, com o mesmo fundo da capa: integrantes do grupo com o curso, disciplina, professores e o botão "Ver os dados da reportagem →". É a última tela da página principal. No celular, conferir se cabem sem rolar dentro da tela.
-  - Falas sobre a moto em quadrinhos maiores, na área da rua, terminando acima dos espelhos (~61% da foto). A 1ª fala do Gustavo ("Temos que olhar…") agora vem em 3 quadrinhos. Conferir se algum balão ainda rola por dentro no celular.
   - Botão fixo "Som: desligado/ligado" no canto inferior esquerdo: conferir se atrapalha o retrato das falas no celular.
 - [ ] **[você]** Aprovar os textos **escritos por mim** (não estão no roteiro), `PENDENTE`: abertura dos dados ("192" + "Agora, os dados por trás dessa história" + "Role para ver os dados ↓"), botão dos créditos ("Ver os dados da reportagem →") e convite do som ("Ativar som · melhor com fones").
 - [ ] **[você]** Decidir se o parágrafo da Alepe (750 mil → 1,3 milhão de passageiros) e o card `l1` ficam:

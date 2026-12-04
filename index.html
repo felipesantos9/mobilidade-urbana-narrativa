@@ -2184,38 +2184,6 @@
         text-transform: uppercase;
         color: var(--ink-muted);
       }
-
-      /* ============================================================
-         FALAS SOBRE A MOTO: quadrinhos maiores na área da rua e do céu.
-         O bloco (balão + retrato + crachá) termina acima da linha dos espelhos
-         (~61% da foto), então não cobre guidão, mostradores nem espelhos. O balão
-         cresce até esse limite; só rola por dentro se ainda assim não couber.
-      ============================================================ */
-      .caixa.moto .fala {
-        top: calc(12px + env(safe-area-inset-top));
-        bottom: 39%;
-        justify-content: flex-end;
-      }
-
-      .caixa.moto .balao {
-        display: flex;
-        flex-direction: column;
-        flex: 0 1 auto;
-        min-height: 0;
-        font-size: clamp(1rem, 0.9rem + 0.5vw, 1.2rem);
-        line-height: 1.42;
-      }
-
-      .caixa.moto .rolagem {
-        max-height: none;
-        min-height: 0;
-        flex: 0 1 auto;
-        padding: 14px 16px;
-      }
-
-      .caixa.moto .linha {
-        flex: none;
-      }
     </style>
   </head>
   <body>
@@ -2632,12 +2600,6 @@
           t: 'fala',
           quem: GUSTAVO,
           txt: `Temos que olhar para as objeções ao transporte público: a questão da tarifa que sobe mais do que a inflação; o tempo de viagem, em que alguns precisam pegar mais de um transporte para se deslocar e também concluir o deslocamento a pé; e a questão da segurança pública, em que principalmente mulheres sentem medo de serem importunadas.`,
-          // contada em 3 quadrinhos (cortes nos pontos e vírgulas, sem mudar o texto)
-          quadros: [
-            `Temos que olhar para as objeções ao transporte público: a questão da tarifa que sobe mais do que a inflação;`,
-            `o tempo de viagem, em que alguns precisam pegar mais de um transporte para se deslocar e também concluir o deslocamento a pé;`,
-            `e a questão da segurança pública, em que principalmente mulheres sentem medo de serem importunadas.`,
-          ],
         },
         {
           t: 'texto',
@@ -3133,10 +3095,7 @@
         return lista.flatMap((b) =>
           b.t !== 'fala'
             ? [b]
-            : (b.quadros || dividir(b.txt.replace(/^“|”$/g, ''), 45)).map((txt) => ({
-                ...b,
-                txt: `“${txt}”`,
-              })),
+            : dividir(b.txt.replace(/^“|”$/g, ''), 45).map((txt) => ({ ...b, txt: `“${txt}”` })),
         );
       }
       ATO1.splice(0, ATO1.length, ...partirFalas(ATO1));

@@ -1771,13 +1771,22 @@
         max-width: 26px;
       }
 
-      /* ---------- texto no piso do corredor ---------- */
-      .piso {
+      /* ---------- narração do ônibus: mesma faixa da narração da moto (.narr) ---------- */
+      .narr.piso {
         z-index: 5;
-        background: rgba(14, 17, 20, 0.92);
-        border: 1px solid var(--rule);
-        border-top: 2px solid var(--bus);
-        color: var(--ink);
+        opacity: 1;
+        padding: 12px 14px;
+        font-size: clamp(0.88rem, 0.82rem + 0.3vw, 1rem);
+        line-height: 1.48;
+      }
+
+      /* no ônibus o texto também é digitado ao rolar */
+      .fade .narr .ch {
+        opacity: 0;
+      }
+
+      .fade .narr .ch.on {
+        opacity: 1;
       }
 
       .check {
@@ -3447,7 +3456,7 @@
             b.rol = el.querySelector('.rolagem');
             b.rol.addEventListener('scroll', () => marcar(b.rol), { passive: true });
           } else {
-            const partes = dividir(b.txt, b.t === 'piso' ? 26 : 34);
+            const partes = dividir(b.txt, 34);
             let acc = 0;
             partes.forEach((p) => {
               const d = 0.35 + wc(p) / 200;
@@ -3455,8 +3464,7 @@
               acc += d;
             });
             b.dur = acc;
-            el.className = b.t === 'texto' ? 'narr hq' : 'ov piso hq';
-            if (b.t === 'piso') el.dataset.id = 'cC';
+            el.className = b.t === 'texto' ? 'narr hq' : 'narr piso hq';
             el.insertAdjacentHTML('beforeend', '');
             el.innerHTML = `<div class="partes">${b.slots.map((s, i) => `<div class="parte"><span class="tw">${mkTW(s.txt)}</span>${i === b.slots.length - 1 && b.lista ? `<ul class="check">${b.lista.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>`;
             b.partesEl = [...el.querySelectorAll('.parte')];
@@ -3643,15 +3651,16 @@
         const u = clamp(-r.top / H, 0, c.total);
         c.beats.forEach((b) => {
           let v;
-          if (c.fade)
+          const narra = b.t === 'texto' || b.t === 'piso';
+          if (c.fade && !narra)
             v =
               suave(seg(u, b.a - 0.1, b.a + 0.15)) *
               (1 - suave(seg(u, b.b - 0.15, b.b))) *
               (u < b.b ? 1 : 0); // ônibus: transições suaves
           else v = u >= b.a && u < b.b ? 1 : 0; // moto: corte seco + typewriter
           b.el.style.visibility = v > 0.01 ? 'visible' : 'hidden';
-          if (c.fade) b.el.style.opacity = v;
-          if (b.t === 'texto') {
+          if (c.fade && !narra) b.el.style.opacity = v;
+          if (narra) {
             const em = suave(seg(u, b.a, b.a + 0.3));
             b.el.style.transform = `translateY(${(1 - em) * 70}svh) scale(${0.8 + 0.2 * em})`;
           } // emerge de trás do guidão
@@ -3667,13 +3676,13 @@
           }
           b.slots.forEach((s, i) => {
             const ate = s.a + (s.b - s.a) * 0.55,
-              f = c.fade ? 1 : seg(u, s.a, ate);
+              f = c.fade && !narra ? 1 : seg(u, s.a, ate);
             if (b.partesEl)
               b.partesEl[i].classList.toggle(
                 'off',
                 !(u >= s.a && (u < s.b || i === b.slots.length - 1)),
               );
-            if (!c.fade) digitar(s.tw, f);
+            if (!c.fade || narra) digitar(s.tw, f);
             if (b.rol) marcar(b.rol);
           });
         });

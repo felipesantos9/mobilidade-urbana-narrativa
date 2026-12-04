@@ -2184,6 +2184,25 @@
         text-transform: uppercase;
         color: var(--ink-muted);
       }
+
+      /* ============================================================
+         NARRAÇÕES DO THIAGO: quadro expandido com o parágrafo inteiro.
+         Na moto, o quadro cresce no máximo até a linha dos espelhos (~61% da foto),
+         sem cobrir guidão, mostradores nem espelhos; se não couber, rola por dentro.
+      ============================================================ */
+      .narr.thiago {
+        font-size: clamp(0.98rem, 0.9rem + 0.4vw, 1.12rem);
+        line-height: 1.5;
+        padding: 16px 18px;
+      }
+
+      .caixa.moto .narr.thiago {
+        max-height: calc(61% - 12px - env(safe-area-inset-top));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        pointer-events: auto;
+        scrollbar-width: thin;
+      }
     </style>
   </head>
   <body>
@@ -2585,6 +2604,7 @@
         // abertura do Thiago (roteiro: página inicial); a frase do index (6) que ocupava o lugar dela saiu
         {
           t: 'texto',
+          thiago: true,
           txt: `Todos os dias, Thiago Castro sai de casa para trabalhar, esperando encontrar um trânsito tranquilo nas ruas, avenidas e rodovias do Recife. Com apenas 24 anos, o físico tomou uma decisão importante ainda cedo: trocou os trajetos em ônibus por uma motocicleta. E, a cada ano, cada vez mais recifenses tomam essa mesma decisão.`,
         },
         {
@@ -2603,14 +2623,17 @@
         },
         {
           t: 'texto',
+          thiago: true,
           txt: `Há pouco tempo, Thiago enfrentava duas horas de transporte coletivo para sair de casa, no bairro do Alto da Bondade, em Olinda, e chegar ao trabalho, na Universidade Federal Rural de Pernambuco, localizada no bairro de Dois Irmãos, na Zona Norte do Recife.`,
         },
         {
           t: 'texto',
+          thiago: true,
           txt: `O percurso envolvia pegar quatro ônibus, além de realizar caminhadas entre as paradas de cada um deles: Primeiro, vinha o Alto da Bondade/TI Xambá; em seguida, o TI Xambá/Encruzilhada; depois o TI Macaxeira (Av. Norte) e, por fim, o TI Macaxeira/Tancredo Neves. Este era apenas o trajeto da ida de Thiago, pois ainda restava a volta para casa.`,
         },
         {
           t: 'texto',
+          thiago: true,
           txt: `Então, quando surgiu a oportunidade de trocar os coletivos pelo veículo de duas rodas, não foi difícil decidir: a motocicleta oferecia a agilidade necessária para chegar ao trabalho em 20 minutos. Além do custo-benefício de ter um transporte individual mais barato, em comparação com os carros, por exemplo.`,
         },
         {
@@ -2625,6 +2648,7 @@
         },
         {
           t: 'texto',
+          thiago: true,
           txt: `Para Thiago, o ônibus virou sinônimo de desgaste e imprevisibilidade de horários, enquanto a moto ocupa um lugar de agilidade e autonomia. Essa visão é compartilhada por muitos outros que trafegam pelo trânsito do Recife. Apesar das facilidades, a motocicleta apresenta alguns riscos.`,
         },
         {
@@ -2650,6 +2674,7 @@
         { t: 'w', w: 'w3' },
         {
           t: 'texto',
+          thiago: true,
           txt: `Thiago diz que a percepção de perigo é constante, e, por isso, busca se antecipar aos possíveis erros ou problemas do trânsito. Os cuidados, como manter o bom funcionamento das luzes e freios da moto, bem como evitar ficar em pontos cego, manter distância segura para frenagem e pilotar em velocidade segura ajudam o jovem a dirigir com mais tranquilidade, mas não o impede de enfrentar situações de risco, como fechadas bruscas de outros veículos.`,
         },
         {
@@ -2692,6 +2717,7 @@
         },
         {
           t: 'texto',
+          thiago: true,
           txt: `Como motociclista, Thiago avalia que a desatenção dos motoristas é um dos principais causadores de sinistros. E, olhando para o lugar que os ônibus ocupam no trânsito do Recife, a má qualidade organizacional dos coletivos e a falta de delimitação do seu espaço nas vias são grandes desafios para o tráfego, na visão do jovem.`,
         },
       ];
@@ -2757,6 +2783,7 @@
         },
         {
           t: 'piso',
+          thiago: true,
           txt: `Para Thiago, isso já é um fato: o Recife precisa de um transporte público confortável, e as motos precisam ser melhor incluídas no planejamento do trânsito da capital pernambucana.`,
         },
         // fala final da Jackeline (roteiro), dentro do ônibus como as outras falas
@@ -3059,7 +3086,7 @@
             b.rol = el.querySelector('.rolagem');
             b.rol.addEventListener('scroll', () => marcar(b.rol), { passive: true });
           } else {
-            const partes = dividir(b.txt, 34);
+            const partes = dividir(b.txt, b.thiago ? 90 : 34); // Thiago: parágrafo inteiro num quadro só
             let acc = 0;
             partes.forEach((p) => {
               const d = 0.35 + wc(p) / 200;
@@ -3067,7 +3094,8 @@
               acc += d;
             });
             b.dur = acc;
-            el.className = b.t === 'texto' ? 'narr hq' : 'narr piso hq';
+            el.className =
+              (b.t === 'texto' ? 'narr hq' : 'narr piso hq') + (b.thiago ? ' thiago' : '');
             el.insertAdjacentHTML('beforeend', '');
             el.innerHTML = `<div class="partes">${b.slots.map((s, i) => `<div class="parte"><span class="tw">${mkTW(s.txt)}</span>${i === b.slots.length - 1 && b.lista ? `<ul class="check">${b.lista.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''}</div>`).join('')}</div>`;
             b.partesEl = [...el.querySelectorAll('.parte')];

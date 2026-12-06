@@ -45,7 +45,7 @@ A história ainda tem mais texto que imagem. Pela ordem de impacto e esforço:
 - [ ] **[eu]** **Números que contam:** os cards do guidão sobem de 0 até o valor quando aparecem (+20,38%, +41,8%, +84,6%, 64,7%). Esforço baixo.
 - [ ] **[eu]** **"7 em cada 10" em pictogramas:** 10 figuras, 7 em vermelho, junto ao texto do HR e do HGV. "4 em cada 10" em seguida, com 4 figuras de leito. Esforço baixo.
 - [ ] **[eu]** **Mortes 39 → 72:** duas barras ou duas colunas de ícones dentro da moto parada (Ato 2), com o 244 no total. Esforço baixo.
-- [ ] **[eu]** **Faixa exclusiva da Antônio de Góes:** diagrama de 6 faixas (1 azul, 5 cinzas) e "5× mais pessoas" ao lado da fala do Gustavo no ônibus. Esforço médio.
+- [x] **[eu]** **Faixa exclusiva da Antônio de Góes:** diagrama de 6 faixas (1 azul, 5 cinzas) e "5× mais pessoas", na cena 08 da Parte 2 — branch `cena/graficos-dados`.
 - [ ] **[eu]** **Velocímetro vivo:** o número do velocímetro sobe com a rolagem até a queda. Esforço médio. Fica melhor com as camadas do Gemini (item 6).
 - [ ] **[você]** **Trajeto do Thiago:** linha com os 4 ônibus (Alto da Bondade → TI Xambá → Encruzilhada → TI Macaxeira → Dois Irmãos) e "2 h de ônibus × 20 min de moto". O texto do Thiago já entrou.
 - [ ] **[você]** **INSS:** 3 marcos numa linha (afastamento a partir do 16º dia → auxílio-acidente → aposentadoria por incapacidade). O texto do INSS já entrou.
@@ -80,12 +80,12 @@ Regra combinada: **o que a história mostra em dados, a Parte 2 aprofunda.**
 | Frota +6,07% 2022→2023 (w2)                | 02 · contador para em 2023 com a citação R23 | [ ] **[eu]** implementar · [ ] **[dados]** valor de 2024                        |
 | TomTom 64,7%, 130 h (w5)                   | 02 · corredor (carros parados)               | [ ] **[eu]** implementar                                                        |
 | Excesso de velocidade (CTTU)               | 02 ou 03                                     | [ ] **[dados]** número ou percentual                                            |
-| Samu 16.037, +41,8% (w3)                   | 03 · série anual                             | [ ] **[dados]** valores de 2023 e 2024 (somam 8.820)                            |
-| Mortes 39 → 72, 244 (w4)                   | 03 · série anual                             | [ ] **[dados]** valores de 2023 e 2024 (somam 133)                              |
-| 7 em cada 10 / 4 em cada 10                | 03 e 04 · matriz e recorte hospitais         | [ ] **[eu]** corrigir o escopo do "7 em 10" e incluir o "4 em 10"               |
-| Gráfico do coletivo (41/22/25/33; 3/3/0/0) | 04 · recorte "Mortes"                        | [ ] **[eu]** mostrar a série ano a ano                                          |
-| Feridos 132× menores                       | 04 · novo recorte "Feridos"                  | [ ] **[dados]** validar a mistura Samu × CTTU antes                             |
-| Antônio de Góes: 5× mais pessoas           | 05 · diagrama de faixas                      | [ ] **[eu]** implementar                                                        |
+| Samu 16.037, +41,8% (w3)                   | 04 · Ano a ano                               | [x] série anual (FF p. 12) — branch `cena/graficos-dados`                       |
+| Mortes 39 → 72, 244 (w4)                   | 04 Ano a ano e 05 Quem morre                 | [x] série anual (FF p. 5) — branch `cena/graficos-dados`                        |
+| 7 em cada 10 / 4 em cada 10                | 03 e 07 · matriz e recorte hospitais         | [ ] **[eu]** corrigir o escopo do "7 em 10" e incluir o "4 em 10"               |
+| Gráfico do coletivo (41/22/25/33; 3/3/0/0) | 07 · recorte "Mortes"                        | [ ] **[eu]** mostrar a série ano a ano                                          |
+| Feridos 132× menores                       | 07 · novo recorte "Feridos"                  | [ ] **[dados]** validar a mistura Samu × CTTU antes                             |
+| Antônio de Góes: 5× mais pessoas           | 08 · Uma faixa para o coletivo               | [x] diagrama de faixas na cena 08 — branch `cena/graficos-dados`                |
 
 ## 5. Correções de dados na Parte 2 (detalhes em `ROTEIRO_X_IMPLEMENTACAO.md`, seção 3)
 
@@ -99,6 +99,18 @@ Regra combinada: **o que a história mostra em dados, a Parte 2 aprofunda.**
 - [ ] **[dados]** Conferir condutores +35%, automóveis −0,8%, 1.754/26 e 2.173/30.
 - [ ] **[você]** Autorizar a leitura do `TRABALHO_ANALISADO_COMPARADO_v3.docx` no Drive para conferir as fontes primárias.
 - [ ] **[você]** Roteiro: "quase 132 vezes" fica abaixo da conta (132,5). Trocar por "cerca de 132".
+
+## 5b. Gráficos novos (Parte 2 e Ato 4) e linha "atingidos" no gráfico do ônibus (branch `cena/graficos-dados`)
+
+- [x] **[eu]** Parte 2 (`dados.html`): cenas 04 Ano a ano, 05 Quem morre, 06 Quem são as vítimas e 08 Uma faixa para o coletivo (Antônio de Góes); as antigas 04 e 05 viraram 07 e 09.
+- [x] **[eu]** História, Ato 4 (ônibus): gráficos Corredores e Mapa, dentro da telinha, depois da tríade da Jackeline (educação, fiscalização e legislação).
+- [x] **[eu]** Gráfico `l2` da história com a segunda linha, "Atingidos por um ônibus" (537 feridos e 63 mortos em 2022–2025), na mesma escala da primeira; a legenda deixou de quebrar linha.
+- [ ] **[você]** Ver no navegador e no celular as cenas 04 a 06 e 08 da Parte 2, os gráficos Corredores e Mapa da história e o `l2` com duas linhas.
+- [ ] **[você]** Aprovar os textos **escritos por mim**, `PENDENTE`, fora do roteiro: títulos, legendas e notas das cenas 04 a 06 e 08 e dos gráficos Corredores e Mapa, e os títulos das duas linhas do `l2`.
+- [ ] **[você]** Decidir se entra no Ato 4, depois do `l2`, a narração (texto meu, `PENDENTE`, fora do roteiro): "Fora do ônibus, o quadro muda: no mesmo período, {{537}} pessoas ficaram feridas e {{63}} morreram atingidas por um ônibus." Por enquanto não entrou.
+- [ ] **[dados]** Conferir o casamento dos radares e câmeras com os corredores pelo endereço (42 dos 87 radares e 14 das 51 câmeras) e se a lista da CTTU deixa de fora equipamentos das rodovias federais. Na lista da CTTU, o radar da Av. República do Líbano (Pina) tem as mesmas coordenadas de um radar da Agamenon; no mapa ele aparece sobre a Agamenon, em cinza, embaixo do âmbar.
+- [ ] **[você]** Confirmar com o Gustavo a frase da Antônio de Góes: a faixa exclusiva leva 5 vezes mais pessoas que as outras cinco **somadas** (é como a cena 08 desenha) ou que cada uma delas? E se há a contagem de passageiros por faixa que deu origem à conta, para citar na fonte.
+- [ ] **[dados]** A planilha ONB não diz quem foram os atingidos por ônibus (pedestre, ciclista, motociclista), e 2023 tem bem menos feridos (43). Conferir antes da apresentação.
 
 ## 6. Imagens
 

@@ -472,7 +472,7 @@
       }
 
       /* ============================================================
-         CENA 4: A ESCALA 72 : 1 CONSTRUÍDA NO SCROLL
+         CENA 7: A ESCALA 72 : 1 CONSTRUÍDA NO SCROLL
       ============================================================ */
       .scale-stage {
         display: grid;
@@ -577,7 +577,7 @@
       }
 
       /* ============================================================
-         CENA 5: O ÔNIBUS ENTRA E REORGANIZA A VIA ("NÓS TEMOS QUE CHEGAR")
+         CENA 9: O ÔNIBUS ENTRA E REORGANIZA A VIA ("NÓS TEMOS QUE CHEGAR")
       ============================================================ */
       .bus-stage {
         display: grid;
@@ -2190,6 +2190,777 @@
         text-transform: uppercase;
         color: var(--ink-muted);
       }
+
+      /* ============================================================
+         CENAS 04 A 06: GRÁFICOS (ANO A ANO, VÍTIMAS, PERFIL)
+         Mesmos tokens e fontes das outras cenas. Cor com sentido fixo:
+         --accent = moto e mortes · --signal = pedestres e mulheres ·
+         --ink-muted = séries de contexto. Sem raio, sombra ou blur; na rolagem
+         só mudam transform, opacity e clip-path.
+      ============================================================ */
+      .grafico-stage {
+        display: grid;
+        gap: 14px;
+        min-height: 0;
+      }
+
+      @container stage (max-width: 480px) {
+        .grafico-stage {
+          gap: 10px;
+        }
+      }
+
+      .grafico-passos {
+        display: grid;
+      }
+
+      /* Mesmo comportamento de .corridor-caption (cena 02), com classe própria
+         para não entrar no seletor daquela cena */
+      .grafico-passo {
+        grid-area: 1 / 1;
+        max-width: 60ch;
+        font-size: clamp(0.88rem, 0.85rem + 0.2cqi, 1.04rem);
+        line-height: 1.48;
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+          opacity 0.28s ease,
+          transform 0.28s ease;
+      }
+
+      .grafico-passo.is-on {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .grafico-passo strong {
+        color: var(--accent);
+      }
+
+      html[data-motion='reduced'] .grafico-passo {
+        grid-area: auto;
+        opacity: 1;
+        transform: none;
+        margin-bottom: 6px;
+      }
+
+      .grafico-rodape {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 6px 16px;
+      }
+
+      .grafico-nota {
+        flex: 1 1 26ch;
+        max-width: 68ch;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--ink-muted);
+      }
+
+      .grafico {
+        display: grid;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .grafico__titulo {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 2px 10px;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 1.3;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .grafico__variacao {
+        color: var(--ink);
+        opacity: 0;
+        transition: opacity 0.28s ease;
+      }
+
+      .grafico.is-destaque .grafico__variacao {
+        opacity: 1;
+      }
+
+      .grafico__legenda {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        color: var(--ink-muted);
+      }
+
+      .grafico__chave {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 5px;
+        background: var(--accent);
+      }
+
+      .grafico__chave--sinal {
+        background: var(--signal);
+      }
+
+      /* Dois gráficos lado a lado; abaixo de 680px eles dividem o mesmo espaço e
+         se revezam na rolagem (o JS liga .is-segundo) */
+      .grafico-alterna {
+        display: grid;
+        grid-template-columns: var(--grafico-colunas, repeat(2, minmax(0, 1fr)));
+        gap: 16px 32px;
+        align-items: start;
+      }
+
+      @container stage (max-width: 679px) {
+        .grafico-alterna {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .grafico-alterna > * {
+          grid-area: 1 / 1;
+          transition: opacity 0.28s ease;
+        }
+        .grafico-alterna > :last-child,
+        .grafico-alterna.is-segundo > :first-child {
+          opacity: 0;
+          pointer-events: none;
+        }
+        .grafico-alterna.is-segundo > :last-child {
+          opacity: 1;
+          pointer-events: auto;
+        }
+      }
+
+      html[data-motion='reduced'] .grafico-alterna > :first-child,
+      html[data-motion='reduced'] .grafico-alterna > :last-child {
+        grid-area: auto;
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      /* Barras verticais: a haste sobe de baixo da linha de base (translate, sem
+         mexer em height). A escala deixa o maior valor em 82% da altura, para
+         sobrar espaço ao rótulo. */
+      .barras {
+        --crescimento: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        height: clamp(130px, 26svh, 240px);
+        border-bottom: 1px solid var(--rule-strong);
+        background: repeating-linear-gradient(
+          to top,
+          transparent 0 calc(25% - 1px),
+          var(--rule) calc(25% - 1px) 25%
+        );
+      }
+
+      .barras__coluna {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .barras__haste {
+        position: absolute;
+        inset: auto 0 0;
+        height: calc(var(--altura) * 100%);
+        transform: translateY(calc((1 - var(--crescimento)) * 100%));
+      }
+
+      .barras__barra {
+        display: block;
+        width: min(26px, 72%);
+        height: 100%;
+        margin-inline: auto;
+        background: var(--accent);
+        transition: opacity 0.2s ease;
+      }
+
+      .barras__valor {
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        translate: -50% 0;
+        padding-bottom: 3px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        opacity: var(--crescimento);
+      }
+
+      .barras__anos {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--ink-muted);
+        text-align: center;
+      }
+
+      /* Na virada de 2025, os outros anos recuam */
+      .grafico.is-destaque .barras__coluna:not(.is-destaque) .barras__barra {
+        opacity: 0.32;
+      }
+
+      /* Barras horizontais (faixas etárias) */
+      .barras-h {
+        --crescimento: 0;
+        list-style: none;
+        display: grid;
+        gap: 4px;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+      }
+
+      .barras-h__item {
+        display: grid;
+        grid-template-columns: 3.2rem minmax(0, 1fr) 2.4rem;
+        align-items: center;
+        gap: 8px;
+        transition: opacity 0.2s ease;
+      }
+
+      .barras-h__rotulo {
+        overflow: hidden;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        transition: color 0.2s ease;
+      }
+
+      .barras-h__trilho {
+        position: relative;
+        height: 10px;
+        overflow: hidden;
+      }
+
+      .barras-h__barra {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: calc(var(--fracao) * 100%);
+        background: var(--accent);
+        opacity: 0.38;
+        transform: translateX(calc((var(--crescimento) - 1) * 100%));
+        transition: opacity 0.2s ease;
+      }
+
+      .barras-h__valor {
+        color: var(--ink);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+        opacity: var(--crescimento);
+      }
+
+      .barras-h__item.is-destaque .barras-h__barra {
+        opacity: 1;
+      }
+
+      .barras-h__item.is-destaque .barras-h__rotulo {
+        color: var(--ink);
+      }
+
+      /* ---------- Cena 04: ano a ano ---------- */
+      .serie-paineis {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 28px;
+      }
+
+      @container stage (max-width: 480px) {
+        .serie-paineis {
+          gap: 12px 14px;
+        }
+        .serie-paineis .barras,
+        .serie-paineis .barras__anos {
+          gap: 6px;
+        }
+      }
+
+      /* ---------- Cena 05: linhas por tipo de vítima ---------- */
+      .linhas {
+        --revelado: 0;
+        --margem-rotulos: 10rem;
+      }
+
+      .linhas__area {
+        position: relative;
+        height: clamp(170px, 34svh, 300px);
+        margin-right: var(--margem-rotulos);
+        border-bottom: 1px solid var(--rule-strong);
+      }
+
+      .linhas__marca {
+        position: absolute;
+        top: var(--y);
+        left: 0;
+        right: 0;
+        border-top: 1px solid var(--rule);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        line-height: 1;
+        color: var(--ink-muted);
+      }
+
+      .linhas__marca span {
+        position: absolute;
+        top: 3px;
+        left: 0;
+      }
+
+      .linhas__svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        clip-path: inset(0 calc((1 - var(--revelado)) * 100%) 0 0);
+      }
+
+      .linhas__serie {
+        fill: none;
+        stroke-width: 2px;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+      }
+
+      .linhas__serie--moto {
+        stroke: var(--accent);
+        stroke-width: 3px;
+      }
+
+      .linhas__serie--pedestre {
+        stroke: var(--signal);
+      }
+
+      .linhas__serie--outros {
+        stroke: var(--ink-muted);
+        stroke-width: 1.5px;
+      }
+
+      .linhas__serie--tracejada {
+        stroke-dasharray: 4 3;
+      }
+
+      .linhas__ponto {
+        position: absolute;
+        top: var(--y);
+        left: var(--x);
+        width: 7px;
+        height: 7px;
+        translate: -50% -50%;
+        background: var(--bg);
+        border: 2px solid currentColor;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .linhas__ponto.is-on {
+        opacity: 1;
+      }
+
+      .linhas__ponto--moto,
+      .linhas__chave--moto {
+        color: var(--accent);
+      }
+
+      .linhas__ponto--pedestre,
+      .linhas__chave--pedestre {
+        color: var(--signal);
+      }
+
+      .linhas__chave--outros {
+        color: var(--ink-muted);
+      }
+
+      .linhas__rotulo {
+        position: absolute;
+        top: var(--y);
+        left: calc(100% + 10px);
+        translate: 0 -50%;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        line-height: 1.2;
+        color: var(--ink);
+        white-space: nowrap;
+        opacity: 0;
+        transition: opacity 0.28s ease;
+      }
+
+      .linhas__rotulo.is-on {
+        opacity: 1;
+      }
+
+      .linhas__rotulo b {
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .linhas__chave {
+        flex: none;
+        width: 14px;
+        border-top: 2px solid currentColor;
+      }
+
+      .linhas__chave--tracejada {
+        border-top-style: dashed;
+      }
+
+      /* Onde a linha da moto cruza a dos pedestres */
+      .linhas__virada {
+        position: absolute;
+        top: var(--y);
+        left: var(--x);
+        width: 14px;
+        height: 14px;
+        translate: -50% -50%;
+        border: 1.5px solid var(--ink);
+        opacity: 0;
+        transition: opacity 0.28s ease;
+      }
+
+      .linhas__virada span {
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 50%;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .linhas__virada.is-on {
+        opacity: 1;
+      }
+
+      .linhas__anos {
+        position: relative;
+        height: 14px;
+        margin-right: var(--margem-rotulos);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--ink-muted);
+      }
+
+      .linhas__anos span {
+        position: absolute;
+        left: var(--x);
+        translate: -50% 0;
+      }
+
+      @container stage (max-width: 480px) {
+        .linhas {
+          --margem-rotulos: 9rem;
+        }
+        .linhas__rotulo {
+          left: calc(100% + 8px);
+          gap: 5px;
+          font-size: 10px;
+        }
+        .linhas__chave {
+          width: 10px;
+        }
+      }
+
+      /* ---------- Cena 06: perfil (sexo e idade) ---------- */
+      .perfil {
+        --grafico-colunas: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      }
+
+      .perfil-sexo {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 16px;
+      }
+
+      .waffle {
+        display: grid;
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+        gap: 2px;
+        width: clamp(120px, min(26svh, 50cqi), 220px);
+        aspect-ratio: 1;
+      }
+
+      .scale-dot--mulher {
+        background: var(--signal);
+      }
+
+      .perfil-sexo .grafico__legenda {
+        flex-direction: column;
+      }
+
+      /* ============================================================
+         CENA 08: A FAIXA EXCLUSIVA DA ANTÔNIO DE GÓES
+         A via vista de cima (6 faixas: 1 azul do ônibus, 5 dos carros) e, no segundo
+         passo, quantas pessoas cada lado leva, em blocos do mesmo tamanho.
+      ============================================================ */
+      .faixas {
+        gap: 12px;
+      }
+
+      /* nesta cena o destaque é do coletivo: azul, não o vermelho da moto */
+      #cena-faixas .grafico-passo strong {
+        color: var(--bus);
+      }
+
+      .faixas__via {
+        display: grid;
+        border-block: 2px solid var(--rule-strong);
+      }
+
+      .faixas__faixa {
+        position: relative;
+        height: clamp(20px, 4.2svh, 34px);
+        overflow: hidden;
+        container-type: inline-size;
+        background: var(--bg-road);
+      }
+
+      /* faixa tracejada entre as faixas dos carros; linha contínua azul na exclusiva */
+      .faixas__faixa + .faixas__faixa {
+        border-top: 1px dashed var(--rule-strong);
+      }
+
+      .faixas__faixa--onibus {
+        background: rgba(91, 141, 239, 0.14);
+        border-bottom: 2px solid var(--bus);
+      }
+
+      .faixas__faixa--onibus + .faixas__faixa {
+        border-top: 0;
+      }
+
+      .faixas__rotulo {
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        z-index: 1;
+        translate: 0 -50%;
+        padding: 1px 4px;
+        font-family: var(--font-mono);
+        font-size: 9.5px;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        background: var(--bg);
+      }
+
+      .faixas__faixa--onibus .faixas__rotulo {
+        color: var(--bus);
+        font-weight: 600;
+      }
+
+      /* veículos: --x é a posição final em % da faixa (cqw); --chegada (0 → 1) traz os carros
+         de fora da faixa até a fila, e --onibus-x leva o ônibus de uma ponta à outra */
+      .faixas__veiculo {
+        position: absolute;
+        top: 22%;
+        bottom: 22%;
+        left: 0;
+        width: 7%;
+        background: var(--car);
+        border: 1px solid var(--car-stroke);
+        transform: translateX(
+          calc((var(--x) * var(--chegada, 1) - 10 * (1 - var(--chegada, 1))) * 1cqw)
+        );
+      }
+
+      .faixas__veiculo--onibus {
+        top: 14%;
+        bottom: 14%;
+        width: 24%;
+        background: var(--bus);
+        border: 0;
+        transform: translateX(calc(var(--onibus-x, -26) * 1cqw));
+      }
+
+      .faixas__comparacao {
+        display: grid;
+        gap: 6px;
+        opacity: 0;
+        transition: opacity 0.28s ease;
+      }
+
+      .faixas.is-pessoas .faixas__comparacao {
+        opacity: 1;
+      }
+
+      .faixas__linha {
+        display: grid;
+        grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+        gap: 10px;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        line-height: 1.25;
+        color: var(--ink-muted);
+      }
+
+      .faixas__linha--onibus {
+        color: var(--ink);
+      }
+
+      /* blocos de tamanho fixo: o lado do ônibus fica 5 vezes mais comprido, em qualquer tela */
+      .faixas__blocos {
+        display: grid;
+        grid-template-columns: repeat(var(--blocos-max), minmax(0, 38px));
+        gap: 5px;
+      }
+
+      .faixas__blocos i {
+        aspect-ratio: 1;
+        background: var(--ink-muted);
+        opacity: 0;
+        transform: scale(0.6);
+        transition:
+          opacity 0.22s ease,
+          transform 0.22s ease;
+      }
+
+      .faixas__linha--onibus .faixas__blocos i {
+        background: var(--bus);
+      }
+
+      .faixas__blocos i.is-on {
+        opacity: 1;
+        transform: none;
+      }
+
+      .faixas__chave {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--ink-muted);
+      }
+
+      @container stage (max-width: 480px) {
+        .faixas__linha {
+          grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr);
+        }
+      }
+
+      /* tela larga: a via à esquerda e a comparação à direita, para caber na altura */
+      @container stage (min-width: 680px) {
+        .faixas {
+          grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+          gap: 10px 32px;
+          align-items: center;
+        }
+        .faixas .grafico__titulo {
+          grid-column: 1 / -1;
+        }
+      }
+
+      html[data-motion='reduced'] .faixas__comparacao,
+      html[data-motion='reduced'] .faixas__blocos i {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      /* ---------- "Ver dados": tabela por cima do palco ---------- */
+      .tabela-dados__botao {
+        position: relative;
+        z-index: 7;
+        list-style: none;
+        padding: 4px 0;
+        border-bottom: 2px solid transparent;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--ink-muted);
+        cursor: pointer;
+      }
+
+      .tabela-dados__botao::-webkit-details-marker {
+        display: none;
+      }
+
+      .tabela-dados[open] > .tabela-dados__botao {
+        padding-inline: 6px;
+        background: var(--bg);
+        color: var(--ink);
+        border-bottom-color: var(--accent);
+        font-weight: 600;
+      }
+
+      .tabela-dados__fechar,
+      .tabela-dados[open] .tabela-dados__abrir {
+        display: none;
+      }
+
+      .tabela-dados[open] .tabela-dados__fechar {
+        display: inline;
+      }
+
+      .tabela-dados__painel {
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 14px 0 44px;
+        background: var(--bg);
+        border-top: 2px solid var(--rule-strong);
+      }
+
+      .tabela-dados table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .tabela-dados table + table {
+        margin-top: 22px;
+      }
+
+      .tabela-dados caption {
+        padding-bottom: 6px;
+        font-weight: 600;
+        text-align: left;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+      }
+
+      .tabela-dados th,
+      .tabela-dados td {
+        padding: 6px 8px;
+        text-align: right;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .tabela-dados thead th {
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        border-bottom-color: var(--rule-strong);
+      }
+
+      .tabela-dados tbody th {
+        font-weight: 400;
+        color: var(--ink);
+      }
+
+      .tabela-dados th:first-child {
+        padding-left: 0;
+        text-align: left;
+      }
     </style>
   </head>
   <body>
@@ -2698,7 +3469,213 @@
         </div>
       </section>
 
-      <!-- ==================== CENA 4: MOTO × ÔNIBUS (72 : 1 NO SCROLL) ==================== -->
+      <!-- ==================== CENA 4: ANO A ANO (FERIDOS × MORTES) ==================== -->
+      <section
+        class="scena"
+        id="cena-serie"
+        data-cap="Dados · Ano a ano"
+        style="--h: 260svh"
+        aria-labelledby="serie-titulo"
+      >
+        <div class="pin">
+          <div class="pin-top">
+            <span><b>04</b> Ano a ano</span>
+            <span>SAMU + COMPAT/SDS (2022–2025)</span>
+          </div>
+
+          <div class="pin-center">
+            <div class="grafico-stage">
+              <h2 class="beat-title" id="serie-titulo">Menos feridos, mais mortes</h2>
+
+              <div class="serie-paineis">
+                <figure class="grafico" id="serieFeridos">
+                  <figcaption class="grafico__titulo">
+                    <span>Motociclistas feridos · SAMU</span>
+                    <span class="grafico__variacao"></span>
+                  </figcaption>
+                  <div class="barras" role="img"></div>
+                  <div class="barras__anos" aria-hidden="true"></div>
+                </figure>
+                <figure class="grafico" id="serieMortos">
+                  <figcaption class="grafico__titulo">
+                    <span>Motociclistas mortos · COMPAT/SDS</span>
+                    <span class="grafico__variacao"></span>
+                  </figcaption>
+                  <div class="barras" role="img"></div>
+                  <div class="barras__anos" aria-hidden="true"></div>
+                </figure>
+              </div>
+
+              <div class="grafico-passos">
+                <p class="grafico-passo is-on">
+                  Entre 2022 e 2024, os motociclistas feridos atendidos pelo SAMU subiram
+                  <strong>64%</strong>, de 2.985 para 4.887. As mortes saltaram de 39 para 68 já em
+                  2023.
+                </p>
+                <p class="grafico-passo">
+                  Em 2025, os feridos caíram 13,4%. As mortes, não:
+                  <strong>subiram 10,8% e chegaram a 72</strong>, o maior número da série.
+                </p>
+              </div>
+
+              <div class="grafico-rodape">
+                <p class="grafico-nota">
+                  Feridos e mortes vêm de bases diferentes (SAMU e COMPAT/SDS). Por isso ficam em
+                  gráficos separados, cada um com a sua escala. Dados de 2025 são preliminares.
+                </p>
+                <details class="tabela-dados">
+                  <summary class="tabela-dados__botao">
+                    <span class="tabela-dados__abrir">Ver dados</span>
+                    <span class="tabela-dados__fechar">Fechar dados</span>
+                  </summary>
+                  <div class="tabela-dados__painel"></div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <div class="pin-foot">
+            <span>Fontes: SAMU (FF p. 12) · COMPAT/SDS (FF p. 5) · 2025 preliminar</span>
+            <span id="serieStatus">2022 → 2024</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CENA 5: QUEM MORRE (MORTES POR TIPO DE VÍTIMA) ==================== -->
+      <section
+        class="scena"
+        id="cena-vitimas"
+        data-cap="Dados · Quem morre"
+        style="--h: 300svh"
+        aria-labelledby="vitimas-titulo"
+      >
+        <div class="pin">
+          <div class="pin-top">
+            <span><b>05</b> Quem morre no trânsito</span>
+            <span>COMPAT/SDS (2022–2025)</span>
+          </div>
+
+          <div class="pin-center">
+            <div class="grafico-stage">
+              <h2 class="beat-title" id="vitimas-titulo">A moto passou à frente</h2>
+
+              <figure class="grafico linhas">
+                <figcaption class="grafico__titulo">
+                  <span>Mortes no trânsito do Recife, por tipo de vítima</span>
+                </figcaption>
+                <div class="linhas__area" role="img"></div>
+                <div class="linhas__anos" aria-hidden="true"></div>
+              </figure>
+
+              <div class="grafico-passos">
+                <p class="grafico-passo is-on">
+                  Em 2022, o trânsito do Recife matou mais pedestres (44) do que motociclistas (39).
+                </p>
+                <p class="grafico-passo">
+                  Em 2023, a ordem se inverteu: <strong>68 motociclistas mortos</strong> contra 57
+                  pedestres. Desde então, a moto lidera.
+                </p>
+                <p class="grafico-passo">
+                  Em 2025, foram 72 motociclistas mortos contra 43 pedestres. As mortes de pedestres
+                  voltaram ao nível de 2022; as de motociclistas
+                  <strong>quase dobraram (+85%)</strong>.
+                </p>
+              </div>
+
+              <div class="grafico-rodape">
+                <p class="grafico-nota">
+                  Ciclistas e ocupantes de carro aparecem em cinza, como contexto. Dados de 2025 são
+                  preliminares.
+                </p>
+                <details class="tabela-dados">
+                  <summary class="tabela-dados__botao">
+                    <span class="tabela-dados__abrir">Ver dados</span>
+                    <span class="tabela-dados__fechar">Fechar dados</span>
+                  </summary>
+                  <div class="tabela-dados__painel"></div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <div class="pin-foot">
+            <span>Fonte: COMPAT/SDS (FF p. 5) · 2025 preliminar</span>
+            <span id="vitimasStatus">2022</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CENA 6: PERFIL DAS VÍTIMAS (SEXO E IDADE) ==================== -->
+      <section
+        class="scena"
+        id="cena-perfil"
+        data-cap="Dados · Perfil"
+        style="--h: 260svh"
+        aria-labelledby="perfil-titulo"
+      >
+        <div class="pin">
+          <div class="pin-top">
+            <span><b>06</b> Quem são as vítimas</span>
+            <span>COMPAT/SDS (2025 prelim.)</span>
+          </div>
+
+          <div class="pin-center">
+            <div class="grafico-stage">
+              <h2 class="beat-title" id="perfil-titulo">Oito em cada dez são homens</h2>
+
+              <div class="grafico-alterna perfil">
+                <figure class="grafico">
+                  <figcaption class="grafico__titulo">
+                    <span>Mortes por sexo · 2025</span>
+                  </figcaption>
+                  <div class="perfil-sexo">
+                    <div class="waffle" role="img"></div>
+                    <div class="grafico__legenda"></div>
+                  </div>
+                </figure>
+                <figure class="grafico">
+                  <figcaption class="grafico__titulo">
+                    <span>Mortes por faixa etária · 2025</span>
+                  </figcaption>
+                  <div class="barras-h" role="img"></div>
+                </figure>
+              </div>
+
+              <div class="grafico-passos">
+                <p class="grafico-passo is-on">
+                  Em 2025, <strong>117 das 139 vítimas fatais</strong> do trânsito do Recife eram
+                  homens: 84%. Nos outros anos da série, a fatia ficou entre 80% e 88%.
+                </p>
+                <p class="grafico-passo">
+                  A faixa de <strong>20 a 29 anos</strong> é a que mais perde vidas, todos os anos.
+                  Em 2025, foram 32 mortes, 24% das 134 vítimas com idade informada.
+                </p>
+              </div>
+
+              <div class="grafico-rodape">
+                <p class="grafico-nota">
+                  Inclui todas as vítimas fatais do trânsito, não só motociclistas. Sexo informado
+                  em 139 casos; idade, em 134. Dados de 2025 são preliminares.
+                </p>
+                <details class="tabela-dados">
+                  <summary class="tabela-dados__botao">
+                    <span class="tabela-dados__abrir">Ver dados</span>
+                    <span class="tabela-dados__fechar">Fechar dados</span>
+                  </summary>
+                  <div class="tabela-dados__painel"></div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <div class="pin-foot">
+            <span>Fonte: COMPAT/SDS (FF p. 6–7) · 2025 preliminar</span>
+            <span id="perfilStatus">Sexo</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CENA 7: MOTO × ÔNIBUS (72 : 1 NO SCROLL) ==================== -->
       <section
         class="scena"
         id="cena-escala"
@@ -2708,7 +3685,7 @@
       >
         <div class="pin">
           <div class="pin-top">
-            <span><b>04</b> Moto × Ônibus nos hospitais e no IML</span>
+            <span><b>07</b> Moto × Ônibus nos hospitais e no IML</span>
             <span>Mesmas bases oficiais</span>
           </div>
 
@@ -2775,7 +3752,70 @@
         </div>
       </section>
 
-      <!-- ==================== CENA 5: A ALTERNATIVA DO TRANSPORTE PÚBLICO ==================== -->
+      <!-- ==================== CENA 8: A FAIXA EXCLUSIVA DA ANTÔNIO DE GÓES ==================== -->
+      <section
+        class="scena"
+        id="cena-faixas"
+        data-cap="Dados · Faixa exclusiva"
+        style="--h: 240svh"
+        aria-labelledby="faixas-titulo"
+      >
+        <div class="pin">
+          <div class="pin-top">
+            <span><b>08</b> Uma faixa para o coletivo</span>
+            <span>Av. Antônio de Góes, Pina</span>
+          </div>
+
+          <div class="pin-center">
+            <div class="grafico-stage">
+              <h2 class="beat-title" id="faixas-titulo">
+                Uma faixa leva mais gente que as outras cinco
+              </h2>
+
+              <figure class="grafico faixas">
+                <figcaption class="grafico__titulo">
+                  <span>Av. Antônio de Góes · 6 faixas</span>
+                </figcaption>
+                <div class="faixas__via" role="img"></div>
+                <div class="faixas__comparacao" role="img"></div>
+              </figure>
+
+              <div class="grafico-passos">
+                <p class="grafico-passo is-on">
+                  Na Avenida Antônio de Góes, no Pina, são seis faixas. Só
+                  <strong>uma é exclusiva do transporte público</strong>: um sexto da via.
+                </p>
+                <p class="grafico-passo">
+                  Essa faixa transporta <strong>cinco vezes mais pessoas</strong> do que as cinco
+                  outras faixas.
+                </p>
+              </div>
+
+              <div class="grafico-rodape">
+                <p class="grafico-nota">
+                  Proporção citada em entrevista por Gustavo Sales, mestre em gestão de
+                  infraestruturas e transportes (UFPE). Não há contagem de passageiros por faixa
+                  nesta reportagem.
+                </p>
+                <details class="tabela-dados">
+                  <summary class="tabela-dados__botao">
+                    <span class="tabela-dados__abrir">Ver dados</span>
+                    <span class="tabela-dados__fechar">Fechar dados</span>
+                  </summary>
+                  <div class="tabela-dados__painel"></div>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <div class="pin-foot">
+            <span>Fonte: Gustavo Sales, em entrevista à reportagem</span>
+            <span id="faixasStatus">A via</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CENA 9: A ALTERNATIVA DO TRANSPORTE PÚBLICO ==================== -->
       <section
         class="scena"
         id="cena-onibus"
@@ -2785,7 +3825,7 @@
       >
         <div class="pin">
           <div class="pin-top">
-            <span><b>05</b> A alternativa coletiva</span>
+            <span><b>09</b> A alternativa coletiva</span>
             <span>Grande Recife: 750 mil → 1,3 milhão/dia</span>
           </div>
 
@@ -3000,6 +4040,60 @@
           },
         };
 
+        // ============================================================
+        // DADOS DAS CENAS 04 A 06 E 08 (2025 é preliminar em todas as bases)
+        // ============================================================
+        const ANOS = [2022, 2023, 2024, 2025];
+
+        // Cena 04: motociclistas feridos (SAMU, FF p. 12) e mortos (COMPAT/SDS, FF p. 5)
+        const SERIE_ANUAL = {
+          feridos: [2985, 3933, 4887, 4232],
+          mortos: [39, 68, 65, 72],
+        };
+
+        // Cena 05: mortes por tipo de vítima (COMPAT/SDS, FF p. 5). "destaque" escolhe a cor:
+        // moto = --accent, pedestre = --signal, outros = --ink-muted (contexto)
+        const MORTES_POR_VITIMA = [
+          { nome: 'Motociclistas', destaque: 'moto', valores: [39, 68, 65, 72] },
+          { nome: 'Pedestres', destaque: 'pedestre', valores: [44, 57, 57, 43] },
+          { nome: 'Ciclistas', destaque: 'outros', valores: [7, 10, 11, 12] },
+          {
+            nome: 'Ocupantes de carro',
+            destaque: 'outros',
+            valores: [13, 6, 12, 3],
+            tracejada: true,
+          },
+        ];
+
+        // Cena 06: todas as vítimas fatais do trânsito (não só motociclistas), por sexo e por
+        // faixa etária (COMPAT/SDS, FF p. 6–7)
+        const PERFIL_POR_ANO = {
+          sexo: [
+            { nome: 'Homens', mortes: [92, 115, 118, 117] },
+            { nome: 'Mulheres', mortes: [13, 29, 29, 22] },
+          ],
+          faixasEtarias: [
+            { faixa: '10–19', mortes: [6, 6, 1, 5] },
+            { faixa: '20–29', mortes: [24, 38, 45, 32] },
+            { faixa: '30–39', mortes: [22, 29, 25, 23] },
+            { faixa: '40–49', mortes: [15, 23, 16, 25] },
+            { faixa: '50–59', mortes: [16, 17, 22, 14] },
+            { faixa: '60–69', mortes: [11, 14, 12, 21] },
+            { faixa: '70–79', mortes: [8, 8, 12, 12] },
+            { faixa: '80–89', mortes: [2, 4, 4, 1] },
+            { faixa: '90–99', mortes: [1, 1, 1, 1] },
+          ],
+        };
+
+        // Cena 08: Av. Antônio de Góes (Pina), segundo Gustavo Sales em entrevista: de 6 faixas,
+        // 1 é exclusiva do transporte público e leva 5 vezes mais pessoas que as outras 5
+        const FAIXA_EXCLUSIVA = {
+          via: 'Av. Antônio de Góes',
+          faixas: 6,
+          exclusivas: 1,
+          vezesMaisPessoas: 5,
+        };
+
         const root = document.documentElement;
         const $ = (id) => document.getElementById(id);
         const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -3017,7 +4111,7 @@
           root.setAttribute('data-motion', 'reduced');
         }
 
-        // Scale matrix (Scene 4)
+        // Scale matrix (Scene 7)
         let activeRecorte = RECORTES.samu;
         let scaleDots = [];
         const recorteBtns = document.querySelectorAll('[data-recorte]');
@@ -3053,6 +4147,464 @@
         recorteBtns.forEach((b) =>
           b.addEventListener('click', () => buildScaleMatrix(b.dataset.recorte)),
         );
+
+        // ============================================================
+        // CENAS 04 A 06 E 08: GRÁFICOS GUIADOS PELA ROLAGEM
+        // Cada cena monta o próprio gráfico a partir dos dados acima (montar), desenha o
+        // quadro do progresso p, de 0 a 1 (renderizar), e tem um estado final para quem
+        // prefere movimento reduzido (estadoFinal).
+        // ============================================================
+        const ALTURA_MAXIMA_BARRA = 0.82; // deixa folga acima da maior barra para o rótulo
+        const ESCALA_MORTES_POR_VITIMA = 80;
+        const MARCAS_MORTES_POR_VITIMA = [20, 40, 60, 80];
+
+        const suavizar = (t) => 1 - Math.pow(1 - t, 3);
+        const fmtDecimal = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+
+        function fmtVariacao(de, para) {
+          const pct = ((para - de) / de) * 100;
+          return `${pct < 0 ? '−' : '+'}${fmtDecimal(Math.abs(pct))}%`;
+        }
+
+        // Quantos inícios de passo o progresso já passou (0 = primeiro passo)
+        function indicePasso(p, iniciosDosPassos) {
+          return iniciosDosPassos.filter((inicio) => p >= inicio).length;
+        }
+
+        // Interpola entre quadros-chave [progresso, valor] com a mesma suavização das outras cenas
+        function interpolar(p, quadros) {
+          const fim = quadros.findIndex(([progresso]) => p <= progresso);
+          if (fim === -1) return quadros[quadros.length - 1][1];
+          if (fim === 0) return quadros[0][1];
+          const [p0, v0] = quadros[fim - 1];
+          const [p1, v1] = quadros[fim];
+          return v0 + (v1 - v0) * suavizar(mapRange(p, p0, p1));
+        }
+
+        // Ponto (índice fracionário e valor) onde a série "a" passa a série "b" pela primeira vez
+        function cruzamento(a, b) {
+          for (let i = 0; i < a.length - 1; i++) {
+            const antes = a[i] - b[i];
+            const depois = a[i + 1] - b[i + 1];
+            if (antes < 0 && depois >= 0) {
+              const t = antes / (antes - depois);
+              return { indice: i + t, valor: a[i] + (a[i + 1] - a[i]) * t };
+            }
+          }
+          return null;
+        }
+
+        function ligarPasso(legendas, passo) {
+          legendas.forEach((legenda, i) => legenda.classList.toggle('is-on', i === passo));
+        }
+
+        function tabelaHTML({ titulo, cabecalho, linhas }) {
+          const linhaHTML = ([rotulo, ...valores]) =>
+            `<tr><th scope="row">${rotulo}</th>${valores.map((v) => `<td>${v}</td>`).join('')}</tr>`;
+          return `<table>
+            <caption>${titulo}</caption>
+            <thead><tr>${cabecalho.map((coluna) => `<th scope="col">${coluna}</th>`).join('')}</tr></thead>
+            <tbody>${linhas.map(linhaHTML).join('')}</tbody>
+          </table>`;
+        }
+
+        function montarTabelas(cenaEl, tabelas) {
+          cenaEl.querySelector('.tabela-dados__painel').innerHTML = tabelas
+            .map(tabelaHTML)
+            .join('');
+        }
+
+        function barrasVerticaisHTML(valores) {
+          const escala = Math.max(...valores) / ALTURA_MAXIMA_BARRA;
+          const ultimo = valores.length - 1;
+          return valores
+            .map(
+              (valor, i) => `
+              <div class="barras__coluna${i === ultimo ? ' is-destaque' : ''}">
+                <div class="barras__haste" style="--altura: ${(valor / escala).toFixed(4)}">
+                  <span class="barras__barra"></span>
+                  <span class="barras__valor">${fmt(valor)}</span>
+                </div>
+              </div>`,
+            )
+            .join('');
+        }
+
+        // --- CENA 4: ANO A ANO ---
+        const cenaSerie = {
+          el: $('cena-serie'),
+          ultimoProgresso: -1,
+          status: ['2022 → 2024', 'Virada de 2025'],
+
+          montar() {
+            const paineis = [
+              {
+                el: $('serieFeridos'),
+                valores: SERIE_ANUAL.feridos,
+                descricao: 'Motociclistas feridos atendidos pelo SAMU',
+              },
+              {
+                el: $('serieMortos'),
+                valores: SERIE_ANUAL.mortos,
+                descricao: 'Motociclistas mortos, segundo o COMPAT/SDS',
+              },
+            ];
+            this.paineis = paineis.map(({ el, valores, descricao }) => {
+              const barras = el.querySelector('.barras');
+              barras.innerHTML = barrasVerticaisHTML(valores);
+              barras.setAttribute(
+                'aria-label',
+                `${descricao}: ${ANOS.map((ano, i) => `${ano}, ${fmt(valores[i])}`).join('; ')}.`,
+              );
+              el.querySelector('.barras__anos').innerHTML = ANOS.map(
+                (ano) => `<span>${ano}</span>`,
+              ).join('');
+              el.querySelector('.grafico__variacao').textContent =
+                `2025: ${fmtVariacao(valores[valores.length - 2], valores[valores.length - 1])}`;
+              return { el, barras };
+            });
+            this.legendas = this.el.querySelectorAll('.grafico-passo');
+            this.statusEl = $('serieStatus');
+
+            montarTabelas(this.el, [
+              {
+                titulo: 'Motociclistas feridos e mortos no Recife',
+                cabecalho: ['Ano', 'Feridos (SAMU)', 'Mortos (COMPAT/SDS)'],
+                linhas: ANOS.map((ano, i) => [
+                  ano,
+                  fmt(SERIE_ANUAL.feridos[i]),
+                  fmt(SERIE_ANUAL.mortos[i]),
+                ]),
+              },
+            ]);
+          },
+
+          renderizar(p) {
+            const [feridos, mortos] = this.paineis;
+            const passo = indicePasso(p, [0.55]);
+            feridos.barras.style.setProperty(
+              '--crescimento',
+              suavizar(mapRange(p, 0.04, 0.36)).toFixed(3),
+            );
+            mortos.barras.style.setProperty(
+              '--crescimento',
+              suavizar(mapRange(p, 0.12, 0.44)).toFixed(3),
+            );
+            this.paineis.forEach(({ el }) => el.classList.toggle('is-destaque', passo === 1));
+            ligarPasso(this.legendas, passo);
+            this.statusEl.textContent = this.status[passo];
+          },
+
+          estadoFinal() {
+            this.renderizar(1);
+          },
+        };
+
+        // --- CENA 5: QUEM MORRE ---
+        const cenaVitimas = {
+          el: $('cena-vitimas'),
+          ultimoProgresso: -1,
+          status: ['2022', 'Virada em 2023', '2025'],
+          // A linha se revela da esquerda para a direita e para em cada ano citado na legenda
+          quadrosRevelacao: [
+            [0.02, 0],
+            [0.2, 0.13],
+            [0.3, 0.13],
+            [0.48, 0.4],
+            [0.62, 0.4],
+            [0.85, 1],
+          ],
+
+          montar() {
+            const xDoAno = (i) => 10 + (i * 80) / (ANOS.length - 1);
+            const yDoValor = (v) => 100 - (v / ESCALA_MORTES_POR_VITIMA) * 100;
+            const posicao = (x, y) => `--x: ${x.toFixed(2)}%; --y: ${y.toFixed(2)}%`;
+            const [moto, pedestre] = MORTES_POR_VITIMA;
+            const virada = cruzamento(moto.valores, pedestre.valores);
+            this.xVirada = xDoAno(virada.indice);
+
+            const marcas = MARCAS_MORTES_POR_VITIMA.map(
+              (valor) =>
+                `<div class="linhas__marca" style="--y: ${yDoValor(valor)}%"><span>${valor}</span></div>`,
+            ).join('');
+            // Desenha do contexto para o destaque: a moto fica por cima
+            const caminhos = [...MORTES_POR_VITIMA]
+              .reverse()
+              .map((serie) => {
+                const d = serie.valores
+                  .map(
+                    (v, i) => `${i ? 'L' : 'M'}${xDoAno(i).toFixed(2)},${yDoValor(v).toFixed(2)}`,
+                  )
+                  .join(' ');
+                const tracejada = serie.tracejada ? ' linhas__serie--tracejada' : '';
+                return `<path class="linhas__serie linhas__serie--${serie.destaque}${tracejada}" d="${d}" />`;
+              })
+              .join('');
+            const pontos = [moto, pedestre]
+              .flatMap((serie) =>
+                serie.valores.map(
+                  (v, i) =>
+                    `<span class="linhas__ponto linhas__ponto--${serie.destaque}" data-x="${xDoAno(i).toFixed(2)}" style="${posicao(xDoAno(i), yDoValor(v))}"></span>`,
+                ),
+              )
+              .join('');
+            const rotulos = MORTES_POR_VITIMA.map((serie) => {
+              const ultimo = serie.valores[serie.valores.length - 1];
+              const tracejada = serie.tracejada ? ' linhas__chave--tracejada' : '';
+              return `<span class="linhas__rotulo" style="--y: ${yDoValor(ultimo).toFixed(2)}%">
+                <i class="linhas__chave linhas__chave--${serie.destaque}${tracejada}"></i>
+                <span>${serie.nome}</span><b>${ultimo}</b>
+              </span>`;
+            }).join('');
+
+            const area = this.el.querySelector('.linhas__area');
+            area.innerHTML = `${marcas}
+              <svg class="linhas__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${caminhos}</svg>
+              ${pontos}
+              <span class="linhas__virada" style="${posicao(this.xVirada, yDoValor(virada.valor))}"><span>virada</span></span>
+              ${rotulos}`;
+            area.setAttribute(
+              'aria-label',
+              `Mortes no trânsito do Recife por tipo de vítima, de ${ANOS[0]} a ${ANOS[ANOS.length - 1]}. ${MORTES_POR_VITIMA.map(
+                (serie) => `${serie.nome}: ${serie.valores.join(', ')}`,
+              ).join('. ')}.`,
+            );
+            this.el.querySelector('.linhas__anos').innerHTML = ANOS.map(
+              (ano, i) => `<span style="--x: ${xDoAno(i).toFixed(2)}%">${ano}</span>`,
+            ).join('');
+
+            this.grafico = this.el.querySelector('.linhas');
+            this.pontos = area.querySelectorAll('.linhas__ponto');
+            this.rotulos = area.querySelectorAll('.linhas__rotulo');
+            this.virada = area.querySelector('.linhas__virada');
+            this.legendas = this.el.querySelectorAll('.grafico-passo');
+            this.statusEl = $('vitimasStatus');
+
+            montarTabelas(this.el, [
+              {
+                titulo: 'Mortes no trânsito do Recife por tipo de vítima',
+                cabecalho: ['Vítima', ...ANOS],
+                linhas: MORTES_POR_VITIMA.map((serie) => [serie.nome, ...serie.valores]),
+              },
+            ]);
+          },
+
+          renderizar(p) {
+            const revelado = interpolar(p, this.quadrosRevelacao);
+            const alcance = revelado * 100;
+            const passo = indicePasso(p, [0.3, 0.62]);
+            this.grafico.style.setProperty('--revelado', revelado.toFixed(4));
+            this.pontos.forEach((ponto) =>
+              ponto.classList.toggle('is-on', Number(ponto.dataset.x) <= alcance + 0.5),
+            );
+            this.virada.classList.toggle('is-on', alcance >= this.xVirada + 3);
+            this.rotulos.forEach((rotulo) => rotulo.classList.toggle('is-on', revelado > 0.97));
+            ligarPasso(this.legendas, passo);
+            this.statusEl.textContent = this.status[passo];
+          },
+
+          estadoFinal() {
+            this.renderizar(1);
+          },
+        };
+
+        // --- CENA 6: PERFIL DAS VÍTIMAS ---
+        const cenaPerfil = {
+          el: $('cena-perfil'),
+          ultimoProgresso: -1,
+          status: ['Sexo', 'Faixa etária'],
+
+          montar() {
+            const ultimoAno = ANOS.length - 1;
+            const [homens, mulheres] = PERFIL_POR_ANO.sexo.map((grupo) => grupo.mortes[ultimoAno]);
+            const pctHomens = Math.round((homens / (homens + mulheres)) * 100);
+
+            const waffle = this.el.querySelector('.waffle');
+            waffle.innerHTML = Array.from(
+              { length: 100 },
+              (_, i) =>
+                `<span class="scale-dot${i < pctHomens ? '' : ' scale-dot--mulher'}"></span>`,
+            ).join('');
+            waffle.setAttribute(
+              'aria-label',
+              `Em ${ANOS[ultimoAno]}, das ${homens + mulheres} vítimas fatais com sexo informado, ${homens} eram homens (${pctHomens}%) e ${mulheres}, mulheres (${100 - pctHomens}%). Cada quadrado vale 1%.`,
+            );
+            this.el.querySelector('.perfil-sexo .grafico__legenda').innerHTML = `
+              <span><i class="grafico__chave"></i>Homens: ${pctHomens}% (${homens})</span>
+              <span><i class="grafico__chave grafico__chave--sinal"></i>Mulheres: ${100 - pctHomens}% (${mulheres})</span>
+              <span>1 quadrado = 1%</span>`;
+
+            const faixas = PERFIL_POR_ANO.faixasEtarias.map(({ faixa, mortes }) => ({
+              faixa,
+              mortes: mortes[ultimoAno],
+            }));
+            const maior = Math.max(...faixas.map((f) => f.mortes));
+            this.idades = this.el.querySelector('.barras-h');
+            this.idades.innerHTML = faixas
+              .map(
+                ({ faixa, mortes }) => `
+                <div class="barras-h__item${mortes === maior ? ' is-destaque' : ''}">
+                  <span class="barras-h__rotulo">${faixa}</span>
+                  <span class="barras-h__trilho"><span class="barras-h__barra" style="--fracao: ${(mortes / maior).toFixed(4)}"></span></span>
+                  <span class="barras-h__valor">${mortes}</span>
+                </div>`,
+              )
+              .join('');
+            this.idades.setAttribute(
+              'aria-label',
+              `Mortes por faixa etária em ${ANOS[ultimoAno]}: ${faixas.map((f) => `${f.faixa} anos, ${f.mortes}`).join('; ')}.`,
+            );
+
+            this.quadrados = waffle.querySelectorAll('.scale-dot');
+            this.alterna = this.el.querySelector('.grafico-alterna');
+            this.legendas = this.el.querySelectorAll('.grafico-passo');
+            this.statusEl = $('perfilStatus');
+
+            montarTabelas(this.el, [
+              {
+                titulo: 'Vítimas fatais do trânsito por sexo',
+                cabecalho: ['Sexo', ...ANOS],
+                linhas: PERFIL_POR_ANO.sexo.map((grupo) => [grupo.nome, ...grupo.mortes]),
+              },
+              {
+                titulo: 'Vítimas fatais do trânsito por faixa etária',
+                cabecalho: ['Idade', ...ANOS],
+                linhas: PERFIL_POR_ANO.faixasEtarias.map((f) => [f.faixa, ...f.mortes]),
+              },
+            ]);
+          },
+
+          renderizar(p) {
+            const acesos = Math.round(mapRange(p, 0.04, 0.4) * this.quadrados.length);
+            const passo = indicePasso(p, [0.5]);
+            this.quadrados.forEach((quadrado, i) => quadrado.classList.toggle('is-on', i < acesos));
+            this.alterna.classList.toggle('is-segundo', passo === 1);
+            this.idades.style.setProperty(
+              '--crescimento',
+              suavizar(mapRange(p, 0.5, 0.78)).toFixed(3),
+            );
+            ligarPasso(this.legendas, passo);
+            this.statusEl.textContent = this.status[passo];
+          },
+
+          estadoFinal() {
+            this.renderizar(1);
+          },
+        };
+
+        // --- CENA 8: A FAIXA EXCLUSIVA DA ANTÔNIO DE GÓES ---
+        // Carros parados em fila nas faixas comuns (posições finais em % da faixa)
+        const CARROS_POR_FAIXA = [6, 22, 38, 54];
+        const cenaFaixas = {
+          el: $('cena-faixas'),
+          ultimoProgresso: -1,
+          status: ['A via', 'Pessoas'],
+
+          montar() {
+            const { via, faixas, exclusivas, vezesMaisPessoas } = FAIXA_EXCLUSIVA;
+            const comuns = faixas - exclusivas;
+            this.grafico = this.el.querySelector('.faixas');
+
+            const carros = (faixa) =>
+              CARROS_POR_FAIXA.map(
+                (x, i) =>
+                  // fila desencontrada entre as faixas, para não parecer uma grade
+                  `<span class="faixas__veiculo" style="--x: ${x + ((faixa * 7 + i * 3) % 9)}"></span>`,
+              ).join('');
+            const faixaComum = (faixa) =>
+              `<div class="faixas__faixa">${carros(faixa)}${faixa === 0 ? '<span class="faixas__rotulo">carros</span>' : ''}</div>`;
+            this.via = this.el.querySelector('.faixas__via');
+            this.via.innerHTML = `
+              <div class="faixas__faixa faixas__faixa--onibus">
+                <span class="faixas__veiculo faixas__veiculo--onibus"></span>
+                <span class="faixas__rotulo">Exclusiva · ônibus</span>
+              </div>
+              ${Array.from({ length: comuns }, (_, i) => faixaComum(i)).join('')}`;
+            this.via.setAttribute(
+              'aria-label',
+              `${via} vista de cima: ${faixas} faixas, ${exclusivas} exclusiva do transporte público e ${comuns} para os carros.`,
+            );
+
+            const blocos = (n) => Array.from({ length: n }, () => '<i></i>').join('');
+            const comparacao = this.el.querySelector('.faixas__comparacao');
+            comparacao.style.setProperty('--blocos-max', vezesMaisPessoas);
+            comparacao.innerHTML = `
+              <div class="faixas__linha">
+                <span>As outras ${comuns} faixas</span>
+                <span class="faixas__blocos">${blocos(1)}</span>
+              </div>
+              <div class="faixas__linha faixas__linha--onibus">
+                <span>A faixa exclusiva</span>
+                <span class="faixas__blocos">${blocos(vezesMaisPessoas)}</span>
+              </div>
+              <p class="faixas__chave">Cada bloco = a mesma quantidade de pessoas</p>`;
+            comparacao.setAttribute(
+              'aria-label',
+              `Pessoas transportadas: a faixa exclusiva leva ${vezesMaisPessoas} vezes mais que as outras ${comuns} faixas.`,
+            );
+
+            this.carros = this.via.querySelectorAll(
+              '.faixas__veiculo:not(.faixas__veiculo--onibus)',
+            );
+            this.onibus = this.via.querySelector('.faixas__veiculo--onibus');
+            this.blocosComuns = comparacao.querySelectorAll('.faixas__linha:first-child i');
+            this.blocosOnibus = comparacao.querySelectorAll('.faixas__linha--onibus i');
+            this.legendas = this.el.querySelectorAll('.grafico-passo');
+            this.statusEl = $('faixasStatus');
+
+            montarTabelas(this.el, [
+              {
+                titulo: `${via}: faixas e pessoas transportadas (proporção)`,
+                cabecalho: ['Faixas', 'Quantas', 'Pessoas'],
+                linhas: [
+                  ['Exclusiva do transporte público', exclusivas, `${vezesMaisPessoas}×`],
+                  ['Comuns (carros)', comuns, '1× (referência)'],
+                ],
+              },
+            ]);
+          },
+
+          renderizar(p) {
+            const passo = indicePasso(p, [0.5]);
+            // carros chegam e param em fila; o ônibus atravessa a via a rolagem inteira
+            this.via.style.setProperty('--chegada', suavizar(mapRange(p, 0.02, 0.3)).toFixed(3));
+            this.onibus.style.setProperty(
+              '--onibus-x',
+              (-26 + mapRange(p, 0.05, 0.95) * 126).toFixed(1),
+            );
+            this.grafico.classList.toggle('is-pessoas', passo === 1);
+            const acesos = Math.ceil(mapRange(p, 0.52, 0.8) * this.blocosOnibus.length);
+            this.blocosComuns.forEach((b) => b.classList.toggle('is-on', passo === 1));
+            this.blocosOnibus.forEach((b, i) => b.classList.toggle('is-on', i < acesos));
+            ligarPasso(this.legendas, passo);
+            this.statusEl.textContent = this.status[passo];
+          },
+
+          estadoFinal() {
+            this.renderizar(1);
+          },
+        };
+
+        const CENAS_GRAFICOS = [cenaSerie, cenaVitimas, cenaPerfil, cenaFaixas];
+
+        // Só redesenha a cena cujo progresso mudou desde o último quadro
+        function renderizarCenasGraficos() {
+          CENAS_GRAFICOS.forEach((cena) => {
+            const p = Math.round(sceneProgress(cena.el) * 10000) / 10000;
+            if (p === cena.ultimoProgresso) return;
+            cena.ultimoProgresso = p;
+            cena.renderizar(p);
+          });
+        }
+
+        // Esc fecha a tabela de dados aberta e devolve o foco ao botão
+        document.querySelectorAll('.tabela-dados').forEach((detalhes) => {
+          detalhes.addEventListener('keydown', (evento) => {
+            if (evento.key !== 'Escape' || !detalhes.open) return;
+            detalhes.open = false;
+            detalhes.querySelector('summary').focus();
+          });
+        });
 
         // ============================================================
         // KINETIC SCROLL CHOREOGRAPHY ENGINE (1:1 SCRUB PER SCENE)
@@ -3112,6 +4664,7 @@
           $('mantraNew').style.opacity = '1';
           $('mantraNew').style.transform = '';
           $('closingStrip').style.opacity = '1';
+          CENAS_GRAFICOS.forEach((cena) => cena.estadoFinal());
         }
 
         function renderFrame() {
@@ -3236,7 +4789,10 @@
                 ? 'Impacto · Chamado ao 192'
                 : 'Saldo em saúde pública (2022–2025)';
 
-          // --- CENA 4: ESCALA 72 : 1 ---
+          // --- CENAS 4 A 6 E 8: GRÁFICOS ---
+          renderizarCenasGraficos();
+
+          // --- CENA 7: ESCALA 72 : 1 ---
           const p4 = sceneProgress($('cena-escala'));
           const totalDots = scaleDots.length;
           const visibleDots = Math.round(mapRange(p4, 0.04, 0.78) * totalDots);
@@ -3246,7 +4802,7 @@
             `${revealedMoto} / ${activeRecorte.motoN} motociclistas vs ${visibleDots >= totalDots ? activeRecorte.busN : 0} ônibus`;
           $('cttuNote').style.opacity = (0.35 + mapRange(p4, 0.62, 0.92) * 0.65).toFixed(3);
 
-          // --- CENA 5: ÔNIBUS ENTRA E REORGANIZA A VIA ---
+          // --- CENA 9: ÔNIBUS ENTRA E REORGANIZA A VIA ---
           const p5 = sceneProgress($('cena-onibus'));
           // Bus enters from left (-360) and settles cleanly in center-right (260)
           const busEnter = mapRange(p5, 0, 0.55);
@@ -3295,6 +4851,7 @@
         window.addEventListener('resize', scheduleUpdate, { passive: true });
 
         applyTheme();
+        CENAS_GRAFICOS.forEach((cena) => cena.montar());
         buildScaleMatrix('samu');
         renderFrame();
       })();

@@ -204,11 +204,6 @@
         /* nomes do protótipo apontando para os tokens da Parte 2 */
         --sirene: #df3b2c;
         --azul: #5b8def;
-        --ambar: #e5a42b;
-        --osso: #efece6;
-        --tinta: #0e1114;
-        --display: 'Barlow Condensed', Impact, sans-serif;
-        --corpo: 'DM Sans', system-ui, sans-serif;
       }
 
       body {
@@ -285,23 +280,6 @@
         );
       }
 
-      .wire {
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-      }
-
-      .wire svg {
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-
-      /* fundo provisório do ônibus (gerado pelo JS) puxado para a noite */
-      .wire-bus {
-        filter: brightness(0.42) saturate(0.6) contrast(1.08);
-      }
-
       .camada {
         position: absolute;
         inset: 0;
@@ -336,105 +314,7 @@
         pointer-events: none;
       }
 
-      /* ---------- Fundo provisório da moto (noite, luz de sódio) ---------- */
-      .wire-moto {
-        background: linear-gradient(
-          #07090c 0,
-          #10151c 26%,
-          #1d2430 38%,
-          #3a2e1c 45.5%,
-          #121519 45.6%
-        );
-      }
-
-      .wire-moto::after {
-        content: 'moto.jpg · fundo provisório';
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 1.2%;
-        text-align: center;
-        font: 500 10px/1 var(--font-mono);
-        color: var(--ink-muted);
-        opacity: 0.7;
-      }
-
-      .wire-moto > * {
-        position: absolute;
-      }
-
-      .espelho {
-        width: 20%;
-        aspect-ratio: 1.5;
-        top: 35%;
-        border-radius: 50%;
-        border: 4px solid #07090c;
-        background: linear-gradient(#2a3442 50%, #171b21 51%);
-      }
-
-      .espelho.e {
-        left: 6%;
-        rotate: -12deg;
-      }
-
-      .espelho.d {
-        right: 6%;
-        rotate: 12deg;
-      }
-
-      .guidao {
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 34%;
-        background: #07090c;
-        clip-path: polygon(0 38%, 14% 14%, 32% 0, 68% 0, 86% 14%, 100% 38%, 100% 100%, 0 100%);
-      }
-
-      .tanque {
-        left: 14%;
-        right: 14%;
-        bottom: -6%;
-        height: 12%;
-        border-radius: 50% 50% 0 0;
-        background: linear-gradient(#8f2a22, #2a0c0a);
-      }
-
-      .ref {
-        top: 77%;
-        width: 22%;
-        aspect-ratio: 1;
-        translate: -50% -50%;
-        border-radius: 50%;
-        background: radial-gradient(circle, #0b0d10 0 64%, #3a414c 65% 70%, #07090c 71% 100%);
-      }
-
-      .ref.e {
-        left: 27%;
-      }
-
-      .ref.d {
-        left: 73%;
-      }
-
-      .vel {
-        left: 50%;
-        top: 77%;
-        translate: -50% -50%;
-        width: 19%;
-        aspect-ratio: 1.05;
-        background: #0b0d10;
-        border: 1px solid var(--rule-strong);
-        color: var(--ambar);
-        font: 800 34px/1 var(--display);
-        font-variant-numeric: tabular-nums;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
       /* moto depois do acidente */
-      .pos .wire-moto,
       .pos > img {
         filter: saturate(0.6) brightness(0.72);
       }
@@ -922,28 +802,6 @@
       .hq::after,
       .fio {
         display: none;
-      }
-
-      /* fundo ilustrado da moto (SVG do index 6) só aparece se a foto faltar */
-      .wire-moto > svg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-      }
-
-      .wire-moto > .el {
-        z-index: 6;
-      }
-
-      .tem-foto .wire-moto > .el {
-        display: none;
-      }
-
-      .ref {
-        left: var(--x);
-        top: var(--y);
-        width: var(--w);
       }
 
       /* ---------- texto digitado ao rolar ---------- */
@@ -1581,17 +1439,6 @@
         </div>
         <div class="h-stage">
           <div class="caixa moto" id="caixa-moto">
-            <div class="wire wire-moto">
-              <div class="el haste e"></div>
-              <div class="el haste d"></div>
-              <div class="el espelho e"></div>
-              <div class="el espelho d"></div>
-              <div class="el guidao"></div>
-              <div class="el tanque"></div>
-              <div class="el ref" data-id="wE"></div>
-              <div class="el ref" data-id="wD"></div>
-              <div class="el vel">86</div>
-            </div>
             <img
               data-foto="moto"
               id="img-moto"
@@ -1650,17 +1497,6 @@
         </div>
         <div class="h-stage">
           <div class="caixa moto pos" id="caixa-moto2">
-            <div class="wire wire-moto">
-              <div class="el haste e"></div>
-              <div class="el haste d"></div>
-              <div class="el espelho e"></div>
-              <div class="el espelho d"></div>
-              <div class="el guidao"></div>
-              <div class="el tanque"></div>
-              <div class="el ref" data-id="wE"></div>
-              <div class="el ref" data-id="wD"></div>
-              <div class="el vel">0</div>
-            </div>
             <img data-foto="moto" id="img-moto-2" alt="Visão da moto, parada" />
             <div class="luz-sirene"></div>
             <div class="camada"></div>
@@ -1684,7 +1520,6 @@
         </div>
         <div class="h-stage">
           <div class="caixa fundo">
-            <div class="wire wire-bus"></div>
             <img data-foto="onibus" alt="" />
           </div>
           <h2 class="fr" id="f1">E se esse cenário fosse diferente?</h2>
@@ -1712,7 +1547,6 @@
         </div>
         <div class="h-stage">
           <div class="caixa onibus fade" id="caixa-onibus">
-            <div class="wire wire-bus"></div>
             <img data-foto="onibus" id="img-onibus" alt="Interior do ônibus" />
             <div class="camada"></div>
           </div>
@@ -2174,7 +2008,6 @@
         raiz.querySelectorAll('img').forEach((img) => {
           const ok = () => {
               img.closest('.avatar')?.classList.add('foto');
-              if (img.matches('.caixa.moto>img')) img.parentNode.classList.add('tem-foto');
             },
             falha = () => (img.style.display = 'none');
           img.addEventListener('load', ok);
@@ -2188,182 +2021,6 @@
         `<div class="avatar">${q.svg}<img src="${q.img}" alt="${q.nome}"></div>`;
       const falaHTML = (q, txt, cargo) =>
         `<div class="balao"><div class="rolagem"><span class="tw">${mkTW(txt)}</span></div><span class="mais">↓ role o texto</span></div><div class="linha">${avatarHTML(q)}<div class="cracha"><b>${q.nome}</b>${cargo ? `<span>${q.cargo}</span>` : ''}</div></div>`;
-
-      /* ==================== Cenário da moto: HQ editorial (tinta, hachura, retícula) ==================== */
-      function motoWire() {
-        let s = 7;
-        const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280,
-          f = (n) => n.toFixed(1),
-          K = '#0b0b0e',
-          B = '#f3efe8';
-        const st = (w, c = K) =>
-          `stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
-        let o = `<svg viewBox="0 0 360 780" preserveAspectRatio="none"><defs><pattern id="mh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line y2="5" stroke="${K}" stroke-width="1.3"/></pattern><pattern id="md" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5"/></pattern></defs>`;
-        o += `<rect width="360" height="300" fill="#ecdcc0"/><rect y="140" width="360" height="160" fill="url(#md)" opacity=".2"/><circle cx="240" cy="262" r="56" fill="#2a62ff" transform="translate(6 5)"/><circle cx="240" cy="262" r="56" fill="#e5202e"/><circle cx="240" cy="262" r="56" fill="url(#md)" opacity=".4"/>`;
-        for (const [fill, hmin, hrng] of [
-          ['#2b3350', 50, 90],
-          ['#12141c', 30, 60],
-        ])
-          for (let x = -8; x < 370;) {
-            const w = 14 + rnd() * 22,
-              h = hmin + rnd() * hrng;
-            o += `<rect x="${f(x)}" y="${f(300 - h)}" width="${f(w)}" height="${f(h)}" fill="${fill}" ${st(2)}/><rect x="${f(x + w * 0.55)}" y="${f(300 - h)}" width="${f(w * 0.45)}" height="${f(h)}" fill="url(#mh)" opacity=".4"/>`;
-            for (let wy = 300 - h + 7; wy < 292; wy += 10)
-              for (let wx = x + 3; wx < x + w - 4; wx += 8)
-                if (rnd() < 0.2)
-                  o += `<rect x="${f(wx)}" y="${f(wy)}" width="3.5" height="4.5" fill="#ffd21f"/>`;
-            x += w + 1;
-          }
-        o += `<rect y="300" width="360" height="480" fill="#8d8a84"/><polygon points="174,300 186,300 500,780 -140,780" fill="#26282f"/><polygon points="174,300 186,300 500,780 -140,780" fill="url(#mh)" opacity=".5"/>`;
-        o += `<polygon points="174,300 -140,780 -500,780 150,300" fill="#a9a59b"/><polygon points="186,300 500,780 860,780 210,300" fill="#a9a59b"/><line x1="174" y1="300" x2="-140" y2="780" ${st(6)}/><line x1="186" y1="300" x2="500" y2="780" ${st(6)}/>`;
-        [73, 287].forEach(
-          (x) =>
-            (o += `<line x1="180" y1="300" x2="${x}" y2="780" stroke="${B}" stroke-width="5" stroke-dasharray="26 22" style="stroke-dashoffset:calc(var(--rod,0px)*-.5)"/>`),
-        );
-        for (let i = 0; i < 14; i++) {
-          const y = 340 + rnd() * 420,
-            x = 180 + (rnd() - 0.5) * (y - 300) * 0.9;
-          o += `<polyline points="${f(x)},${f(y)} ${f(x + 10 + rnd() * 14)},${f(y + 6)} ${f(x + 6)},${f(y + 16 + rnd() * 10)}" fill="none" ${st(1.2)} opacity=".6"/>`;
-        }
-        o += `<ellipse cx="130" cy="650" rx="24" ry="6" fill="${K}"/><ellipse cx="130" cy="650" rx="17" ry="4" fill="none" stroke="${B}" stroke-width="1.5"/>`;
-        const fac = (sd) => {
-          const X = (x) => (sd ? 360 - x : x),
-            yt = (x) => -80 + (330 * x) / 150,
-            yb = (x) => 411 - (111 * x) / 150,
-            q = (x, k) => f(yt(x) + (yb(x) - yt(x)) * k),
-            poly = `${X(0)},-80 ${X(150)},250 ${X(150)},300 ${X(0)},411`;
-          let g = `<polygon points="${poly}" fill="#1b2038" ${st(5)}/>`;
-          for (let i = 0; i < 6; i++) {
-            const a = 8 + i * 23,
-              b = a + 14;
-            for (let j = 0; j < 7; j++) {
-              const f1 = 0.05 + j * 0.13,
-                f2 = f1 + 0.07;
-              g += `<polygon points="${X(a)},${q(a, f1)} ${X(b)},${q(b, f1)} ${X(b)},${q(b, f2)} ${X(a)},${q(a, f2)}" fill="${rnd() < 0.3 ? '#ffd21f' : '#3b4468'}" ${st(1.3)}/>`;
-            }
-          }
-          return g + `<polygon points="${poly}" fill="url(#mh)" opacity=".4"/>`;
-        };
-        o += fac(0) + fac(1);
-        o += `<polygon points="30,300 30,200 120,200" fill="${B}" opacity="0"/>`;
-        const sc = (y) => (y - 300) / 220;
-        [
-          [345, -1],
-          [375, 1],
-          [410, -1],
-          [455, 1],
-          [520, -1],
-          [600, 1],
-        ].forEach(([y, l]) => {
-          const k = sc(y),
-            x = 180 + l * (6 + ((y - 300) / 480) * 314) + l * 16 * k;
-          o += `<g transform="translate(${f(x)} ${y}) scale(${f(k)})"><g class="bob" style="animation-delay:${f(rnd())}s"><polygon points="-8,1 18,1 22,5 -4,5" opacity=".55"/><rect x="-5" y="-14" width="4" height="14" fill="#1b2438" ${st(2)}/><rect x="1" y="-14" width="4" height="14" fill="#1b2438" ${st(2)}/><rect x="-7" y="-34" width="14" height="22" rx="4" fill="${l < 0 ? '#e5202e' : '#2a62ff'}" ${st(2.4)}/><rect x="-7" y="-23" width="14" height="11" rx="3" fill="url(#mh)" opacity=".6"/><circle cx="0" cy="-40" r="6" fill="#c98b64" ${st(2.2)}/><path d="M-6.5 -41Q0 -51 6.5 -41Z" fill="${K}"/></g></g>`;
-        });
-        [
-          [330, -1],
-          [365, 1],
-          [430, -1],
-          [500, 1],
-        ].forEach(([y, l]) => {
-          const k = sc(y) * 1.1,
-            x = 180 + l * (26 + ((y - 300) / 480) * 330);
-          o += `<g transform="translate(${f(x)} ${y}) scale(${f(k)})"><rect x="-2.5" y="-84" width="5" height="84" fill="#2a2d35" ${st(2)}/><path d="M0 -84Q-18 -92 -24 -76" fill="none" ${st(3.5)}/><ellipse cx="-24" cy="-76" rx="9" ry="3.5" fill="#ffd21f" ${st(2)}/></g>`;
-        });
-        const car = (
-          x,
-          y,
-          k,
-          c,
-        ) => `<g transform="translate(${f(x)} ${y}) scale(${f(k)})"><g class="bob" style="animation-delay:${f(rnd() * 2)}s"><polygon points="-30,3 48,3 56,11 -22,11" opacity=".65"/><g stroke="${B}" stroke-width="1.6" opacity=".7"><path d="M-70 -24H-42M-82 -12H-44M62 -20H88"/></g>
-    <rect x="-32" y="-26" width="64" height="24" rx="5" fill="${c}" ${st(3.6)}/><path d="M-23 -26L-17 -44H17L23 -26Z" fill="${c}" ${st(3.6)}/><path d="M-18 -41L-15 -28H15L18 -41Z" fill="#101626" ${st(2)}/><path d="M-11 -40L-14 -29" stroke="${B}" stroke-width="2.2"/>
-    <rect x="-32" y="-12" width="64" height="10" fill="url(#mh)" opacity=".55"/><rect x="-28" y="-20" width="12" height="6" rx="2" fill="#e5202e" ${st(1.6)}/><rect x="16" y="-20" width="12" height="6" rx="2" fill="#e5202e" ${st(1.6)}/><rect x="-8" y="-13" width="16" height="7" fill="${B}" ${st(1.4)}/><rect x="-28" y="-5" width="11" height="7" rx="2" ${st(1.4)}/><rect x="17" y="-5" width="11" height="7" rx="2" ${st(1.4)}/></g></g>`;
-        const L = (y) => 180 - (213.5 * (y - 300)) / 480,
-          R = (y) => 180 + (213.5 * (y - 300)) / 480;
-        o += `<g transform="translate(180 396) scale(.45)"><g class="bob"><polygon points="-46,3 66,3 74,12 -38,12" opacity=".6"/><rect x="-46" y="-76" width="92" height="76" rx="6" fill="${B}" ${st(5)}/><rect x="-46" y="-52" width="92" height="9" fill="#2a62ff" ${st(3)}/><rect x="-38" y="-70" width="76" height="16" fill="#101626" ${st(3)}/><rect x="-46" y="-30" width="92" height="30" fill="url(#mh)" opacity=".5"/><rect x="-40" y="-18" width="14" height="8" rx="2" fill="#e5202e" ${st(2.4)}/><rect x="26" y="-18" width="14" height="8" rx="2" fill="#e5202e" ${st(2.4)}/><rect x="-14" y="-14" width="28" height="9" fill="${B}" ${st(2)}/></g></g>`;
-        o +=
-          car(L(430), 430, 0.4, '#2a62ff') +
-          car(R(400), 400, 0.3, '#c9c9c9') +
-          car(L(560), 560, 0.8, '#ffd21f') +
-          car(R(520), 520, 0.68, '#d4121f') +
-          car(180, 350, 0.2, '#555');
-        for (let i = 0; i < 12; i++) {
-          const x2 = i % 2 ? 360 + rnd() * 20 : -20 - rnd() * 20,
-            y2 = 360 + rnd() * 400;
-          o += `<line x1="${f(180 + (rnd() - 0.5) * 60)}" y1="300" x2="${f(x2)}" y2="${f(y2)}" stroke="${B}" stroke-width="${f(0.8 + rnd() * 1.4)}" opacity=".3"/>`;
-        }
-        o += `<text transform="translate(26 112) rotate(-90)" font-family="'Big Shoulders Display',Impact,sans-serif" font-weight="900" font-size="24" letter-spacing="4" fill="${K}" opacity=".7">RECIFE — 08:12 — HORA DO PICO</text><rect x="330" y="40" width="10" height="150" fill="#e5202e" ${st(2.5)}/>`;
-        return o + '</svg>';
-      }
-      $$('.wire-moto').forEach((w) => w.insertAdjacentHTML('afterbegin', motoWire()));
-
-      /* =================== Wireframe provisório do ônibus =================== */
-      const BUSINK = (() => {
-        const K = '#0b0b0e',
-          st = (w) =>
-            `stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
-        const pes = (x, y, k, c) =>
-          `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-22 0Q-22 -30 0 -34Q22 -30 22 0Z" fill="${c}" ${st(3.5)}/><path d="M0 -34Q22 -30 22 0H8Q10 -22 0 -34Z" fill="url(#bh)"/><rect x="-6" y="-42" width="12" height="9" fill="#b57a54" ${st(2.5)}/><circle cx="0" cy="-52" r="12" fill="#2b1b14" ${st(3.5)}/><path d="M0 -64Q12 -60 12 -52Q10 -44 6 -42Q6 -56 0 -64Z" fill="url(#bh)"/></g>`;
-        let o = `<defs><pattern id="bh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line y2="5" stroke="${K}" stroke-width="1.3"/></pattern><pattern id="bd" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4"/></pattern></defs>`;
-        o += `<polygon points="0,0 360,0 250,250 110,250" fill="url(#bh)" opacity=".3"/><polygon points="0,0 110,250 0,560" fill="url(#bd)" opacity=".18"/><polygon points="360,0 250,250 360,560" fill="url(#bd)" opacity=".18"/><polygon points="140,400 220,400 372,780 -12,780" fill="url(#bh)" opacity=".4"/>`;
-        o += `<g fill="none" ${st(4.5)}><polygon points="110,250 250,250 250,400 110,400"/><polyline points="110,250 0,0"/><polyline points="250,250 360,0"/><polyline points="0,560 110,400"/><polyline points="360,560 250,400"/><polyline points="140,400 -12,780"/><polyline points="220,400 372,780"/></g>`;
-        o += `<g fill="none" ${st(3)} stroke="#ffd21f">${[96, 134, 172, 224, 262, 300].map((x, i) => `<path d="M${x} 0V${22 + (i % 2) * 8}" /><ellipse cx="${x}" cy="${46 + (i % 2) * 8}" rx="9" ry="13"/>`).join('')}</g><g fill="none" ${st(1.6)}>${[96, 134, 172, 224, 262, 300].map((x, i) => `<ellipse cx="${x}" cy="${46 + (i % 2) * 8}" rx="9" ry="13"/>`).join('')}</g>`;
-        o +=
-          pes(152, 455, 0.9, '#d4121f') +
-          pes(214, 520, 1.3, '#2a62ff') +
-          pes(124, 690, 2.1, '#ffd21f');
-        return o;
-      })();
-      function busWire() {
-        const f = (n) => n.toFixed(1);
-        let o = '';
-        o += `<svg viewBox="0 0 360 780" preserveAspectRatio="none"><defs><linearGradient id="cieu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ff"/><stop offset="1" stop-color="#fff0d2"/></linearGradient><linearGradient id="para" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8ff"/><stop offset=".5" stop-color="#e9f3ff"/><stop offset=".52" stop-color="#555a63"/><stop offset="1" stop-color="#3b3f47"/></linearGradient></defs>`;
-        o += `<rect width="360" height="780" fill="#cfd3d9"/><polygon points="0,0 360,0 250,250 110,250" fill="#e3e6ea"/><polygon points="112,0 132,0 150,250 140,250" fill="#fffbe8"/><polygon points="248,0 228,0 210,250 220,250" fill="#fffbe8"/><polygon points="0,0 110,250 110,400 0,560" fill="#d6cfbf"/><polygon points="360,0 250,250 250,400 360,560" fill="#d6cfbf"/>`;
-        [
-          [6, 34],
-          [42, 68],
-          [76, 104],
-        ].forEach(([a, b]) =>
-          [0, 1].forEach((s) => {
-            const y = (x, k) => {
-                const t = 2.2727 * x,
-                  h = 560 - 1.4545 * x - t;
-                return t + k * h;
-              },
-              X = (x) => (s ? 360 - x : x);
-            o += `<polygon points="${X(a)},${f(y(a, 0.28))} ${X(b)},${f(y(b, 0.28))} ${X(b)},${f(y(b, 0.6))} ${X(a)},${f(y(a, 0.6))}" fill="url(#cieu)" stroke="#20242c" stroke-width="3"/>`;
-          }),
-        );
-        o += `<polygon points="0,560 110,400 250,400 360,560 360,780 0,780" fill="#656a74"/><polygon points="140,400 220,400 372,780 -12,780" fill="#33373f"/><polygon points="140,400 146,400 6,780 -12,780" fill="#f2c200"/><polygon points="220,400 214,400 354,780 372,780" fill="#f2c200"/>`;
-        for (let k = 1; k <= 14; k++) {
-          const y = 400 + 380 * Math.pow(k / 14, 1.7),
-            hw = 0.4 * (y - 300);
-          o += `<line x1="${f(180 - hw)}" y1="${f(y)}" x2="${f(180 + hw)}" y2="${f(y)}" stroke="#22252b" stroke-width="${f(1 + k * 0.2)}"/>`;
-        }
-        o += `<rect x="110" y="250" width="140" height="150" fill="#2c2f37"/><rect x="124" y="262" width="112" height="62" fill="url(#para)"/><rect x="150" y="253" width="60" height="8" fill="#120a00"/><text x="180" y="259.5" text-anchor="middle" font-size="6" font-family="sans-serif" font-weight="700" fill="#ffb81c">LINHA 192</text>`;
-        [0.27, 0.4, 0.62, 1].forEach((s) => {
-          const yb = 300 + 280 * s,
-            yt = yb - 100 * s,
-            x1 = 180 - 85 * s,
-            x0 = 180 - 250 * s;
-          [0, 1].forEach((side) => {
-            const X = (x, w = 0) => (side ? 360 - x - w : x);
-            o += `<rect x="${f(X(x1 - 6 * s, 4 * s))}" y="${f(yb)}" width="${f(4 * s)}" height="${f(60 * s)}" fill="#a3a9b3"/><rect x="${f(side ? 360 - x1 : x0)}" y="${f(yt)}" width="${f(x1 - x0)}" height="${f(100 * s)}" rx="${f(10 * s)}" fill="#2c5aa0" stroke="#183a6e" stroke-width="${f(2 * s)}"/><rect x="${f(side ? 360 - x1 - 8 * s : x1 + 2 * s)}" y="${f(300 - 280 * s)}" width="${f(6 * s)}" height="${f(yb + 60 * s - (300 - 280 * s))}" fill="#f2c200"/>`;
-          });
-        });
-        o += `<polygon points="120,0 134,0 168,250 164,250" fill="#f2c200"/><polygon points="240,0 226,0 192,250 196,250" fill="#f2c200"/>`;
-        [0.25, 0.4, 0.6, 0.85].forEach((t) => {
-          const x = 127 + 39 * t,
-            y = 250 * t + 30 * (t + 0.2),
-            r = 6 * (t + 0.3);
-          o += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="none" stroke="#14161a" stroke-width="${f(1 + t * 2)}"/><circle cx="${f(360 - x)}" cy="${f(y)}" r="${f(r)}" fill="none" stroke="#14161a" stroke-width="${f(1 + t * 2)}"/>`;
-        });
-        return (
-          o +
-          BUSINK +
-          `<text x="180" y="770" text-anchor="middle" font-size="11" font-family="sans-serif" font-weight="700" fill="#fff" opacity=".7">onibus.jpg · fundo provisório</text></svg>`
-        );
-      }
-      $$('.wire-bus').forEach((w) => (w.innerHTML = busWire()));
 
       /* ============ Montagem das cenas (beats: texto / fala / piso / widget) ============ */
       const vistos = new Set();
@@ -2812,7 +2469,6 @@
         if (rajada > 0.01) agendar(); // deixa a rajada assentar depois que a rolagem para
       }
       C1.extra = (u) => {
-        caixaM.style.setProperty('--rod', Math.min(u, TS) * 700 + 'px');
         mover(u);
         dica.style.opacity = 1 - seg(u, 0, 0.35);
         const sh = seg(u, TS + 0.1, TS + 0.6),
@@ -2827,7 +2483,6 @@
         emc.style.opacity = suave(seg(u, 0.1, 0.7)) * (1 - suave(seg(u, C2.total - 0.7, C2.total)));
       };
       C3.extra = (u) => {
-        $('#caixa-moto2').style.setProperty('--rod', u * 500 + 'px');
         esc2.style.opacity = Math.max(
           1 - suave(seg(u, 0, 0.7)),
           suave(seg(u, C3.total - 0.8, C3.total)),

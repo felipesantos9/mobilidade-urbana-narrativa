@@ -559,9 +559,11 @@
       /* ============================================================
          CENA 9: O ÔNIBUS ENTRA E REORGANIZA A VIA ("NÓS TEMOS QUE CHEGAR")
       ============================================================ */
+      /* cena 09 em telas baixas: faixa, foto, espaços e mantra também acompanham a altura
+         (svh), para o conteúdo caber entre o .pin-top e o .pin-foot sem subir sobre o rótulo */
       .bus-stage {
         display: grid;
-        gap: 16px;
+        gap: clamp(8px, 2svh, 16px);
       }
 
       /* título longo: ocupa a largura da faixa do ônibus (sem o limite de 18ch dos outros
@@ -575,7 +577,7 @@
 
       .bus-corridor {
         position: relative;
-        height: clamp(145px, 24svh, 210px);
+        height: clamp(104px, 20svh, 210px);
         background: var(--bg-road);
         border-top: 2px solid var(--bus);
         border-bottom: 2px solid var(--rule-strong);
@@ -606,7 +608,7 @@
         position: relative;
         display: inline-block;
         font-family: var(--font-display);
-        font-size: clamp(1.85rem, 1.3rem + 2.5cqi, 3.2rem);
+        font-size: min(clamp(1.85rem, 1.3rem + 2.5cqi, 3.2rem), 7svh);
         line-height: 0.98;
         font-weight: 800;
         text-transform: var(--display-case);
@@ -652,6 +654,7 @@
 
       .closing-thumb {
         aspect-ratio: 16 / 9;
+        max-height: 22svh;
         overflow: hidden;
         background: var(--bg-road);
       }

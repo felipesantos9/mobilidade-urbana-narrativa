@@ -54,6 +54,7 @@ As outras versões em HTML (propostas visuais, fusão POV e transições) foram 
   - **06 Quem são as vítimas:** 84% homens em 2025 (100 quadrados) e mortes por faixa etária, com 20–29 em destaque. No celular, os dois gráficos dividem o mesmo espaço e se revezam na rolagem.
   - **08 Uma faixa para o coletivo:** a Av. Antônio de Góes vista de cima, com 6 faixas (1 azul, exclusiva do ônibus, e 5 de carros parados em fila, enquanto o ônibus atravessa). No segundo passo, blocos do mesmo tamanho comparam as pessoas transportadas: 5 para a faixa exclusiva, 1 para as outras cinco. A proporção vem da entrevista de Gustavo Sales (`FAIXA_EXCLUSIVA`, módulo `cenaFaixas`).
   - Com movimento reduzido, tudo aparece no estado final.
+- **Folga no fim das cenas (07/12):** cada cena ganha meia tela de rolagem a mais (`--folga: 50svh` em `.scena`, `FOLGA_TELAS = 0.5` no JS) com o gráfico já completo e parado, antes de a próxima entrar. A animação mantém a velocidade, porque `sceneProgress` desconta a folga do percurso.
 - **HUD de progresso** (canto inferior direito, só em telas largas): lista todas as cenas das duas partes, nas cores dos tokens.
 
 ## Repetições entre as partes

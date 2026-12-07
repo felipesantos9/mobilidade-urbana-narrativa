@@ -128,9 +128,13 @@
       /* ============================================================
          SCROLLYTELLING ENGINE: EACH SCENE HAS HEIGHT > 100svh + STICKY PIN
       ============================================================ */
+      /* --folga: rolagem extra no fim de cada cena, com a animação já completa, para o
+         leitor ver o gráfico inteiro antes de a próxima cena entrar. O progresso da cena
+         (sceneProgress) desconta essa folga; manter igual a FOLGA_TELAS no JS. */
       .scena {
+        --folga: 50svh;
         position: relative;
-        height: var(--h, 240svh);
+        height: calc(var(--h, 240svh) + var(--folga));
         border-bottom: 1px solid var(--rule);
       }
 
@@ -4639,9 +4643,14 @@
           y: Number(c.getAttribute('cy')),
         }));
 
+        // Fração da tela reservada no fim de cada cena com o estado final parado
+        // (o mesmo --folga de .scena, no CSS). A animação usa só o restante do percurso.
+        const FOLGA_TELAS = 0.5;
+
         function sceneProgress(el) {
           const rect = el.getBoundingClientRect();
-          const travel = Math.max(1, el.offsetHeight - window.innerHeight);
+          const folga = FOLGA_TELAS * window.innerHeight;
+          const travel = Math.max(1, el.offsetHeight - window.innerHeight - folga);
           return clamp(-rect.top / travel, 0, 1);
         }
 

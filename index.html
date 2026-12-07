@@ -116,47 +116,8 @@
       }
 
       /* ============================================================
-         STAGE WRAPPER + 390px MOBILE FRAME SIMULATOR
-         (Note: sticky works cleanly inside body scroll!)
-      ============================================================ */
-      .story-shell {
-        width: 100%;
-        container-type: inline-size;
-        container-name: stage;
-      }
-
-      /* ============================================================
          SCROLLYTELLING ENGINE: EACH SCENE HAS HEIGHT > 100svh + STICKY PIN
       ============================================================ */
-      .scena {
-        position: relative;
-        height: var(--h, 240svh);
-        border-bottom: 1px solid var(--rule);
-      }
-
-      .pin {
-        position: sticky;
-        top: 0;
-        height: 100svh;
-        overflow: hidden;
-        display: grid;
-        grid-template-rows: auto 1fr auto;
-        padding: 58px clamp(16px, 4cqi, 44px) 44px;
-        background: var(--bg);
-        isolation: isolate;
-      }
-
-      /* Reduced motion turns tall sticky tracks into clean single-screen panels */
-      html[data-motion='reduced'] .scena {
-        height: auto;
-        min-height: 92svh;
-      }
-
-      html[data-motion='reduced'] .pin {
-        position: relative;
-        height: auto;
-        min-height: 92svh;
-      }
 
       /* Ambient photographic/risograph backdrop layer */
       .pin-photo {
@@ -212,17 +173,6 @@
         color: var(--signal);
       }
 
-      .pin-center {
-        position: relative;
-        max-width: 980px;
-        width: 100%;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        min-height: 0;
-      }
-
       .pin-foot {
         max-width: 980px;
         width: 100%;
@@ -236,455 +186,6 @@
         color: var(--ink-muted);
         padding-top: 8px;
         border-top: 1px solid var(--rule);
-      }
-
-      /* ============================================================
-         CENA 1: ABERTURA (192) — SCROLL ABRE A AVENIDA DO RECIFE
-      ============================================================ */
-
-      /* ============================================================
-         CENA 2: A MOTO ACELERA NO CORREDOR (MOVIMENTO REAL NO SCROLL)
-      ============================================================ */
-      .corridor-layout {
-        display: grid;
-        grid-template-rows: auto minmax(220px, 46svh) auto;
-        gap: 14px;
-        height: 100%;
-        align-content: center;
-      }
-
-      .beat-copy {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 10px 24px;
-      }
-
-      .beat-title {
-        font-family: var(--font-display);
-        font-size: clamp(1.9rem, 1.3rem + 2.8cqi, 3.5rem);
-        line-height: var(--display-lh);
-        text-transform: var(--display-case);
-        font-weight: 800;
-        max-width: 18ch;
-      }
-
-      .odometer {
-        font-family: var(--font-mono);
-        text-align: right;
-      }
-
-      .odometer__num {
-        font-family: var(--font-display);
-        font-size: clamp(2.2rem, 1.6rem + 3cqi, 4.2rem);
-        line-height: 0.9;
-        font-weight: 800;
-        color: var(--accent);
-        font-variant-numeric: tabular-nums;
-      }
-
-      .odometer__sub {
-        font-size: 11px;
-        color: var(--ink-muted);
-        margin-top: 2px;
-      }
-
-      /* Interactive road canvas (SVG driven 1:1 by scroll) */
-      .road-viewport {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        min-height: 170px;
-        background: var(--bg-road);
-        border-top: 2px solid var(--rule-strong);
-        border-bottom: 2px solid var(--rule-strong);
-        overflow: hidden;
-      }
-
-      .road-svg {
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-
-      .corridor-beats {
-        display: grid;
-      }
-
-      .corridor-caption {
-        grid-area: 1 / 1;
-        font-size: clamp(0.88rem, 0.85rem + 0.2cqi, 1.04rem);
-        line-height: 1.48;
-        max-width: 60ch;
-        color: var(--ink);
-        opacity: 0;
-        transform: translateY(8px);
-        pointer-events: none;
-        transition:
-          opacity 0.28s ease,
-          transform 0.28s ease;
-      }
-
-      .corridor-caption.is-on {
-        opacity: 1;
-        transform: translateY(0);
-        pointer-events: auto;
-      }
-
-      .corridor-caption strong {
-        color: var(--accent);
-      }
-
-      html[data-motion='reduced'] .corridor-caption {
-        grid-area: auto;
-        opacity: 1;
-        transform: none;
-        margin-bottom: 6px;
-      }
-
-      @container stage (max-width: 480px) {
-        .corridor-layout {
-          grid-template-rows: auto minmax(150px, 30svh) auto;
-          gap: 10px;
-        }
-        .bus-corridor {
-          height: clamp(96px, 14svh, 124px);
-        }
-        .closing-thumb {
-          max-height: 92px;
-        }
-        .closing-text {
-          font-size: 0.82rem;
-          line-height: 1.38;
-        }
-        .closing-sources {
-          font-size: 9.5px;
-          margin-top: 4px;
-        }
-        .bus-stage {
-          gap: 8px;
-        }
-        .mantra-morph {
-          gap: 6px;
-        }
-      }
-
-      /* ============================================================
-         CENA 3: O IMPACTO & O PESO NO 192 (CORTE SECO + 16.037 + 7/10)
-         WCAG 2.3.1 safe: single restrained pulse, NEVER strobing!
-      ============================================================ */
-      .impact-veil {
-        position: absolute;
-        inset: 0;
-        background: var(--accent);
-        opacity: 0;
-        pointer-events: none;
-        z-index: 4;
-        will-change: opacity;
-      }
-
-      .impact-stage {
-        position: relative;
-        display: grid;
-        gap: 18px;
-        will-change: transform;
-      }
-
-      .crash-track {
-        position: relative;
-        height: clamp(120px, 20svh, 175px);
-        border-top: 1px solid var(--rule);
-        border-bottom: 1px solid var(--rule);
-        background: var(--bg-road);
-        overflow: hidden;
-      }
-
-      .samu-reveal {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-        will-change: transform, opacity;
-      }
-
-      @container stage (min-width: 680px) {
-        .samu-reveal {
-          grid-template-columns: 1.1fr 0.9fr;
-          align-items: end;
-        }
-      }
-
-      .samu-big {
-        font-family: var(--font-display);
-        font-size: clamp(3.2rem, 2.2rem + 5.5cqi, 6.2rem);
-        line-height: 0.88;
-        font-weight: 800;
-        color: var(--accent);
-        font-variant-numeric: tabular-nums;
-      }
-
-      .samu-sub {
-        margin-top: 6px;
-        font-size: clamp(0.95rem, 0.9rem + 0.2cqi, 1.05rem);
-        color: var(--ink);
-        max-width: 42ch;
-      }
-
-      .garupa-line {
-        padding-top: 12px;
-        border-top: 1px solid var(--rule-strong);
-        font-family: var(--font-mono);
-        font-size: 12px;
-        display: grid;
-        gap: 6px;
-      }
-
-      .garupa-line b {
-        color: var(--accent);
-      }
-
-      .ten-strip {
-        display: grid;
-        grid-template-columns: repeat(10, minmax(0, 1fr));
-        gap: 6px;
-        margin-top: 4px;
-      }
-
-      .ten-box {
-        aspect-ratio: 1;
-        border: 1.5px solid var(--rule-strong);
-        display: grid;
-        place-items: center;
-        font-family: var(--font-mono);
-        font-size: 10.5px;
-        color: var(--ink-muted);
-        transition:
-          background-color 0.2s ease,
-          color 0.2s ease,
-          border-color 0.2s ease;
-      }
-
-      .ten-box.is-lit {
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #fff;
-        font-weight: 700;
-      }
-
-      /* ============================================================
-         CENA 4: A ESCALA 72 : 1 CONSTRUÍDA NO SCROLL
-      ============================================================ */
-      .scale-stage {
-        display: grid;
-        gap: 16px;
-      }
-
-      .scale-top-row {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-        gap: 12px;
-        align-items: end;
-      }
-
-      .scale-num {
-        font-family: var(--font-display);
-        font-size: clamp(2.8rem, 1.9rem + 4.5cqi, 5.4rem);
-        line-height: 0.88;
-        font-weight: 800;
-        font-variant-numeric: tabular-nums;
-      }
-
-      .scale-num--moto {
-        color: var(--accent);
-      }
-
-      .scale-num--bus {
-        color: var(--bus);
-      }
-
-      .scale-mid-tag {
-        font-family: var(--font-mono);
-        font-size: 12px;
-        font-weight: 700;
-        padding-bottom: 6px;
-      }
-
-      .scale-desc {
-        font-size: 12.5px;
-        color: var(--ink-muted);
-        margin-top: 4px;
-      }
-
-      .scale-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(14px, 1fr));
-        gap: 5px;
-        padding-block: 10px;
-        border-top: 1px solid var(--rule);
-        border-bottom: 1px solid var(--rule);
-      }
-
-      .scale-dot {
-        aspect-ratio: 1;
-        background: var(--accent);
-        opacity: 0.12;
-        transform: scale(0.6);
-        transition:
-          opacity 0.16s ease,
-          transform 0.16s ease;
-      }
-
-      .scale-dot.is-on {
-        opacity: 1;
-        transform: scale(1);
-      }
-
-      .scale-dot--bus {
-        background: var(--bus);
-        outline: 2px solid var(--bus);
-        outline-offset: 2px;
-      }
-
-      .scale-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-
-      .scale-tab {
-        appearance: none;
-        border: 0;
-        border-bottom: 2px solid transparent;
-        background: transparent;
-        color: var(--ink-muted);
-        font-family: var(--font-mono);
-        font-size: 11px;
-        padding: 4px 0;
-        cursor: pointer;
-      }
-
-      .scale-tab[aria-pressed='true'] {
-        color: var(--ink);
-        border-bottom-color: var(--accent);
-        font-weight: 600;
-      }
-
-      .cttu-note {
-        font-size: 12.5px;
-        line-height: 1.5;
-        color: var(--ink-muted);
-        max-width: 68ch;
-      }
-
-      /* ============================================================
-         CENA 5: O ÔNIBUS ENTRA E REORGANIZA A VIA ("NÓS TEMOS QUE CHEGAR")
-      ============================================================ */
-      .bus-stage {
-        display: grid;
-        gap: 16px;
-      }
-
-      .bus-corridor {
-        position: relative;
-        height: clamp(145px, 24svh, 210px);
-        background: var(--bg-road);
-        border-top: 2px solid var(--bus);
-        border-bottom: 2px solid var(--rule-strong);
-        overflow: hidden;
-      }
-
-      .mantra-morph {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 12px;
-      }
-
-      @container stage (min-width: 660px) {
-        .mantra-morph {
-          grid-template-columns: 1fr 1fr;
-          gap: 28px;
-        }
-      }
-
-      .mantra-item__label {
-        font-family: var(--font-mono);
-        font-size: 10.5px;
-        text-transform: uppercase;
-        color: var(--ink-muted);
-      }
-
-      .mantra-item__line {
-        position: relative;
-        display: inline-block;
-        font-family: var(--font-display);
-        font-size: clamp(1.85rem, 1.3rem + 2.5cqi, 3.2rem);
-        line-height: 0.98;
-        font-weight: 800;
-        text-transform: var(--display-case);
-        margin-top: 4px;
-      }
-
-      .mantra-strike {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 54%;
-        height: 3px;
-        background: var(--accent);
-        transform-origin: 0 50%;
-        transform: scaleX(0);
-        will-change: transform;
-      }
-
-      .mantra-new {
-        color: var(--bus);
-        will-change: transform, opacity;
-      }
-
-      html[data-theme='plantao'] .mantra-new {
-        color: var(--ink);
-        border-bottom: 4px solid var(--bus);
-        padding-bottom: 2px;
-      }
-
-      .closing-photo-strip {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 12px;
-        align-items: center;
-      }
-
-      @container stage (min-width: 660px) {
-        .closing-photo-strip {
-          grid-template-columns: 0.9fr 1.1fr;
-          gap: 24px;
-        }
-      }
-
-      .closing-thumb {
-        aspect-ratio: 16 / 9;
-        overflow: hidden;
-        background: var(--bg-road);
-      }
-
-      .closing-thumb img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-      }
-
-      .closing-text {
-        font-size: 0.95rem;
-        line-height: 1.55;
-        color: var(--ink);
-      }
-
-      .closing-sources {
-        margin-top: 8px;
-        font-family: var(--font-mono);
-        font-size: 10.5px;
-        color: var(--ink-muted);
       }
 
       :focus-visible {
@@ -862,34 +363,6 @@
         position: absolute;
       }
 
-      .predios {
-        left: 0;
-        right: 0;
-        top: 38%;
-        height: 7.6%;
-        background: repeating-linear-gradient(
-          90deg,
-          #151a21 0 7%,
-          #0f1318 7% 10%,
-          transparent 10% 14%
-        );
-      }
-
-      .estrada {
-        inset: 45.6% 0 0 0;
-        clip-path: polygon(48.4% 0, 51.6% 0, 100% 100%, 0 100%);
-        background: linear-gradient(#2a2620, #1c232d 40%, #0e1114);
-      }
-
-      .faixa {
-        inset: 45.6% 0 0 0;
-        clip-path: polygon(49.5% 0, 50.5% 0, 53% 100%, 47% 100%);
-        background: repeating-linear-gradient(var(--ambar) 0 6%, transparent 6% 12%);
-        background-size: 100% 36%;
-        background-position: 0 var(--rod, 0px);
-        opacity: 0.85;
-      }
-
       .espelho {
         width: 20%;
         aspect-ratio: 1.5;
@@ -1026,57 +499,6 @@
         text-transform: uppercase;
         color: var(--ink-muted);
         z-index: 6;
-      }
-
-      /* ---------- Cards de dados: padrão .odometer da Parte 2 ---------- */
-      .wg {
-        opacity: 0;
-        padding: 10px 12px;
-        line-height: 1.25;
-        background: rgba(14, 17, 20, 0.92);
-        border: 1px solid var(--rule);
-        border-top: 2px solid var(--rule-strong);
-        color: var(--ink);
-      }
-
-      .wg .n {
-        display: block;
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: clamp(1.9rem, 1.6rem + 1vw, 2.4rem);
-        line-height: 0.9;
-        color: var(--accent);
-        font-variant-numeric: tabular-nums;
-      }
-
-      .wg .c {
-        display: block;
-        font-family: var(--font-body);
-        font-size: 12.5px;
-        line-height: 1.35;
-        margin-top: 4px;
-      }
-
-      .wg .f {
-        display: block;
-        font-family: var(--font-mono);
-        font-size: 10px;
-        line-height: 1.3;
-        margin-top: 6px;
-        color: var(--ink-muted);
-      }
-
-      /* ônibus: azul do coletivo, como .scale-num--bus e .bus-corridor */
-      .onibus .wg,
-      .vidro {
-        background: rgba(14, 17, 20, 0.92);
-        border: 1px solid var(--rule);
-        border-top: 2px solid var(--bus);
-        color: var(--ink);
-      }
-
-      .onibus .wg .n {
-        color: var(--bus);
       }
 
       .chart h4 {
@@ -1238,32 +660,6 @@
         line-height: 1.48;
       }
 
-      /* nome como .beat-title; cargo como rótulo mono (.mantra-item__label) */
-      .cab {
-        margin-bottom: 8px;
-        padding-bottom: 6px;
-        border-bottom: 1px solid var(--rule);
-      }
-
-      .cab b {
-        display: block;
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: 1.15rem;
-        line-height: 0.94;
-        text-transform: uppercase;
-        color: var(--signal);
-      }
-
-      .cab span {
-        display: block;
-        font-family: var(--font-mono);
-        font-size: 10px;
-        line-height: 1.4;
-        color: var(--ink-muted);
-        margin-top: 4px;
-      }
-
       /* ---------- 192: mesma linguagem da abertura original da Parte 2 ---------- */
       #emerg::before {
         content: '';
@@ -1347,46 +743,6 @@
         opacity: 0;
       }
 
-      #s4 .frase {
-        position: absolute;
-        inset: 0;
-        z-index: 3;
-        display: grid;
-        place-items: center;
-        padding: 24px;
-        text-align: center;
-        font-family: var(--font-display);
-        font-weight: 800;
-        text-transform: uppercase;
-        font-size: clamp(2.4rem, 1.6rem + 5vw, 4.4rem);
-        line-height: 0.94;
-        color: var(--ink);
-        opacity: 0;
-      }
-
-      /* ---------- Fechamento da história: tela no padrão do 192, antes dos dados ---------- */
-      #emerg-fim::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: radial-gradient(ellipse at 50% 58%, rgba(223, 59, 44, 0.14), transparent 62%);
-        pointer-events: none;
-      }
-
-      .rev {
-        opacity: 0;
-        translate: 0 24px;
-        transition:
-          opacity 0.8s ease,
-          translate 0.8s ease;
-      }
-
-      .rev.on {
-        opacity: 1;
-        translate: 0 0;
-      }
-
       /* ---------- Modo ajuste (?ajuste) ---------- */
       body.ajuste .h-cena {
         height: auto !important;
@@ -1399,11 +755,9 @@
       body.ajuste #s2,
       body.ajuste #s3,
       body.ajuste #s4,
-      body.ajuste #fim,
       body.ajuste .narr,
       body.ajuste .fala,
-      body.ajuste .dica,
-      body.ajuste .story-shell {
+      body.ajuste .dica {
         display: none;
       }
 
@@ -1452,10 +806,6 @@
       /* ============================================================
          AJUSTES COMUNS ÀS DUAS PARTES
       ============================================================ */
-      /* Parte 2 sem a barra de estúdio: o topo da cena sobe */
-      .pin {
-        padding-top: 24px;
-      }
 
       /* HUD nos tokens (a v4 ainda usava o vermelho antigo #e5202e) */
       .scene-hud {
@@ -1529,15 +879,6 @@
         mask-image: radial-gradient(ellipse 70% 42% at 50% 47%, transparent 30%, #000 100%);
       }
 
-      /* números em destaque pedidos pelo roteiro ("cor diferente e corpo um pouco maior"),
-         no mesmo vermelho dos <strong> da Parte 2 */
-      .narr strong.destaque {
-        color: var(--accent);
-        font-weight: 700;
-        font-size: 1.15em;
-        font-variant-numeric: tabular-nums;
-      }
-
       /* ============================================================
          CELULAR: a história ocupa a tela inteira (sem moldura, margens nem réguas)
       ============================================================ */
@@ -1549,8 +890,7 @@
         }
 
         .h-pin > .pin-top,
-        .h-pin > .pin-foot,
-        #fim > .pin-top {
+        .h-pin > .pin-foot {
           display: none;
         }
 
@@ -2143,52 +1483,6 @@
 
       .cred-dados {
         margin-top: 26px;
-      }
-
-      /* abertura da página de dados (mesmo padrão da tela 192) */
-      .dados-abre {
-        min-height: 100svh;
-        display: grid;
-        grid-template-rows: auto 1fr;
-        padding: 24px clamp(16px, 4vw, 44px);
-      }
-
-      .dados-topo {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        font-family: var(--font-mono);
-        font-size: 11px;
-        color: var(--ink-muted);
-        border-bottom: 1px solid var(--rule);
-        padding-bottom: 8px;
-        max-width: 980px;
-        width: 100%;
-        margin: 0 auto;
-      }
-
-      .dados-topo b {
-        color: var(--signal);
-      }
-
-      .dados-topo a {
-        color: var(--signal);
-        text-decoration: none;
-      }
-
-      .dados-abre .em-c {
-        opacity: 1;
-        align-self: center;
-        justify-self: center;
-      }
-
-      .em-c .dados-dica {
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--ink-muted);
       }
 
       /* ============================================================

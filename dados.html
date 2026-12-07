@@ -348,26 +348,6 @@
           grid-template-rows: auto minmax(150px, 30svh) auto;
           gap: 10px;
         }
-        .bus-corridor {
-          height: clamp(96px, 14svh, 124px);
-        }
-        .closing-thumb {
-          max-height: 92px;
-        }
-        .closing-text {
-          font-size: 0.82rem;
-          line-height: 1.38;
-        }
-        .closing-sources {
-          font-size: 9.5px;
-          margin-top: 4px;
-        }
-        .bus-stage {
-          gap: 8px;
-        }
-        .mantra-morph {
-          gap: 6px;
-        }
       }
 
       /* ============================================================
@@ -675,9 +655,19 @@
       }
 
       .closing-text {
+        margin: 0;
         font-size: 0.95rem;
         line-height: 1.55;
         color: var(--ink);
+      }
+
+      .closing-text footer {
+        margin-top: 6px;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--bus);
       }
 
       .closing-sources {
@@ -685,6 +675,37 @@
         font-family: var(--font-mono);
         font-size: 10.5px;
         color: var(--ink-muted);
+      }
+
+      /* celular: cena 09 compacta. Fica depois das regras base acima; antes delas, a mesma
+         especificidade fazia a regra base vencer e o conteúdo vazava sobre o .pin-top */
+      @container stage (max-width: 480px) {
+        .bus-stage {
+          gap: 8px;
+        }
+        .bus-corridor {
+          height: clamp(96px, 14svh, 124px);
+        }
+        .mantra-morph {
+          gap: 6px;
+        }
+        .closing-thumb {
+          max-height: 92px;
+        }
+        .closing-text {
+          font-size: 0.82rem;
+          line-height: 1.38;
+        }
+        .closing-sources {
+          font-size: 9.5px;
+          margin-top: 4px;
+        }
+        /* celular baixo: a foto é ilustrativa e sai para o texto e os dados caberem */
+        @media (max-height: 700px) {
+          .closing-thumb {
+            display: none;
+          }
+        }
       }
 
       :focus-visible {
@@ -2192,9 +2213,9 @@
       }
 
       /* ============================================================
-         CENAS 04 A 06: GRÁFICOS (ANO A ANO, VÍTIMAS, PERFIL)
+         CENAS 04 A 06: GRÁFICOS (ANO A ANO, GARUPAS, PERFIL)
          Mesmos tokens e fontes das outras cenas. Cor com sentido fixo:
-         --accent = moto e mortes · --signal = pedestres e mulheres ·
+         --accent = moto e mortes · --signal = garupas e mulheres ·
          --ink-muted = séries de contexto. Sem raio, sombra ou blur; na rolagem
          só mudam transform, opacity e clip-path.
       ============================================================ */
@@ -2489,7 +2510,7 @@
         }
       }
 
-      /* ---------- Cena 05: linhas por tipo de vítima ---------- */
+      /* ---------- Cena 05: linhas de pilotos e garupas ---------- */
       .linhas {
         --revelado: 0;
         --margem-rotulos: 10rem;
@@ -2542,17 +2563,8 @@
         stroke-width: 3px;
       }
 
-      .linhas__serie--pedestre {
+      .linhas__serie--garupa {
         stroke: var(--signal);
-      }
-
-      .linhas__serie--outros {
-        stroke: var(--ink-muted);
-        stroke-width: 1.5px;
-      }
-
-      .linhas__serie--tracejada {
-        stroke-dasharray: 4 3;
       }
 
       .linhas__ponto {
@@ -2577,13 +2589,9 @@
         color: var(--accent);
       }
 
-      .linhas__ponto--pedestre,
-      .linhas__chave--pedestre {
+      .linhas__ponto--garupa,
+      .linhas__chave--garupa {
         color: var(--signal);
-      }
-
-      .linhas__chave--outros {
-        color: var(--ink-muted);
       }
 
       .linhas__rotulo {
@@ -2616,37 +2624,6 @@
         flex: none;
         width: 14px;
         border-top: 2px solid currentColor;
-      }
-
-      .linhas__chave--tracejada {
-        border-top-style: dashed;
-      }
-
-      /* Onde a linha da moto cruza a dos pedestres */
-      .linhas__virada {
-        position: absolute;
-        top: var(--y);
-        left: var(--x);
-        width: 14px;
-        height: 14px;
-        translate: -50% -50%;
-        border: 1.5px solid var(--ink);
-        opacity: 0;
-        transition: opacity 0.28s ease;
-      }
-
-      .linhas__virada span {
-        position: absolute;
-        top: calc(100% + 4px);
-        left: 50%;
-        font-family: var(--font-mono);
-        font-size: 10px;
-        color: var(--ink);
-        white-space: nowrap;
-      }
-
-      .linhas__virada.is-on {
-        opacity: 1;
       }
 
       .linhas__anos {
@@ -3298,22 +3275,12 @@
                   frota de motos no Recife saltou de <strong>181.507 para 218.501 (+20,4%)</strong>,
                   enquanto automóveis recuaram 0,8%.
                 </p>
-                <p class="corridor-caption" data-beat="1">
-                  A própria Prefeitura (CTTU, R23 p. 17) liga esse salto à
-                  <strong>“evasão dos usuários de transporte público”</strong>. Cada vez mais
-                  pessoas passaram a dividir o corredor estreito entre carros parados.
-                </p>
-                <p class="corridor-caption" data-beat="2">
-                  E não é só quem pilota: o número de
-                  <strong>garupas feridos quase dobrou (+94,7%)</strong>
-                  em quatro anos, crescendo quase três vezes mais rápido que o de condutores (+35%).
-                </p>
               </div>
             </div>
           </div>
 
           <div class="pin-foot">
-            <span>Fonte: SENATRAN / CTTU (R23 p. 17) / SAMU (FF p. 13)</span>
+            <span>Fonte: SENATRAN</span>
             <span id="corridorSpeed">Velocidade relativa · Corredor aberto</span>
           </div>
         </div>
@@ -3541,27 +3508,29 @@
         </div>
       </section>
 
-      <!-- ==================== CENA 5: QUEM MORRE (MORTES POR TIPO DE VÍTIMA) ==================== -->
+      <!-- ==================== CENA 5: NA GARUPA (PILOTOS × GARUPAS FERIDOS) ==================== -->
       <section
         class="scena"
         id="cena-vitimas"
-        data-cap="Dados · Quem morre"
+        data-cap="Dados · Na garupa"
         style="--h: 300svh"
         aria-labelledby="vitimas-titulo"
       >
         <div class="pin">
           <div class="pin-top">
-            <span><b>05</b> Quem morre no trânsito</span>
-            <span>COMPAT/SDS (2022–2025)</span>
+            <span><b>05</b> Na garupa</span>
+            <span>SAMU (2022–2025)</span>
           </div>
 
           <div class="pin-center">
             <div class="grafico-stage">
-              <h2 class="beat-title" id="vitimas-titulo">A moto passou à frente</h2>
+              <h2 class="beat-title" id="vitimas-titulo">
+                Na garupa, os feridos crescem mais rápido
+              </h2>
 
               <figure class="grafico linhas">
                 <figcaption class="grafico__titulo">
-                  <span>Mortes no trânsito do Recife, por tipo de vítima</span>
+                  <span>Motociclistas feridos atendidos pelo SAMU no Recife</span>
                 </figcaption>
                 <div class="linhas__area" role="img"></div>
                 <div class="linhas__anos" aria-hidden="true"></div>
@@ -3569,22 +3538,23 @@
 
               <div class="grafico-passos">
                 <p class="grafico-passo is-on">
-                  Em 2022, o trânsito do Recife matou mais pedestres (44) do que motociclistas (39).
+                  Em 2022, o SAMU atendeu 2.301 pilotos e 532 garupas feridos: 23 garupas para cada
+                  100 pilotos.
                 </p>
                 <p class="grafico-passo">
-                  Em 2023, a ordem se inverteu: <strong>68 motociclistas mortos</strong> contra 57
-                  pedestres. Desde então, a moto lidera.
+                  Os dois cresceram até 2024, mas não no mesmo ritmo: os garupas feridos passaram de
+                  <strong>mil por ano (1.109)</strong>.
                 </p>
                 <p class="grafico-passo">
-                  Em 2025, foram 72 motociclistas mortos contra 43 pedestres. As mortes de pedestres
-                  voltaram ao nível de 2022; as de motociclistas
-                  <strong>quase dobraram (+85%)</strong>.
+                  De 2022 a 2025, os garupas feridos <strong>quase dobraram (+94,7%)</strong>; os
+                  pilotos, +35%. Já são 33 garupas para cada 100 pilotos.
                 </p>
               </div>
 
               <div class="grafico-rodape">
                 <p class="grafico-nota">
-                  Ciclistas e ocupantes de carro aparecem em cinza, como contexto. Dados de 2025 são
+                  Pilotos e garupas somam menos que o total de motociclistas feridos da cena 04: de
+                  89 a 158 vítimas por ano estão sem essa informação. Dados de 2025 são
                   preliminares.
                 </p>
                 <details class="tabela-dados">
@@ -3599,7 +3569,7 @@
           </div>
 
           <div class="pin-foot">
-            <span>Fonte: COMPAT/SDS (FF p. 5) · 2025 preliminar</span>
+            <span>Fonte: SAMU (FF p. 13) · 2025 preliminar</span>
             <span id="vitimasStatus">2022</span>
           </div>
         </div>
@@ -3826,7 +3796,7 @@
         <div class="pin">
           <div class="pin-top">
             <span><b>09</b> A alternativa coletiva</span>
-            <span>Grande Recife: 750 mil → 1,3 milhão/dia</span>
+            <span>Prioridade ao coletivo</span>
           </div>
 
           <div class="pin-center">
@@ -3979,15 +3949,17 @@
                   />
                 </div>
                 <div>
-                  <p class="closing-text">
-                    Em audiência na Alepe (agosto de 2025), o Grande Recife informou que a demanda
-                    diária subiu de <strong>750 mil para 1,3 milhão de passageiros</strong> entre
-                    2023 e 2025. A culpa não é de quem precisa se mover: é da ausência de frotas,
-                    faixas exclusivas e prioridade real ao ônibus.
-                  </p>
+                  <blockquote class="closing-text">
+                    <p>
+                      “Não posso condenar o veículo, pois é a minha conduta que, na verdade, gera um
+                      comportamento inadequado e gera risco de acidente. Não é só a quantidade de
+                      veículos circulando, é também o comportamento do seu uso.”
+                    </p>
+                    <footer>Jackeline Diniz, coordenadora do Cepam</footer>
+                  </blockquote>
                   <p class="closing-sources">
                     UFPE 2026.2 · Dados conferidos em TRABALHO_ANALISADO_COMPARADO_v3.docx · CTTU,
-                    COMPAT/SDS, SAMU/SINATT/USIATT, SENATRAN e Grande Recife.
+                    COMPAT/SDS, SAMU/SINATT/USIATT e SENATRAN.
                   </p>
                 </div>
               </div>
@@ -4051,18 +4023,12 @@
           mortos: [39, 68, 65, 72],
         };
 
-        // Cena 05: mortes por tipo de vítima (COMPAT/SDS, FF p. 5). "destaque" escolhe a cor:
-        // moto = --accent, pedestre = --signal, outros = --ink-muted (contexto)
-        const MORTES_POR_VITIMA = [
-          { nome: 'Motociclistas', destaque: 'moto', valores: [39, 68, 65, 72] },
-          { nome: 'Pedestres', destaque: 'pedestre', valores: [44, 57, 57, 43] },
-          { nome: 'Ciclistas', destaque: 'outros', valores: [7, 10, 11, 12] },
-          {
-            nome: 'Ocupantes de carro',
-            destaque: 'outros',
-            valores: [13, 6, 12, 3],
-            tracejada: true,
-          },
+        // Cena 05: motociclistas feridos atendidos pelo SAMU, pilotos × garupas (FF p. 13).
+        // "destaque" escolhe a cor: moto = --accent, garupa = --signal (a garupa da cena 02).
+        // Os dois somam menos que o total da cena 04: 89 a 158 vítimas por ano sem essa informação.
+        const FERIDOS_PILOTO_GARUPA = [
+          { nome: 'Pilotos', destaque: 'moto', valores: [2301, 2981, 3620, 3107] },
+          { nome: 'Garupas', destaque: 'garupa', valores: [532, 826, 1109, 1036] },
         ];
 
         // Cena 06: todas as vítimas fatais do trânsito (não só motociclistas), por sexo e por
@@ -4155,8 +4121,8 @@
         // prefere movimento reduzido (estadoFinal).
         // ============================================================
         const ALTURA_MAXIMA_BARRA = 0.82; // deixa folga acima da maior barra para o rótulo
-        const ESCALA_MORTES_POR_VITIMA = 80;
-        const MARCAS_MORTES_POR_VITIMA = [20, 40, 60, 80];
+        const ESCALA_PILOTO_GARUPA = 4000;
+        const MARCAS_PILOTO_GARUPA = [1000, 2000, 3000, 4000];
 
         const suavizar = (t) => 1 - Math.pow(1 - t, 3);
         const fmtDecimal = (n) => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
@@ -4179,19 +4145,6 @@
           const [p0, v0] = quadros[fim - 1];
           const [p1, v1] = quadros[fim];
           return v0 + (v1 - v0) * suavizar(mapRange(p, p0, p1));
-        }
-
-        // Ponto (índice fracionário e valor) onde a série "a" passa a série "b" pela primeira vez
-        function cruzamento(a, b) {
-          for (let i = 0; i < a.length - 1; i++) {
-            const antes = a[i] - b[i];
-            const depois = a[i + 1] - b[i + 1];
-            if (antes < 0 && depois >= 0) {
-              const t = antes / (antes - depois);
-              return { indice: i + t, valor: a[i] + (a[i + 1] - a[i]) * t };
-            }
-          }
-          return null;
         }
 
         function ligarPasso(legendas, passo) {
@@ -4300,60 +4253,49 @@
           },
         };
 
-        // --- CENA 5: QUEM MORRE ---
+        // --- CENA 5: NA GARUPA ---
         const cenaVitimas = {
           el: $('cena-vitimas'),
           ultimoProgresso: -1,
-          status: ['2022', 'Virada em 2023', '2025'],
+          status: ['2022', '2024', '2025'],
           // A linha se revela da esquerda para a direita e para em cada ano citado na legenda
           quadrosRevelacao: [
             [0.02, 0],
             [0.2, 0.13],
             [0.3, 0.13],
-            [0.48, 0.4],
-            [0.62, 0.4],
+            [0.48, 0.66],
+            [0.62, 0.66],
             [0.85, 1],
           ],
 
           montar() {
+            const fmtMil = (n) => n.toLocaleString('pt-BR');
             const xDoAno = (i) => 10 + (i * 80) / (ANOS.length - 1);
-            const yDoValor = (v) => 100 - (v / ESCALA_MORTES_POR_VITIMA) * 100;
+            const yDoValor = (v) => 100 - (v / ESCALA_PILOTO_GARUPA) * 100;
             const posicao = (x, y) => `--x: ${x.toFixed(2)}%; --y: ${y.toFixed(2)}%`;
-            const [moto, pedestre] = MORTES_POR_VITIMA;
-            const virada = cruzamento(moto.valores, pedestre.valores);
-            this.xVirada = xDoAno(virada.indice);
+            const [pilotos, garupas] = FERIDOS_PILOTO_GARUPA;
 
-            const marcas = MARCAS_MORTES_POR_VITIMA.map(
+            const marcas = MARCAS_PILOTO_GARUPA.map(
               (valor) =>
-                `<div class="linhas__marca" style="--y: ${yDoValor(valor)}%"><span>${valor}</span></div>`,
+                `<div class="linhas__marca" style="--y: ${yDoValor(valor)}%"><span>${fmtMil(valor)}</span></div>`,
             ).join('');
-            // Desenha do contexto para o destaque: a moto fica por cima
-            const caminhos = [...MORTES_POR_VITIMA]
-              .reverse()
-              .map((serie) => {
-                const d = serie.valores
-                  .map(
-                    (v, i) => `${i ? 'L' : 'M'}${xDoAno(i).toFixed(2)},${yDoValor(v).toFixed(2)}`,
-                  )
-                  .join(' ');
-                const tracejada = serie.tracejada ? ' linhas__serie--tracejada' : '';
-                return `<path class="linhas__serie linhas__serie--${serie.destaque}${tracejada}" d="${d}" />`;
-              })
-              .join('');
-            const pontos = [moto, pedestre]
-              .flatMap((serie) =>
-                serie.valores.map(
-                  (v, i) =>
-                    `<span class="linhas__ponto linhas__ponto--${serie.destaque}" data-x="${xDoAno(i).toFixed(2)}" style="${posicao(xDoAno(i), yDoValor(v))}"></span>`,
-                ),
-              )
-              .join('');
-            const rotulos = MORTES_POR_VITIMA.map((serie) => {
+            const caminhos = FERIDOS_PILOTO_GARUPA.map((serie) => {
+              const d = serie.valores
+                .map((v, i) => `${i ? 'L' : 'M'}${xDoAno(i).toFixed(2)},${yDoValor(v).toFixed(2)}`)
+                .join(' ');
+              return `<path class="linhas__serie linhas__serie--${serie.destaque}" d="${d}" />`;
+            }).join('');
+            const pontos = FERIDOS_PILOTO_GARUPA.flatMap((serie) =>
+              serie.valores.map(
+                (v, i) =>
+                  `<span class="linhas__ponto linhas__ponto--${serie.destaque}" data-x="${xDoAno(i).toFixed(2)}" style="${posicao(xDoAno(i), yDoValor(v))}"></span>`,
+              ),
+            ).join('');
+            const rotulos = FERIDOS_PILOTO_GARUPA.map((serie) => {
               const ultimo = serie.valores[serie.valores.length - 1];
-              const tracejada = serie.tracejada ? ' linhas__chave--tracejada' : '';
               return `<span class="linhas__rotulo" style="--y: ${yDoValor(ultimo).toFixed(2)}%">
-                <i class="linhas__chave linhas__chave--${serie.destaque}${tracejada}"></i>
-                <span>${serie.nome}</span><b>${ultimo}</b>
+                <i class="linhas__chave linhas__chave--${serie.destaque}"></i>
+                <span>${serie.nome}</span><b>${fmtMil(ultimo)}</b>
               </span>`;
             }).join('');
 
@@ -4361,12 +4303,11 @@
             area.innerHTML = `${marcas}
               <svg class="linhas__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${caminhos}</svg>
               ${pontos}
-              <span class="linhas__virada" style="${posicao(this.xVirada, yDoValor(virada.valor))}"><span>virada</span></span>
               ${rotulos}`;
             area.setAttribute(
               'aria-label',
-              `Mortes no trânsito do Recife por tipo de vítima, de ${ANOS[0]} a ${ANOS[ANOS.length - 1]}. ${MORTES_POR_VITIMA.map(
-                (serie) => `${serie.nome}: ${serie.valores.join(', ')}`,
+              `Motociclistas feridos atendidos pelo SAMU no Recife, de ${ANOS[0]} a ${ANOS[ANOS.length - 1]}. ${FERIDOS_PILOTO_GARUPA.map(
+                (serie) => `${serie.nome}: ${serie.valores.map(fmtMil).join(', ')}`,
               ).join('. ')}.`,
             );
             this.el.querySelector('.linhas__anos').innerHTML = ANOS.map(
@@ -4376,15 +4317,23 @@
             this.grafico = this.el.querySelector('.linhas');
             this.pontos = area.querySelectorAll('.linhas__ponto');
             this.rotulos = area.querySelectorAll('.linhas__rotulo');
-            this.virada = area.querySelector('.linhas__virada');
             this.legendas = this.el.querySelectorAll('.grafico-passo');
             this.statusEl = $('vitimasStatus');
 
             montarTabelas(this.el, [
               {
-                titulo: 'Mortes no trânsito do Recife por tipo de vítima',
-                cabecalho: ['Vítima', ...ANOS],
-                linhas: MORTES_POR_VITIMA.map((serie) => [serie.nome, ...serie.valores]),
+                titulo: 'Motociclistas feridos atendidos pelo SAMU no Recife: pilotos e garupas',
+                cabecalho: ['', ...ANOS],
+                linhas: [
+                  ...FERIDOS_PILOTO_GARUPA.map((serie) => [
+                    serie.nome,
+                    ...serie.valores.map(fmtMil),
+                  ]),
+                  [
+                    'Garupas para cada 100 pilotos',
+                    ...garupas.valores.map((g, i) => Math.round((g / pilotos.valores[i]) * 100)),
+                  ],
+                ],
               },
             ]);
           },
@@ -4397,7 +4346,6 @@
             this.pontos.forEach((ponto) =>
               ponto.classList.toggle('is-on', Number(ponto.dataset.x) <= alcance + 0.5),
             );
-            this.virada.classList.toggle('is-on', alcance >= this.xVirada + 3);
             this.rotulos.forEach((rotulo) => rotulo.classList.toggle('is-on', revelado > 0.97));
             ligarPasso(this.legendas, passo);
             this.statusEl.textContent = this.status[passo];
@@ -4624,7 +4572,6 @@
           }),
         );
 
-        const corridorCaptions = document.querySelectorAll('.corridor-caption');
         const tenBoxes = document.querySelectorAll('#tenStrip .ten-box');
         const swarmDots = document.querySelectorAll('#commuterSwarm circle');
         const swarmOrigin = Array.from(swarmDots).map((c) => ({
@@ -4728,10 +4675,6 @@
               : p2 < 0.72
                 ? 'Corredor estreitando · +garupa'
                 : 'Risco crítico no corredor';
-
-          // Synchronized narrative beats
-          const beatIdx = p2 < 0.36 ? 0 : p2 < 0.7 ? 1 : 2;
-          corridorCaptions.forEach((c, i) => c.classList.toggle('is-on', i === beatIdx));
 
           // --- CENA 3: IMPACTO & O 192 ---
           const p3 = sceneProgress($('cena-impacto'));

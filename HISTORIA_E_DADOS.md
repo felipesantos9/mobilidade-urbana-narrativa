@@ -2,7 +2,7 @@
 
 Arquivos: **`index.html`** (página principal: a história; até 2026-12-04 se chamava `historia-e-dados.html`) e **`dados.html`** (os dados). No site: `/` e `/dados.html`. Abrem direto no navegador, sem `npm run dev`; para o botão entre elas funcionar, os dois precisam estar na mesma pasta.
 
-A página principal vai da capa aos créditos. O botão "Ver os dados da reportagem →" dos créditos abre `dados.html`, que começa com a tela 192 de passagem e tem o link "← Voltar à história". Desde 2026-12-04 os dois arquivos são editados direto (o build a partir do `index (6).html` foi aposentado).
+A página principal vai da capa aos créditos. O botão "Ver os dados da reportagem →" dos créditos abre `dados.html`, que abre com o mesmo título da capa ("Quando todos querem chegar:", com subtítulo próprio dos dados) e tem o link "← Voltar à história". Desde 2026-12-04 os dois arquivos são editados direto (o build a partir do `index (6).html` foi aposentado).
 
 | Parte            | Referência                                                   | O que entra                                                                                                  |
 | ---------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
@@ -72,7 +72,7 @@ Regra combinada: **o que a história mostra em dados, a Parte 2 aprofunda.** Os 
 ## Pendências
 
 - **Retratos:** Gustavo, Petrus e Jackeline estão em `assets/historia/` e vão embutidos no HTML. A Jackeline aparece por enquanto só na última fala do ônibus (a fala final do roteiro).
-- **Créditos e passagem para os dados:** os créditos fecham a página principal; a tela 192 ("Agora, os dados por trás dessa história", texto `PENDENTE` de aprovação) abre `dados.html`.
+- **Créditos e passagem para os dados:** os créditos fecham a página principal; `dados.html` abre com o título da capa e o subtítulo "os números dos sinistros de moto e ônibus na saúde e na segurança do Recife" (escolhido em 07/12, no lugar da tela 192). As abas seguem o mesmo título: "Quando todos querem chegar · Mobilidade urbana no Recife" e "Os dados · Quando todos querem chegar".
 - **Som:** estrutura e situação de cada som em [`PENDENCIAS.md`](PENDENCIAS.md), seção 10.
 - **Fundo da moto em camadas:** os prompts do Gemini estão em [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md) (seção 5).
 - **Roteiro aprovado:** textos, falas e cenas que faltam estão listados em [`ROTEIRO_X_IMPLEMENTACAO.md`](ROTEIRO_X_IMPLEMENTACAO.md) (seção 2).

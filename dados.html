@@ -564,6 +564,15 @@
         gap: 16px;
       }
 
+      /* título longo: ocupa a largura da faixa do ônibus (sem o limite de 18ch dos outros
+         títulos), com linhas equilibradas e corpo um pouco menor, para não empurrar a cena
+         para cima do .pin-top em telas baixas */
+      .bus-stage .beat-title {
+        max-width: none;
+        font-size: clamp(1.6rem, 1.1rem + 2.6cqi, 3.1rem);
+        text-wrap: balance;
+      }
+
       .bus-corridor {
         position: relative;
         height: clamp(145px, 24svh, 210px);

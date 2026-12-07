@@ -1765,6 +1765,12 @@
         max-width: 26px;
       }
 
+      /* a legenda usa as classes .f/.m das barras; sem isto, herda o bloco do .wc .f */
+      .chart .leg i {
+        display: inline-block;
+        margin-top: 0;
+      }
+
       /* ---------- narração do ônibus: mesma faixa da narração da moto (.narr) ---------- */
       .narr.piso {
         z-index: 5;
@@ -3595,7 +3601,20 @@
           c.sec.style.height = (c.total + 1 + (ultima ? 0 : FUSAO)) * H + 'px';
           c.sec.style.marginTop = i ? -(1 + FUSAO) * H + 'px' : '';
         });
+        encaixarGraficos();
       }
+      // Gráficos (cards .chart) em janela baixa: encolhem por inteiro até caber na telinha,
+      // em vez de serem cortados. Cabe o que fica entre o centro do card (POS.y) e a borda mais perto.
+      const FOLGA_CARD = 0.97;
+      function encaixarGraficos() {
+        $$('.chart').forEach((card) => {
+          const altura = card.closest('.caixa').clientHeight,
+            y = POS[card.dataset.id].y / 100,
+            cabe = 2 * Math.min(y, 1 - y) * altura * FOLGA_CARD;
+          card.style.scale = Math.min(1, cabe / card.offsetHeight).toFixed(3);
+        });
+      }
+      document.fonts.ready.then(encaixarGraficos);
       function fundir() {
         CENAS.forEach((c, i) => {
           if (!i) return;

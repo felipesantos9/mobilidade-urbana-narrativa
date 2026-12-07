@@ -45,5 +45,10 @@ Ficam em `Dados brutos`, no Drive, menos os marcados como "não está na pasta".
 
 Até a matéria fechar, a referência é a seção 1 da versão final da análise, no Drive. Quando um número entrar no texto, registre aqui.
 
-| Número | Onde aparece | Fonte |
-| ------ | ------------ | ----- |
+| Número                                                                                                     | Onde aparece         | Fonte                                           |
+| ---------------------------------------------------------------------------------------------------------- | -------------------- | ----------------------------------------------- |
+| Motociclistas feridos: 2.985 / 3.933 / 4.887 / 4.232 (2022–2025)                                           | Dados, cena 04       | FF p. 12 (SAMU)                                 |
+| Motociclistas mortos: 39 / 68 / 65 / 72                                                                    | Dados, cena 04       | FF p. 5 (COMPAT/SDS)                            |
+| Motociclistas feridos, pilotos: 2.301 / 2.981 / 3.620 / 3.107; garupas: 532 / 826 / 1.109 / 1.036          | Dados, cenas 03 e 05 | FF p. 13 (SAMU)                                 |
+| Vítimas fatais por sexo e por faixa etária (2025: 117 homens e 22 mulheres; 32 de 20–29 anos)              | Dados, cena 06       | FF p. 6–7 (COMPAT/SDS)                          |
+| Av. Antônio de Góes: 6 faixas, 1 exclusiva do transporte público, que leva 5× mais pessoas que as outras 5 | Dados, cena 08       | Entrevista de Gustavo Sales (sem base de dados) |

@@ -128,9 +128,13 @@
       /* ============================================================
          SCROLLYTELLING ENGINE: EACH SCENE HAS HEIGHT > 100svh + STICKY PIN
       ============================================================ */
+      /* --folga: rolagem extra no fim de cada cena, com a animação já completa, para o
+         leitor ver o gráfico inteiro antes de a próxima cena entrar. O progresso da cena
+         (sceneProgress) desconta essa folga; manter igual a FOLGA_TELAS no JS. */
       .scena {
+        --folga: 50svh;
         position: relative;
-        height: var(--h, 240svh);
+        height: calc(var(--h, 240svh) + var(--folga));
         border-bottom: 1px solid var(--rule);
       }
 
@@ -560,6 +564,15 @@
         gap: 16px;
       }
 
+      /* título longo: ocupa a largura da faixa do ônibus (sem o limite de 18ch dos outros
+         títulos), com linhas equilibradas e corpo um pouco menor, para não empurrar a cena
+         para cima do .pin-top em telas baixas */
+      .bus-stage .beat-title {
+        max-width: none;
+        font-size: clamp(1.6rem, 1.1rem + 2.6cqi, 3.1rem);
+        text-wrap: balance;
+      }
+
       .bus-corridor {
         position: relative;
         height: clamp(145px, 24svh, 210px);
@@ -822,6 +835,51 @@
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: var(--ink-muted);
+      }
+
+      /* título da abertura: o mesmo da capa da história (.capa-titulo e .capa-sub em index.html),
+         com subtítulo próprio dos dados */
+      .dados-h1 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        max-width: 720px; /* a mesma largura útil do .capa-c (760px menos 20px de cada lado) */
+        font-weight: inherit;
+      }
+
+      .dados-titulo {
+        font-family: var(--font-display);
+        font-weight: 800;
+        text-transform: uppercase;
+        font-size: clamp(3rem, 1.8rem + 7vw, 6.4rem);
+        line-height: 0.9;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        border-left: 5px solid var(--accent);
+        padding-left: 18px;
+        text-align: left;
+      }
+
+      .dados-sub {
+        font-family: 'Newsreader', Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(1.15rem, 0.95rem + 1vw, 1.7rem);
+        line-height: 1.3;
+        max-width: 30ch;
+        color: var(--ink);
+      }
+
+      /* celular: duas linhas fixas ("Quando todos" / "querem chegar:"), como na capa */
+      @media (max-width: 600px) {
+        .dados-titulo {
+          font-size: min(11vw, 3.4rem);
+        }
+
+        .dados-linha {
+          display: block;
+          white-space: nowrap;
+        }
       }
 
       /* ============================================================
@@ -1570,8 +1628,15 @@
         ><a href="index.html">← Voltar à história</a>
       </div>
       <div class="em-c">
-        <div class="num">192</div>
-        <p>Agora, os dados por trás dessa história</p>
+        <h1 class="dados-h1">
+          <span class="dados-titulo"
+            ><span class="dados-linha">Quando todos</span>
+            <span class="dados-linha">querem chegar:</span></span
+          >
+          <span class="dados-sub"
+            >os números dos sinistros de moto e ônibus na saúde e na segurança do Recife</span
+          >
+        </h1>
         <p class="dados-dica">Role para ver os dados ↓</p>
       </div>
     </header>
@@ -2414,7 +2479,7 @@
           <div class="pin-center">
             <div class="bus-stage">
               <h2 class="beat-title" id="onibus-titulo">
-                Priorizar o coletivo muda quem chega inteiro
+                O trânsito muda quando o transporte coletivo também é prioridade
               </h2>
 
               <!-- Animated Bus Entering Dedicated Corridor (1:1 scroll scrubbed) -->
@@ -3190,9 +3255,14 @@
           y: Number(c.getAttribute('cy')),
         }));
 
+        // Fração da tela reservada no fim de cada cena com o estado final parado
+        // (o mesmo --folga de .scena, no CSS). A animação usa só o restante do percurso.
+        const FOLGA_TELAS = 0.5;
+
         function sceneProgress(el) {
           const rect = el.getBoundingClientRect();
-          const travel = Math.max(1, el.offsetHeight - window.innerHeight);
+          const folga = FOLGA_TELAS * window.innerHeight;
+          const travel = Math.max(1, el.offsetHeight - window.innerHeight - folga);
           return clamp(-rect.top / travel, 0, 1);
         }
 

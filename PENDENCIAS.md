@@ -19,7 +19,7 @@ Arquivo vivo: cada item é marcado com `[x]` assim que é resolvido, e o commit 
 - [ ] **[você]** Ver no navegador e no celular os pontos que ainda não foram vistos:
   - Os 5 cards do guidão (posição sobre os mostradores).
   - A fusão entre as cenas.
-  - A abertura da página de dados (`dados.html`), no padrão do 192, com o link "← Voltar à história".
+  - A abertura da página de dados (`dados.html`), com o título da capa ("Quando todos querem chegar:" + "os números dos sinistros de moto e ônibus na saúde e na segurança do Recife", 07/12) e o link "← Voltar à história".
   - A história em tela cheia no celular.
   - O movimento da moto no Ato 1.
   - Novidades do `index (6)`: discos com anel sobre os mostradores, texto digitado ao rolar, números em destaque, listas com marcação e falas divididas em vários balões.
@@ -29,7 +29,7 @@ Arquivo vivo: cada item é marcado com `[x]` assim que é resolvido, e o commit 
   - Créditos no fim da história, com o mesmo fundo da capa: integrantes do grupo com o curso, disciplina, professores e o botão "Ver os dados da reportagem →". É a última tela da página principal. No celular, conferir se cabem sem rolar dentro da tela.
   - Narrações do Thiago em quadro expandido, com o parágrafo inteiro de uma vez; na moto, o quadro vai no máximo até a linha dos espelhos (~61% da foto). Conferir no celular se algum ainda rola por dentro.
   - Botão fixo "Som: desligado/ligado" no canto inferior esquerdo: conferir se atrapalha o retrato das falas no celular.
-- [ ] **[você]** Aprovar os textos **escritos por mim** (não estão no roteiro), `PENDENTE`: abertura dos dados ("192" + "Agora, os dados por trás dessa história" + "Role para ver os dados ↓"), botão dos créditos ("Ver os dados da reportagem →") e convite do som ("Ativar som · melhor com fones").
+- [ ] **[você]** Aprovar os textos **escritos por mim** (não estão no roteiro), `PENDENTE`: dica da abertura dos dados ("Role para ver os dados ↓"; o título da abertura foi escolhido em 07/12), botão dos créditos ("Ver os dados da reportagem →") e convite do som ("Ativar som · melhor com fones").
 - [ ] **[você]** Decidir se o parágrafo da Alepe (750 mil → 1,3 milhão de passageiros) e o card `l1` ficam na história (na Parte 2, a Alepe já saiu: o fechamento agora é a fala da Jackeline):
   - Os dois **não estão no roteiro**. Estão como no `index (6)`: texto da Alepe revisto pelos designers ("Logo, existe a demanda pelo transporte coletivo…") e `l1` = +34,1% (6.717 → 9.010 ônibus e micro-ônibus, Senatran), que antes era +34,62%.
   - O dado da Alepe **enfraquece a tese da evasão** do transporte público.

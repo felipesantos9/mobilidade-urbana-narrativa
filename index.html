@@ -2142,8 +2142,7 @@
       const fundos = {},
         buffers = {},
         uPassado = {};
-      let bipeAlvo = 0,
-        bipeTimer = 0;
+      let bipeAlvo = 0;
       const btnSom = $('#som'),
         btnSomFixo = $('#som-fixo'),
         btnConvite = $('#som-convite');
@@ -2184,7 +2183,7 @@
         try {
           const r = await fetch(SONS[nome]);
           return await ctx.decodeAudioData(await r.arrayBuffer());
-        } catch (e) {
+        } catch {
           return null;
         }
       }
@@ -2239,7 +2238,7 @@
           osc('sine', 52).connect(ganho(0.35)).connect(g);
           fundos.onibus = { g };
         }
-        bipeTimer = setInterval(() => bipeAlvo > 0.01 && bipe(bipeAlvo), 1100);
+        setInterval(() => bipeAlvo > 0.01 && bipe(bipeAlvo), 1100);
       }
       function envelope(no, t0, pico, ataque, dur) {
         const g = ganho();
@@ -2403,7 +2402,9 @@
           Object.keys(uPassado).forEach((k) => delete uPassado[k]);
           rotular();
           render();
-        } catch (e) {}
+        } catch {
+          // sem Web Audio (ou bloqueado pelo navegador): a história segue sem som
+        }
       }
       function desligarSom() {
         somLigado = false;

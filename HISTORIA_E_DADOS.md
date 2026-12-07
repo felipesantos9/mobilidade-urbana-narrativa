@@ -28,15 +28,12 @@ As outras versões em HTML (propostas visuais, fusão POV e transições) foram 
 | Foto 9:19,5             | Encaixada entre o topo e o rodapé, com réguas de 2px em cima e embaixo. A foto escurece nas bordas, como as fotos da Parte 2                                                                                                                    |
 | Texto narrativo e falas | Faixa escura com filete, sem blur, sem cantos arredondados e sem balão de HQ. O nome vem em Barlow maiúscula âmbar, e o cargo em mono                                                                                                           |
 | Cards de números        | Padrão `.odometer`: número em Barlow 800, vermelho para moto e azul para ônibus, com a fonte em mono                                                                                                                                            |
-| Gráfico do coletivo     | Feridos em azul e mortos em vermelho, o mesmo par da matriz 72 : 1. Duas linhas na mesma escala (180): dentro do ônibus e atingidos por um ônibus. Rótulos em mono                                                                              |
+| Gráfico do coletivo     | Feridos em azul e mortos em vermelho, o mesmo par da matriz 72 : 1. Rótulos em mono                                                                                                                                                             |
 | 192                     | O "192" em Barlow, com borda vermelha à esquerda e sem glow. Sem feixe giratório e sem faixas zebradas. Os botões têm o estilo das abas da Parte 2                                                                                              |
 | Reflexão                | Frase em Barlow maiúscula, como as linhas do mantra da cena 10                                                                                                                                                                                  |
 | Impacto                 | Pulso vermelho único e contido, como o `.impact-veil`. A luz da viatura faz um ciclo lento                                                                                                                                                      |
 | Encerramento            | Escuro, com a mesma barra de topo, emendando direto nos dados                                                                                                                                                                                   |
 
-- **Gráficos dos corredores (Ato 4, ônibus):** duas etapas `{t:'w'}` logo depois da tríade da Jackeline (educação, fiscalização e legislação), cada uma com um card no centro da telinha (`POS.cG`). No computador o card fica dentro da moldura 9:19,5, como o resto do conteúdo, e encolhe por inteiro se a janela for baixa. O módulo `GRAFICOS_CORREDORES` monta os cards a partir de `CORREDORES`, `RADARES` e `MAPA_RECIFE`. Cada card tem descrição para leitor de tela e, com movimento reduzido, já aparece pronto.
-  - **Corredores:** os 15 com mais feridos de jan/2025 a abr/2026 e os radares da CTTU em cada um.
-  - **Mapa:** os corredores, mais grossos onde há mais feridos, e os 87 radares, com base do OpenStreetMap gerada por `data/scripts/mapa_corredores.py`.
 - **História contínua:**
   - Não há divisão visível por atos. Cada cena começa por cima da anterior, sem o quadro deslizar para fora, e entra em fusão durante meia tela de rolagem depois que a anterior termina (`FUSAO = .5` em `dimensionar()` e `fundir()`).
   - O HUD tem uma entrada só, "História".
@@ -50,10 +47,10 @@ As outras versões em HTML (propostas visuais, fusão POV e transições) foram 
 - **Tema:** fixo em Noite de Plantão. O CSS e as fotos dos outros 3 temas e a barra de troca de tema saíram.
 - **Cena 1 (192):** saiu, porque repetia a tela 192 do Ato 2 da história.
 - **Movimento reduzido:** segue a preferência do sistema, como antes, mas sem o botão manual.
-- **Numeração:** de 02 a 09 (a história é a 01), com o rótulo "Dados" no HUD: 02 A escalada no corredor, 03 O ponto de impacto e o 192, 04 Ano a ano, 05 Quem morre, 06 Quem são as vítimas, 07 Moto × ônibus, 08 Uma faixa para o coletivo e 09 A alternativa coletiva.
-- **Cenas de gráficos (04 a 06):** entre o 192 e a matriz 72 : 1, cada uma com legendas por passo, nota de ressalva e o botão "Ver dados", que abre a tabela por cima do gráfico (Esc fecha). Os gráficos são montados no JS a partir de `SERIE_ANUAL`, `MORTES_POR_VITIMA` e `PERFIL_POR_ANO`, que também geram as tabelas e os textos para leitor de tela. Cor com sentido fixo: vermelho = moto e mortes, âmbar = pedestres e mulheres, cinza = contexto.
+- **Numeração:** de 02 a 09 (a história é a 01), com o rótulo "Dados" no HUD: 02 A escalada no corredor, 03 O ponto de impacto e o 192, 04 Ano a ano, 05 Na garupa, 06 Quem são as vítimas, 07 Moto × ônibus, 08 Uma faixa para o coletivo e 09 A alternativa coletiva.
+- **Cenas de gráficos (04 a 06):** entre o 192 e a matriz 72 : 1, cada uma com legendas por passo, nota de ressalva e o botão "Ver dados", que abre a tabela por cima do gráfico (Esc fecha). Os gráficos são montados no JS a partir de `SERIE_ANUAL`, `FERIDOS_PILOTO_GARUPA` e `PERFIL_POR_ANO`, que também geram as tabelas e os textos para leitor de tela. Cor com sentido fixo: vermelho = moto e mortes, âmbar = garupas e mulheres, cinza = contexto.
   - **04 Ano a ano:** feridos (Samu) e mortos (Compat/SDS) de motociclistas em dois painéis, cada um com a sua escala (bases diferentes); no segundo passo, 2025 fica em destaque.
-  - **05 Quem morre:** linhas de mortes por tipo de vítima; a moto passa os pedestres em 2023.
+  - **05 Na garupa:** linhas de motociclistas feridos atendidos pelo Samu, pilotos × garupas (FF p. 13). Os garupas quase dobram (+94,7%) e os pilotos crescem 35%: de 23 para 33 garupas a cada 100 pilotos. Substituiu o gráfico de mortes por tipo de vítima, porque a reportagem não fala de pedestres. Por isso, a legenda dos garupas saiu da cena 02.
   - **06 Quem são as vítimas:** 84% homens em 2025 (100 quadrados) e mortes por faixa etária, com 20–29 em destaque. No celular, os dois gráficos dividem o mesmo espaço e se revezam na rolagem.
   - **08 Uma faixa para o coletivo:** a Av. Antônio de Góes vista de cima, com 6 faixas (1 azul, exclusiva do ônibus, e 5 de carros parados em fila, enquanto o ônibus atravessa). No segundo passo, blocos do mesmo tamanho comparam as pessoas transportadas: 5 para a faixa exclusiva, 1 para as outras cinco. A proporção vem da entrevista de Gustavo Sales (`FAIXA_EXCLUSIVA`, módulo `cenaFaixas`).
   - Com movimento reduzido, tudo aparece no estado final.
@@ -67,10 +64,9 @@ Regra combinada: **o que a história mostra em dados, a Parte 2 aprofunda.** Os 
 
 - **Ato 1:**
   - A frota passa de 181.507 para 218.501 (Senatran), o mesmo valor e a mesma fonte da Parte 2.
-  - A relação que a CTTU (R23) faz entre a frota de motos e a evasão do transporte público também é citada na cena "A frota".
 - **Ato 2:** 16.037 atendimentos, 39 → 72 mortes e "7 em cada 10". A Parte 2 repete os três na cena "O 192".
 - **Ato 4:**
-  - A audiência na Alepe (750 mil → 1,3 milhão de passageiros) aparece quase com o mesmo texto no fechamento da Parte 2. Esse parágrafo não está no roteiro.
+  - A audiência na Alepe (750 mil → 1,3 milhão de passageiros) só aparece na história. Esse parágrafo não está no roteiro. A Parte 2 agora fecha com a fala da Jackeline "Não posso condenar o veículo…", que também está no Ato 3.
   - As 6 mortes em ônibus e o "cerca de 40,7 vezes menores" equivalem ao 244 contra 6 (≈ 41:1) da Parte 2.
 
 ## Pendências

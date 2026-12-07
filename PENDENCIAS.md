@@ -30,7 +30,7 @@ Arquivo vivo: cada item é marcado com `[x]` assim que é resolvido, e o commit 
   - Narrações do Thiago em quadro expandido, com o parágrafo inteiro de uma vez; na moto, o quadro vai no máximo até a linha dos espelhos (~61% da foto). Conferir no celular se algum ainda rola por dentro.
   - Botão fixo "Som: desligado/ligado" no canto inferior esquerdo: conferir se atrapalha o retrato das falas no celular.
 - [ ] **[você]** Aprovar os textos **escritos por mim** (não estão no roteiro), `PENDENTE`: abertura dos dados ("192" + "Agora, os dados por trás dessa história" + "Role para ver os dados ↓"), botão dos créditos ("Ver os dados da reportagem →") e convite do som ("Ativar som · melhor com fones").
-- [ ] **[você]** Decidir se o parágrafo da Alepe (750 mil → 1,3 milhão de passageiros) e o card `l1` ficam:
+- [ ] **[você]** Decidir se o parágrafo da Alepe (750 mil → 1,3 milhão de passageiros) e o card `l1` ficam na história (na Parte 2, a Alepe já saiu: o fechamento agora é a fala da Jackeline):
   - Os dois **não estão no roteiro**. Estão como no `index (6)`: texto da Alepe revisto pelos designers ("Logo, existe a demanda pelo transporte coletivo…") e `l1` = +34,1% (6.717 → 9.010 ônibus e micro-ônibus, Senatran), que antes era +34,62%.
   - O dado da Alepe **enfraquece a tese da evasão** do transporte público.
 - [ ] **[você]** Decidir como apresentar:
@@ -81,7 +81,7 @@ Regra combinada: **o que a história mostra em dados, a Parte 2 aprofunda.**
 | TomTom 64,7%, 130 h (w5)                   | 02 · corredor (carros parados)               | [ ] **[eu]** implementar                                                        |
 | Excesso de velocidade (CTTU)               | 02 ou 03                                     | [ ] **[dados]** número ou percentual                                            |
 | Samu 16.037, +41,8% (w3)                   | 04 · Ano a ano                               | [x] série anual (FF p. 12) — branch `cena/graficos-dados`                       |
-| Mortes 39 → 72, 244 (w4)                   | 04 Ano a ano e 05 Quem morre                 | [x] série anual (FF p. 5) — branch `cena/graficos-dados`                        |
+| Mortes 39 → 72, 244 (w4)                   | 04 Ano a ano                                 | [x] série anual (FF p. 5) — branch `cena/graficos-dados`                        |
 | 7 em cada 10 / 4 em cada 10                | 03 e 07 · matriz e recorte hospitais         | [ ] **[eu]** corrigir o escopo do "7 em 10" e incluir o "4 em 10"               |
 | Gráfico do coletivo (41/22/25/33; 3/3/0/0) | 07 · recorte "Mortes"                        | [ ] **[eu]** mostrar a série ano a ano                                          |
 | Feridos 132× menores                       | 07 · novo recorte "Feridos"                  | [ ] **[dados]** validar a mistura Samu × CTTU antes                             |
@@ -100,17 +100,15 @@ Regra combinada: **o que a história mostra em dados, a Parte 2 aprofunda.**
 - [ ] **[você]** Autorizar a leitura do `TRABALHO_ANALISADO_COMPARADO_v3.docx` no Drive para conferir as fontes primárias.
 - [ ] **[você]** Roteiro: "quase 132 vezes" fica abaixo da conta (132,5). Trocar por "cerca de 132".
 
-## 5b. Gráficos novos (Parte 2 e Ato 4) e linha "atingidos" no gráfico do ônibus (branch `cena/graficos-dados`)
+## 5b. Gráficos novos na Parte 2 (branch `cena/graficos-dados`)
 
-- [x] **[eu]** Parte 2 (`dados.html`): cenas 04 Ano a ano, 05 Quem morre, 06 Quem são as vítimas e 08 Uma faixa para o coletivo (Antônio de Góes); as antigas 04 e 05 viraram 07 e 09.
-- [x] **[eu]** História, Ato 4 (ônibus): gráficos Corredores e Mapa, dentro da telinha, depois da tríade da Jackeline (educação, fiscalização e legislação).
-- [x] **[eu]** Gráfico `l2` da história com a segunda linha, "Atingidos por um ônibus" (537 feridos e 63 mortos em 2022–2025), na mesma escala da primeira; a legenda deixou de quebrar linha.
-- [ ] **[você]** Ver no navegador e no celular as cenas 04 a 06 e 08 da Parte 2, os gráficos Corredores e Mapa da história e o `l2` com duas linhas.
-- [ ] **[você]** Aprovar os textos **escritos por mim**, `PENDENTE`, fora do roteiro: títulos, legendas e notas das cenas 04 a 06 e 08 e dos gráficos Corredores e Mapa, e os títulos das duas linhas do `l2`.
-- [ ] **[você]** Decidir se entra no Ato 4, depois do `l2`, a narração (texto meu, `PENDENTE`, fora do roteiro): "Fora do ônibus, o quadro muda: no mesmo período, {{537}} pessoas ficaram feridas e {{63}} morreram atingidas por um ônibus." Por enquanto não entrou.
-- [ ] **[dados]** Conferir o casamento dos radares e câmeras com os corredores pelo endereço (42 dos 87 radares e 14 das 51 câmeras) e se a lista da CTTU deixa de fora equipamentos das rodovias federais. Na lista da CTTU, o radar da Av. República do Líbano (Pina) tem as mesmas coordenadas de um radar da Agamenon; no mapa ele aparece sobre a Agamenon, em cinza, embaixo do âmbar.
+- [x] **[eu]** Parte 2 (`dados.html`): cenas 04 Ano a ano, 05 Na garupa (pilotos × garupas feridos, no lugar das mortes por tipo de vítima), 06 Quem são as vítimas e 08 Uma faixa para o coletivo (Antônio de Góes); as antigas 04 e 05 viraram 07 e 09.
+- [x] **[eu]** Gráfico `l2` da história: a legenda deixou de quebrar linha. A segunda linha, "Atingidos por um ônibus" (planilha ONB), foi testada e retirada a pedido do grupo.
+- [ ] **[você]** Ver no navegador e no celular as cenas 04 a 06 e 08 da Parte 2 e o gráfico `l2` da história.
+- [ ] **[você]** Aprovar os textos **escritos por mim**, `PENDENTE`, fora do roteiro: títulos, legendas e notas das cenas 04 a 06 e 08.
 - [ ] **[você]** Confirmar com o Gustavo a frase da Antônio de Góes: a faixa exclusiva leva 5 vezes mais pessoas que as outras cinco **somadas** (é como a cena 08 desenha) ou que cada uma delas? E se há a contagem de passageiros por faixa que deu origem à conta, para citar na fonte.
-- [ ] **[dados]** A planilha ONB não diz quem foram os atingidos por ônibus (pedestre, ciclista, motociclista), e 2023 tem bem menos feridos (43). Conferir antes da apresentação.
+- [ ] **[dados]** Cena 05: o gráfico do FF p. 13 não tem legenda; pelo título e pelos percentuais, a barra menor é a de garupas. Confirmar com o Gustavo.
+- [ ] **[você]** Os garupas ainda aparecem na cena 03 ("Garupas: 532 → 1.036 · +94,7%"), além da cena 05. Decidir se a linha da cena 03 fica.
 
 ## 6. Imagens
 
